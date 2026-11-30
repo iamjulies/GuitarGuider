@@ -167,6 +167,34 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const safeTickIdx = tickIdx % measureTotalTicks;
   const localPatternTick = safeTickIdx % patternTotalTicks;
 
+  const isTruncatedPattern = measureTotalTicks < patternTotalTicks;
+  const visiblePatternTicks = isTruncatedPattern ? measureTotalTicks : patternTotalTicks;
+
+  const visiblePatternEvents = useMemo(() => {
+    if (!isTruncatedPattern) {
+      return patternEvents.map((ev, origIdx) => ({
+        ...ev,
+        origIdx,
+        displayTicks: ev.ticks,
+      }));
+    }
+    return patternEvents
+      .map((ev, origIdx) => {
+        if (ev.startTick >= measureTotalTicks) return null;
+        const clamped = Math.min(4, Math.max(1, Math.min(ev.ticks, measureTotalTicks - ev.startTick))) as
+          | 1
+          | 2
+          | 3
+          | 4;
+        return {
+          ...ev,
+          origIdx,
+          displayTicks: clamped,
+        };
+      })
+      .filter((item): item is NonNullable<typeof item> => item !== null);
+  }, [patternEvents, isTruncatedPattern, measureTotalTicks]);
+
   const activeEventIdx = useMemo(
     () =>
       patternEvents.findIndex(
@@ -557,13 +585,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         const playAt = nextAudioTimeRef.current;
         const visualDelayMs = Math.max(0, Math.round((playAt - nowAudio) * 1000));
 
-        // Cleanly mute strings at chord boundaries so muted bass strings don't bleed into open triads
-        if (curTick === 0) {
-          if (isCurNC) {
-            acousticAudio.dampAllStrings(playAt);
-          } else if (curChord) {
-            acousticAudio.dampMismatchedStrings(curChord, playAt);
-          }
+        // Cleanly mute mismatched strings on chord entry; let prior chord decay naturally across N.C. rests
+        if (curTick === 0 && !isCurNC && curChord) {
+          acousticAudio.dampMismatchedStrings(curChord, playAt);
         }
 
         // Hardware-timed metronome click
@@ -1024,22 +1048,6 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             </div>
           )}
 
-          {/* === SPOTIFY / APPLE-MUSIC STYLE SYNCED LYRICS & BEAT STAGE === */}
-          <SyncedLyricsPanel
-            song={song}
-            lang={lang}
-            practiceScope={practiceScope}
-            orderIdx={orderIdx}
-            measureIdx={safeMeasureIdx}
-            tickIdx={safeTickIdx}
-            measureTotalTicks={measureTotalTicks}
-            isPlaying={isPlaying}
-            speedPct={speedPct}
-            onSeek={(nextOrder, nextMeasure) =>
-              resetCursor(practiceScope === 'full' ? nextOrder : 0, nextMeasure, 0, !isPlaying)
-            }
-          />
-
           {/* === SONG STRUCTURE + VARIABLE-DURATION CHORD TIMELINE === */}
           <div className="studio-card rounded-3xl p-5">
             {/* Verified Original Key + Capo + Meter Header */}
@@ -1210,27 +1218,42 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 <span className="font-semibold text-[var(--text-secondary)]">
                   {t(UI_TEXT.practice.rhythmPattern, lang)} ({song.timeSignature})
                 </span>
-                <span className="font-mono text-[11px] text-[var(--accent)]">
-                  {t(activePatternName, lang)}
-                </span>
+                {isNoChord ? (
+                  <span className="rounded-full border border-dashed border-amber-500/45 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-amber-500">
+                    {t(UI_TEXT.practice.noChordLabel, lang)}
+                  </span>
+                ) : (
+                  <span className="font-mono text-[11px] text-[var(--accent)]">
+                    {t(activePatternName, lang)}
+                    {isTruncatedPattern && (
+                      <span className="ml-1.5 text-[10px] text-[var(--text-muted)]">
+                        ({visiblePatternTicks}/{patternTotalTicks} ticks)
+                      </span>
+                    )}
+                  </span>
+                )}
               </div>
 
               <div
-                className="grid gap-1.5"
+                className={`grid gap-1.5 transition-opacity ${isNoChord ? 'opacity-45' : ''}`}
                 style={{
-                  gridTemplateColumns: `repeat(${patternTotalTicks}, minmax(0, 1fr))`,
+                  gridTemplateColumns: `repeat(${visiblePatternTicks}, minmax(0, 1fr))`,
                 }}
               >
-                {patternEvents.map((ev, idx) => {
-                  const isActive = isPlaying && idx === activeEventIdx;
-                  const noteTitle = t(UI_TEXT.practice.noteLegend[ev.ticks], lang);
+                {visiblePatternEvents.map((ev) => {
+                  const isActive = isPlaying && ev.origIdx === activeEventIdx;
+                  const noteTitle = t(UI_TEXT.practice.noteLegend[ev.displayTicks], lang);
                   return (
                     <div
-                      key={`${ev.startTick}-${idx}`}
+                      key={`${ev.startTick}-${ev.origIdx}`}
                       title={noteTitle}
-                      style={{ gridColumn: `span ${ev.ticks} / span ${ev.ticks}` }}
+                      style={{ gridColumn: `span ${ev.displayTicks} / span ${ev.displayTicks}` }}
                       className={`relative flex flex-col items-center justify-center rounded-xl border px-1 py-2.5 transition-all ${
-                        isActive
+                        isNoChord
+                          ? isActive
+                            ? 'border-dashed border-amber-500/70 bg-amber-500/15 text-amber-500'
+                            : 'border-dashed border-[var(--border-subtle)] bg-transparent text-[var(--text-muted)]'
+                          : isActive
                           ? 'scale-[1.03] border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm'
                           : ev.action === '-'
                           ? 'border-dashed border-[var(--border-subtle)] bg-transparent text-[var(--text-muted)]'
@@ -1240,20 +1263,34 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       {/* Note Value Symbol (♪, ♩, ♩., 𝅗𝅥) */}
                       <span
                         className={`absolute right-1.5 top-1 text-[11px] leading-none font-bold ${
-                          isActive ? 'text-white/90' : 'text-[var(--accent)] opacity-85'
+                          isNoChord
+                            ? 'text-[var(--text-muted)] opacity-60'
+                            : isActive
+                            ? 'text-white/90'
+                            : 'text-[var(--accent)] opacity-85'
                         }`}
                       >
-                        {NOTE_SYMBOL[ev.ticks]}
+                        {NOTE_SYMBOL[ev.displayTicks]}
                       </span>
 
                       <div className="mt-1 flex h-5 items-center justify-center">
-                        {ev.action === 'D' && <ArrowDown className="h-4 w-4 stroke-[2.5]" />}
-                        {ev.action === 'U' && <ArrowUp className="h-4 w-4 stroke-[2.5]" />}
-                        {ev.action === 'X' && <span className="font-mono text-base font-black leading-none">×</span>}
-                        {ev.action === 'P' && (
-                          <span className="font-mono text-xs font-bold">{ev.label}</span>
+                        {isNoChord ? (
+                          <span className="font-mono text-xs opacity-65">—</span>
+                        ) : (
+                          <>
+                            {ev.action === 'D' && <ArrowDown className="h-4 w-4 stroke-[2.5]" />}
+                            {ev.action === 'U' && <ArrowUp className="h-4 w-4 stroke-[2.5]" />}
+                            {ev.action === 'X' && (
+                              <span className="font-mono text-base font-black leading-none">×</span>
+                            )}
+                            {ev.action === 'P' && (
+                              <span className="font-mono text-xs font-bold">{ev.label}</span>
+                            )}
+                            {ev.action === '-' && (
+                              <span className="font-mono text-xs opacity-50">—</span>
+                            )}
+                          </>
                         )}
-                        {ev.action === '-' && <span className="font-mono text-xs opacity-50">—</span>}
                       </div>
 
                       <span className="mt-0.5 font-mono text-[10px] opacity-75">
@@ -1272,6 +1309,22 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               </div>
             </div>
           </div>
+
+          {/* === SPOTIFY / APPLE-MUSIC STYLE SYNCED LYRICS & BEAT STAGE === */}
+          <SyncedLyricsPanel
+            song={song}
+            lang={lang}
+            practiceScope={practiceScope}
+            orderIdx={orderIdx}
+            measureIdx={safeMeasureIdx}
+            tickIdx={safeTickIdx}
+            measureTotalTicks={measureTotalTicks}
+            isPlaying={isPlaying}
+            speedPct={speedPct}
+            onSeek={(nextOrder, nextMeasure) =>
+              resetCursor(practiceScope === 'full' ? nextOrder : 0, nextMeasure, 0, !isPlaying)
+            }
+          />
         </div>
 
         {/* Right: Transport & Modes */}
