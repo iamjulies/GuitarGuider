@@ -14,17 +14,22 @@ import {
   Play,
   Repeat,
   RotateCcw,
+  Search,
+  SlidersHorizontal,
   Sparkles,
   Volume2,
   VolumeX,
+  X,
 } from 'lucide-react';
 import {
   CameraPreset,
   ChordDefinition,
   Language,
+  SongDefinition,
   SongSectionId,
   StrumBeat,
   ThemeMode,
+  TimeSignature,
 } from '../../types/guitar';
 import { SONGS } from '../../data/songs';
 import { CHORDS, transposeChordName } from '../../data/chords';
@@ -145,6 +150,32 @@ function computeFretShiftIntensity(prev: ChordDefinition, cur: ChordDefinition):
   return Math.min(0.88, Math.max(0.38, Number(score.toFixed(2))));
 }
 
+type TempoFilter = 'ALL' | 'slow' | 'medium' | 'fast';
+type KeyFilter = 'ALL' | 'major' | 'minor';
+type MeterFilter = 'ALL' | TimeSignature;
+type CapoFilter = 'ALL' | 'none' | 'capo';
+type LengthFilter = 'ALL' | 'short' | 'medium' | 'long';
+
+function computeSongDurationSec(s: SongDefinition): number {
+  const sectionMap = new Map(s.sections.map((sec) => [sec.id, sec]));
+  let totalBeats = 0;
+  for (const secId of s.fullSongOrder) {
+    const sec = sectionMap.get(secId);
+    if (!sec) continue;
+    for (const m of sec.measures) {
+      totalBeats += m.beats;
+    }
+  }
+  const unitSec = s.timeSignature === '6/8' ? 60 / (s.bpm * 3) : 60 / s.bpm;
+  return Math.round(totalBeats * unitSec);
+}
+
+function formatDurationBadge(sec: number): string {
+  const mins = Math.floor(sec / 60);
+  const rem = sec % 60;
+  return `${mins}:${String(rem).padStart(2, '0')}`;
+}
+
 export const PracticeView: React.FC<PracticeViewProps> = ({
   lang,
   theme,
@@ -153,6 +184,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   onInspectChord,
 }) => {
   const [selectedArtist, setSelectedArtist] = useState<string>('ALL');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [tempoFilter, setTempoFilter] = useState<TempoFilter>('ALL');
+  const [keyFilter, setKeyFilter] = useState<KeyFilter>('ALL');
+  const [meterFilter, setMeterFilter] = useState<MeterFilter>('ALL');
+  const [capoFilter, setCapoFilter] = useState<CapoFilter>('ALL');
+  const [lengthFilter, setLengthFilter] = useState<LengthFilter>('ALL');
   const [songId, setSongId] = useState<string>(
     SONGS.some((s) => s.id === initialSongId) ? (initialSongId as string) : SONGS[0].id
   );
@@ -202,10 +240,141 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     return Array.from(counts.entries());
   }, []);
 
-  const filteredSongs = useMemo(
-    () => (selectedArtist === 'ALL' ? SONGS : SONGS.filter((s) => s.artist === selectedArtist)),
-    [selectedArtist]
+  const songDurations = useMemo(() => {
+    const map = new Map<string, number>();
+    SONGS.forEach((s) => map.set(s.id, computeSongDurationSec(s)));
+    return map;
+  }, []);
+
+  const activeFilterCount =
+    Number(tempoFilter !== 'ALL') +
+    Number(keyFilter !== 'ALL') +
+    Number(meterFilter !== 'ALL') +
+    Number(capoFilter !== 'ALL') +
+    Number(lengthFilter !== 'ALL');
+
+  const hasAnyFilter =
+    selectedArtist !== 'ALL' || searchQuery.trim().length > 0 || activeFilterCount > 0;
+
+  const resetAllFilters = useCallback(() => {
+    setSelectedArtist('ALL');
+    setSearchQuery('');
+    setTempoFilter('ALL');
+    setKeyFilter('ALL');
+    setMeterFilter('ALL');
+    setCapoFilter('ALL');
+    setLengthFilter('ALL');
+  }, []);
+
+  const filterGroups = useMemo(
+    () => [
+      {
+        id: 'tempo',
+        label: 'Tempo',
+        value: tempoFilter,
+        onChange: (val: string) => setTempoFilter(val as TempoFilter),
+        options: [
+          { value: 'ALL', label: lang === 'vi' ? 'Tất cả' : 'All' },
+          { value: 'slow', label: lang === 'vi' ? 'Chậm (< 75 BPM)' : 'Slow (< 75)' },
+          { value: 'medium', label: lang === 'vi' ? 'Vừa (75–95)' : 'Medium (75–95)' },
+          { value: 'fast', label: lang === 'vi' ? 'Nhanh (> 95)' : 'Fast (> 95)' },
+        ],
+      },
+      {
+        id: 'key',
+        label: lang === 'vi' ? 'Tông' : 'Key',
+        value: keyFilter,
+        onChange: (val: string) => setKeyFilter(val as KeyFilter),
+        options: [
+          { value: 'ALL', label: lang === 'vi' ? 'Tất cả' : 'All' },
+          { value: 'major', label: lang === 'vi' ? 'Trưởng (Major)' : 'Major' },
+          { value: 'minor', label: lang === 'vi' ? 'Thứ (Minor)' : 'Minor' },
+        ],
+      },
+      {
+        id: 'meter',
+        label: lang === 'vi' ? 'Nhịp' : 'Meter',
+        value: meterFilter,
+        onChange: (val: string) => setMeterFilter(val as MeterFilter),
+        options: [
+          { value: 'ALL', label: lang === 'vi' ? 'Tất cả' : 'All' },
+          { value: '4/4', label: '4/4 (C)' },
+          { value: '3/4', label: '3/4' },
+          { value: '6/8', label: '6/8' },
+        ],
+      },
+      {
+        id: 'capo',
+        label: 'Capo',
+        value: capoFilter,
+        onChange: (val: string) => setCapoFilter(val as CapoFilter),
+        options: [
+          { value: 'ALL', label: lang === 'vi' ? 'Tất cả' : 'All' },
+          { value: 'none', label: lang === 'vi' ? 'Không Capo' : 'No Capo' },
+          { value: 'capo', label: lang === 'vi' ? 'Có Capo' : 'With Capo' },
+        ],
+      },
+      {
+        id: 'length',
+        label: lang === 'vi' ? 'Độ dài' : 'Length',
+        value: lengthFilter,
+        onChange: (val: string) => setLengthFilter(val as LengthFilter),
+        options: [
+          { value: 'ALL', label: lang === 'vi' ? 'Tất cả' : 'All' },
+          { value: 'short', label: lang === 'vi' ? 'Ngắn (< 2:30)' : 'Short (< 2:30)' },
+          { value: 'medium', label: lang === 'vi' ? 'Vừa (2:30–3:30)' : 'Medium (2:30–3:30)' },
+          { value: 'long', label: lang === 'vi' ? 'Dài (> 3:30)' : 'Long (> 3:30)' },
+        ],
+      },
+    ],
+    [lang, tempoFilter, keyFilter, meterFilter, capoFilter, lengthFilter]
   );
+
+  const filteredSongs = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return SONGS.filter((s) => {
+      if (selectedArtist !== 'ALL' && s.artist !== selectedArtist) return false;
+      if (
+        q &&
+        ![s.title, s.artist, s.album ?? '', s.originalKey].some((field) =>
+          field.toLowerCase().includes(q)
+        )
+      ) {
+        return false;
+      }
+      if (tempoFilter === 'slow' && s.bpm >= 75) return false;
+      if (tempoFilter === 'medium' && (s.bpm < 75 || s.bpm > 95)) return false;
+      if (tempoFilter === 'fast' && s.bpm <= 95) return false;
+
+      if (keyFilter !== 'ALL') {
+        const keyLower = s.originalKey.toLowerCase();
+        if (!keyLower.includes(keyFilter)) return false;
+      }
+
+      if (meterFilter !== 'ALL' && s.timeSignature !== meterFilter) return false;
+
+      if (capoFilter === 'none' && s.capo !== 0) return false;
+      if (capoFilter === 'capo' && s.capo === 0) return false;
+
+      if (lengthFilter !== 'ALL') {
+        const dur = songDurations.get(s.id) ?? 0;
+        if (lengthFilter === 'short' && dur >= 150) return false;
+        if (lengthFilter === 'medium' && (dur < 150 || dur > 210)) return false;
+        if (lengthFilter === 'long' && dur <= 210) return false;
+      }
+
+      return true;
+    });
+  }, [
+    selectedArtist,
+    searchQuery,
+    tempoFilter,
+    keyFilter,
+    meterFilter,
+    capoFilter,
+    lengthFilter,
+    songDurations,
+  ]);
 
   const song = SONGS.find((s) => s.id === songId) ?? SONGS[0];
 
@@ -976,89 +1145,230 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </div>
       </div>
 
-      {/* Artist Filter Pills */}
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setSelectedArtist('ALL')}
-          className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
-            selectedArtist === 'ALL'
-              ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm'
-              : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent)]'
-          }`}
-        >
-          {t(UI_TEXT.practice.allArtists, lang)} ({SONGS.length})
-        </button>
-
-        {artists.map(([artistName, count]) => {
-          const active = selectedArtist === artistName;
-          return (
+      {/* Artist Filter Pills + Compact Search & Collapsible Filters */}
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {/* Artist Filter Pills */}
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <button
-              key={artistName}
               type="button"
-              onClick={() => setSelectedArtist(artistName)}
+              onClick={() => setSelectedArtist('ALL')}
               className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                active
+                selectedArtist === 'ALL'
                   ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm'
                   : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent)]'
               }`}
             >
-              {artistName} ({count})
+              {t(UI_TEXT.practice.allArtists, lang)} ({SONGS.length})
             </button>
-          );
-        })}
-      </div>
 
-      {/* Song Selector Grid */}
-      <div className="grid max-h-[260px] gap-3 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredSongs.map((item) => {
-          const active = item.id === song.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => handleSelectSong(item.id)}
-              className={`group cursor-pointer rounded-2xl border p-3.5 text-left transition-all ${
-                active
-                  ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]'
-                  : 'border-[var(--border-subtle)] hover:border-[var(--border-strong)]'
-              }`}
-              style={{
-                backgroundColor: active ? 'var(--accent-soft)' : 'var(--bg-elevated)',
-              }}
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
-                    {item.artist}
-                  </div>
-                  <div className="mt-0.5 truncate font-display text-xl leading-tight">
-                    {item.title}
-                  </div>
-                </div>
-                <span
-                  className="shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold text-white"
-                  style={{ backgroundColor: item.vibeColor }}
+            {artists.map(([artistName, count]) => {
+              const active = selectedArtist === artistName;
+              return (
+                <button
+                  key={artistName}
+                  type="button"
+                  onClick={() => setSelectedArtist(artistName)}
+                  className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                    active
+                      ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent)]'
+                  }`}
                 >
-                  {item.capo > 0 ? `Capo ${item.capo}` : 'No Capo'}
-                </span>
-              </div>
+                  {artistName} ({count})
+                </button>
+              );
+            })}
+          </div>
 
-              <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
-                <span className="rounded-md bg-black/5 px-2 py-0.5 font-mono dark:bg-white/5">
-                  {item.originalKey}
+          {/* Search Input + Filters Toggle + Quick Reset */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={
+                  lang === 'vi'
+                    ? 'Tìm bài, ca sĩ, album, tông...'
+                    : 'Search title, artist, album, key...'
+                }
+                aria-label={lang === 'vi' ? 'Tìm kiếm bài hát' : 'Search songs'}
+                className="w-48 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] py-1.5 pl-8 pr-7 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none sm:w-52"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label={lang === 'vi' ? 'Xóa tìm kiếm' : 'Clear search'}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-0.5 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setFiltersOpen((v) => !v)}
+              aria-expanded={filtersOpen}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
+                filtersOpen || activeFilterCount > 0
+                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent)]'
+              }`}
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              <span>{lang === 'vi' ? 'Bộ lọc' : 'Filters'}</span>
+              {activeFilterCount > 0 && (
+                <span className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[var(--accent)] px-1 font-mono text-[10px] font-bold text-white">
+                  {activeFilterCount}
                 </span>
-                <span className="rounded-md bg-black/5 px-2 py-0.5 font-mono font-semibold text-[var(--accent)] dark:bg-white/5">
-                  {item.timeSignature}
-                </span>
-                <span className="rounded-md bg-black/5 px-2 py-0.5 font-mono dark:bg-white/5">
-                  {item.bpm} BPM
-                </span>
-              </div>
+              )}
             </button>
-          );
-        })}
+
+            {hasAnyFilter && (
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                title={lang === 'vi' ? 'Xóa bộ lọc' : 'Reset filters'}
+                aria-label={lang === 'vi' ? 'Xóa bộ lọc' : 'Reset filters'}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
+              >
+                <RotateCcw className="h-3 w-3" />
+                <span className="hidden sm:inline">{lang === 'vi' ? 'Đặt lại' : 'Reset'}</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Collapsible Filter Pills Drawer */}
+        {filtersOpen && (
+          <div className="grid gap-x-5 gap-y-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/80 px-3.5 py-2.5 lg:grid-cols-2">
+            {filterGroups.map((group) => (
+              <div key={group.id} className="flex flex-wrap items-center gap-1.5">
+                <span className="w-12 shrink-0 text-[11px] font-semibold text-[var(--text-muted)]">
+                  {group.label}:
+                </span>
+                {group.options.map((opt) => {
+                  const active = group.value === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() =>
+                        group.onChange(active && opt.value !== 'ALL' ? 'ALL' : opt.value)
+                      }
+                      className={`cursor-pointer rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
+                        active
+                          ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+                          : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent)]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+
+            <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)] lg:justify-end">
+              <span>
+                {lang === 'vi'
+                  ? `Hiển thị ${filteredSongs.length}/${SONGS.length} bài`
+                  : `Showing ${filteredSongs.length}/${SONGS.length} songs`}
+              </span>
+              {hasAnyFilter && (
+                <button
+                  type="button"
+                  onClick={resetAllFilters}
+                  className="cursor-pointer font-semibold text-[var(--accent)] hover:underline"
+                >
+                  {lang === 'vi' ? 'Xóa bộ lọc' : 'Clear filters'}
+                </button>
+              )}
+            </div>
+          </div>
+        )}
       </div>
+
+      {/* Song Selector Grid / Empty State */}
+      {filteredSongs.length === 0 ? (
+        <div className="flex flex-col items-center justify-center gap-2.5 rounded-2xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-elevated)]/50 px-4 py-6 text-center">
+          <div className="text-xs font-medium text-[var(--text-secondary)]">
+            {lang === 'vi'
+              ? 'Không tìm thấy bài hát nào khớp với bộ lọc hiện tại.'
+              : 'No songs match the current search or filters.'}
+          </div>
+          <button
+            type="button"
+            onClick={resetAllFilters}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--accent)] bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-white"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>{lang === 'vi' ? 'Xóa bộ lọc' : 'Clear filters'}</span>
+          </button>
+        </div>
+      ) : (
+        <div className="grid max-h-[260px] gap-3 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredSongs.map((item) => {
+            const active = item.id === song.id;
+            const durationSec = songDurations.get(item.id) ?? 0;
+            const artistAlbumLine = item.album ? `${item.artist} · ${item.album}` : item.artist;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleSelectSong(item.id)}
+                className={`group cursor-pointer rounded-2xl border p-3.5 text-left transition-all ${
+                  active
+                    ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]'
+                    : 'border-[var(--border-subtle)] hover:border-[var(--border-strong)]'
+                }`}
+                style={{
+                  backgroundColor: active ? 'var(--accent-soft)' : 'var(--bg-elevated)',
+                }}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div
+                      title={artistAlbumLine}
+                      className="truncate text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]"
+                    >
+                      {artistAlbumLine}
+                    </div>
+                    <div className="mt-0.5 truncate font-display text-xl leading-tight">
+                      {item.title}
+                    </div>
+                  </div>
+                  <span
+                    className="shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold text-white"
+                    style={{ backgroundColor: item.vibeColor }}
+                  >
+                    {item.capo > 0 ? `Capo ${item.capo}` : 'No Capo'}
+                  </span>
+                </div>
+
+                <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
+                  <span className="rounded-md bg-black/5 px-2 py-0.5 font-mono dark:bg-white/5">
+                    {item.originalKey}
+                  </span>
+                  <span className="rounded-md bg-black/5 px-2 py-0.5 font-mono font-semibold text-[var(--accent)] dark:bg-white/5">
+                    {item.timeSignature}
+                  </span>
+                  <span className="rounded-md bg-black/5 px-2 py-0.5 font-mono dark:bg-white/5">
+                    {item.bpm} BPM
+                  </span>
+                  <span className="rounded-md bg-black/5 px-2 py-0.5 font-mono dark:bg-white/5">
+                    {formatDurationBadge(durationSec)}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {micError && (
         <div className="flex items-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-500">

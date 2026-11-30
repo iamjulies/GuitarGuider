@@ -79,6 +79,7 @@ export interface SongDefinition {
   id: string;
   title: string;
   artist: string;
+  album?: string;
   year: number;
   vibeColor: string;
   difficulty: 1 | 2 | 3;
