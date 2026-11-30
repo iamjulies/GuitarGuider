@@ -515,6 +515,33 @@ export const GuitarNeck3D: React.FC<GuitarNeck3DProps> = ({
           );
         })}
 
+        {/* === 3D BARRE BAR INDICATOR (when chord uses a barre) === */}
+        {chord?.barre && (() => {
+          const bFret = Math.min(TOTAL_FRETS, chord.barre.fret + capo);
+          const bx = getFretMidX(bFret);
+          const zStart = getStringZ(chord.barre.fromString);
+          const zEnd = getStringZ(chord.barre.toString);
+          const zCenter = (zStart + zEnd) * 0.5;
+          const spanLen = Math.abs(zEnd - zStart) + 0.16;
+          const barColor = highlightMatched ? '#10b981' : FINGER_COLORS[1];
+          return (
+            <mesh
+              position={[bx, 0.165, zCenter]}
+              rotation={[Math.PI / 2, 0, 0]}
+              castShadow
+            >
+              <capsuleGeometry args={[0.085, spanLen, 8, 16]} />
+              <meshStandardMaterial
+                color={barColor}
+                emissive={barColor}
+                emissiveIntensity={highlightMatched ? 0.8 : 0.35}
+                roughness={0.25}
+                metalness={0.15}
+              />
+            </mesh>
+          );
+        })()}
+
         {/* === 3D CHORD FINGER MARKERS + OPEN/MUTE INDICATORS === */}
         {chord &&
           chord.frets.map((relFret, sIdx) => {
@@ -554,6 +581,19 @@ export const GuitarNeck3D: React.FC<GuitarNeck3DProps> = ({
             const actualFret = Math.min(TOTAL_FRETS, relFret + capo);
             const x = getFretMidX(actualFret);
             const fingerNum = chord.fingers[sIdx] || 1;
+
+            // Avoid overlapping duplicate finger-1 pucks when a 3D barre bar already spans these strings
+            if (
+              chord.barre &&
+              relFret === chord.barre.fret &&
+              fingerNum === 1 &&
+              sIdx >= chord.barre.fromString &&
+              sIdx <= chord.barre.toString &&
+              sIdx !== chord.barre.fromString
+            ) {
+              return null;
+            }
+
             const color = highlightMatched ? '#10b981' : FINGER_COLORS[fingerNum] ?? '#f59e0b';
             const badgeTex = fingerTextures[fingerNum as 1 | 2 | 3 | 4] ?? fingerTextures[1];
 
