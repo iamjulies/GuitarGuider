@@ -323,16 +323,80 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Tránh gảy dây 6 (X). B7 tạo lực hút cực mạnh kéo về hợp âm Em — rất hay gặp ở đoạn Bridge của Billie Eilish!',
     },
   },
+  A: {
+    id: 'A',
+    name: 'A',
+    fullName: { en: 'A Major (Open Classic)', vi: 'La Trưởng (A Major)' },
+    difficulty: 'beginner',
+    frets: [-1, 0, 2, 2, 2, 0],
+    fingers: [0, 0, 1, 2, 3, 0],
+    pitchClasses: [9, 1, 4], // A, C#, E
+    rootPc: 9,
+    vibeTag: { en: 'Bright · Acoustic Staple', vi: 'Sáng ấm · Hợp âm mở cơ bản' },
+    tip: {
+      en: 'Tuck fingers 1, 2, 3 neatly together inside fret 2 on strings 4, 3, and 2. Strum from the open A string down.',
+      vi: 'Xếp gọn 3 ngón 1-2-3 sát nhau trong ngăn 2 trên dây 4, 3, 2. Quạt từ dây 5 (A) trở xuống.',
+    },
+  },
+  D7: {
+    id: 'D7',
+    name: 'D7',
+    fullName: { en: 'D Dominant 7 (Vintage Pop)', vi: 'Rê 7 (Màu Pop cổ điển)' },
+    difficulty: 'beginner',
+    frets: [-1, -1, 0, 2, 1, 2],
+    fingers: [0, 0, 0, 2, 1, 3],
+    pitchClasses: [2, 6, 9, 0], // D, F#, A, C
+    rootPc: 2,
+    vibeTag: { en: 'Retro · wish you were gay', vi: 'Retro · wish you were gay' },
+    tip: {
+      en: 'An inverted triangle compared to D major! Keep index finger (1) on string 2 fret 1 — resolves straight into Gmaj7.',
+      vi: 'Hình tam giác ngược so với D trưởng! Ngón trỏ (1) ở ngăn 1 dây 2 — chuyển sang Gmaj7 cực mượt.',
+    },
+  },
+  Gmaj7: {
+    id: 'Gmaj7',
+    name: 'Gmaj7',
+    fullName: { en: 'G Major 7 (Dreamy Indie)', vi: 'Sol Trưởng 7 (Mơ màng Indie)' },
+    difficulty: 'beginner',
+    frets: [3, 2, 0, 0, 0, 2],
+    fingers: [2, 1, 0, 0, 0, 3],
+    pitchClasses: [7, 11, 2, 6], // G, B, D, F#
+    rootPc: 7,
+    vibeTag: { en: 'Lush · Billie & Olivia & SZA', vi: 'Bay bổng · Chuẩn Billie/SZA' },
+    tip: {
+      en: 'Just drop the high E string from fret 3 (G) down to fret 2 (Gmaj7) for an instant dreamy jazz-indie shimmer!',
+      vi: 'Chỉ cần lùi nốt dây 1 từ ngăn 3 (G) xuống ngăn 2 là có ngay màu jazz-indie bay bổng cực cuốn!',
+    },
+  },
+  G6: {
+    id: 'G6',
+    name: 'G6',
+    fullName: { en: 'G Major 6 (2-Finger Open)', vi: 'Sol 6 (Thế mở 2 ngón)' },
+    difficulty: 'beginner',
+    frets: [3, 2, 0, 0, 0, 0],
+    fingers: [2, 1, 0, 0, 0, 0],
+    pitchClasses: [7, 11, 2, 4], // G, B, D, E
+    rootPc: 7,
+    vibeTag: { en: 'Airy · Olivia "begged"', vi: 'Thoáng nhẹ · Olivia "begged"' },
+    tip: {
+      en: 'Only 2 fingers! Completes the gorgeous descending high-string melody G (fret 3) → Gmaj7 (fret 2) → G6 (open string 1).',
+      vi: 'Chỉ dùng 2 ngón! Hoàn thiện câu giai điệu đi xuống cực đẹp ở dây 1: G (ngăn 3) → Gmaj7 (ngăn 2) → G6 (buông).',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
   'Em',
   'G',
+  'Gmaj7',
+  'G6',
   'C',
   'Cmaj7',
   'Am',
   'Am7',
+  'A',
   'D',
+  'D7',
   'Dmaj7',
   'Fmaj7',
   'Cadd9',
