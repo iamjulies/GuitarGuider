@@ -203,6 +203,126 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Xếp gọn 3 ngón 1-2-3 cùng nằm ở ngăn 2 trên 3 dây dưới cùng, quạt nhẹ từ dây 4 (D) trở xuống.',
     },
   },
+  'G/F#': {
+    id: 'G/F#',
+    name: 'G/F#',
+    fullName: { en: 'G over F# Bass (Walk-down)', vi: 'Sol bass Fa# (Chuyển bass mượt)' },
+    difficulty: 'easy',
+    frets: [2, 0, 0, 0, 3, 3],
+    fingers: [1, 0, 0, 0, 3, 4],
+    pitchClasses: [6, 7, 11, 2], // F#, G, B, D
+    rootPc: 6,
+    vibeTag: { en: 'Smooth Bass · Billie "TV"', vi: 'Chạy bass mượt · Billie "TV"' },
+    tip: {
+      en: 'Used right between G and Em! Just slide your bass note down 1 fret to fret 2 on string 6 while keeping fingers 3 & 4 anchored.',
+      vi: 'Cầu nối cực mượt giữa G và Em! Chỉ cần đặt ngón trỏ (1) vào ngăn 2 dây 6, giữ nguyên ngón 3 & 4 ở dưới.',
+    },
+  },
+  'D/F#': {
+    id: 'D/F#',
+    name: 'D/F#',
+    fullName: { en: 'D over F# Bass (Bridge Walk)', vi: 'Rê bass Fa# (Đoạn Bridge)' },
+    difficulty: 'intermediate',
+    frets: [2, -1, 0, 2, 3, 2],
+    fingers: [1, 0, 0, 2, 4, 3],
+    pitchClasses: [6, 2, 9], // F#, D, A
+    rootPc: 6,
+    vibeTag: { en: 'Cinematic · drivers license', vi: 'Cao trào · drivers license' },
+    tip: {
+      en: 'Adds a rich bass bridge between G and Em7. You can press fret 2 on string 6 with finger 1 (or lightly wrap your thumb).',
+      vi: 'Tạo đường bass cực hay nối giữa G và Em7. Dùng ngón trỏ (1) bấm ngăn 2 dây 6 hoặc móc nhẹ ngón cái nếu tay đủ dài.',
+    },
+  },
+  Bm7: {
+    id: 'Bm7',
+    name: 'Bm7',
+    fullName: { en: 'B Minor 7 (Open · No Barre)', vi: 'Si Thứ 7 (Thế mở · Không chặn)' },
+    difficulty: 'easy',
+    frets: [-1, 2, 0, 2, 0, 2],
+    fingers: [0, 1, 0, 2, 0, 3],
+    pitchClasses: [11, 2, 6, 9], // B, D, F#, A
+    rootPc: 11,
+    vibeTag: { en: 'No-Barre Hero · Indie Pop', vi: 'Né hợp âm chặn · Chuẩn Indie' },
+    tip: {
+      en: 'Skip painful Bm barre chords! Three fingers on fret 2 (strings 5, 3, 1) with open D & B strings create a lush Bm7.',
+      vi: 'Thay thế hoàn hảo cho Si thứ chặn đau tay! Chỉ cần đặt 3 ngón ở ngăn 2 (dây 5, 3, 1) và để dây 4, 2 vang mở.',
+    },
+  },
+  E7: {
+    id: 'E7',
+    name: 'E7',
+    fullName: { en: 'E Dominant 7 (2-Finger Vintage)', vi: 'Mi 7 (Cổ điển · 2 ngón)' },
+    difficulty: 'beginner',
+    frets: [0, 2, 0, 1, 0, 0],
+    fingers: [0, 2, 0, 1, 0, 0],
+    pitchClasses: [4, 8, 11, 2], // E, G#, B, D
+    rootPc: 4,
+    vibeTag: { en: 'Vintage · Happier Than Ever', vi: 'Cổ điển · Happier Than Ever' },
+    tip: {
+      en: 'Even easier than E Major — just lift your ring finger! Signature jazz-pop tension chord in Billie Eilish songs.',
+      vi: 'Dễ hơn cả E trưởng — chỉ cần nhấc ngón áp út! Màu hợp âm vintage cực đặc trưng trong Happier Than Ever.',
+    },
+  },
+  Dm7: {
+    id: 'Dm7',
+    name: 'Dm7',
+    fullName: { en: 'D Minor 7 (Soft R&B / Pop)', vi: 'Rê Thứ 7 (Êm dịu · Pop/R&B)' },
+    difficulty: 'easy',
+    frets: [-1, -1, 0, 2, 1, 1],
+    fingers: [0, 0, 0, 2, 1, 1],
+    pitchClasses: [2, 5, 9, 0], // D, F, A, C
+    rootPc: 2,
+    vibeTag: { en: 'Warm · Jazzy Resolution', vi: 'Ấm áp · Dẫn về G cực mượt' },
+    tip: {
+      en: 'Flatten just the tip of your index finger (1) across strings 1 & 2 at fret 1, and put finger 2 on string 3 fret 2.',
+      vi: 'Đè nhẹ phần đầu ngón trỏ (1) giữ cả 2 dây cuối ở ngăn 1, ngón giữa (2) đặt vào ngăn 2 dây 3.',
+    },
+  },
+  Fm: {
+    id: 'Fm',
+    name: 'Fm',
+    fullName: { en: 'F Minor (Easy Mini Voicing)', vi: 'Fa Thứ (Thế gọn 4 dây)' },
+    difficulty: 'intermediate',
+    frets: [-1, -1, 3, 1, 1, 1],
+    fingers: [0, 0, 3, 1, 1, 1],
+    pitchClasses: [5, 8, 0], // F, Ab, C
+    rootPc: 5,
+    vibeTag: { en: 'Heartbreak Twist · F → Fm', vi: 'Đổi màu buồn · Fmaj7 → Fm' },
+    tip: {
+      en: 'No 6-string barre needed! Press a mini bar across the bottom 3 strings at fret 1 with finger 1, and ring finger on string 4 fret 3.',
+      vi: 'Không cần chặn 6 dây! Chỉ cần đặt ngón trỏ (1) đè 3 dây dưới ở ngăn 1 và ngón áp út (3) bấm ngăn 3 dây 4.',
+    },
+  },
+  Cm: {
+    id: 'Cm',
+    name: 'Cm',
+    fullName: { en: 'C Minor (Open-Friendly Voicing)', vi: 'Đô Thứ (Thế mở 3 ngón)' },
+    difficulty: 'easy',
+    frets: [-1, 3, 1, 0, 1, -1],
+    fingers: [0, 3, 1, 0, 2, 0],
+    pitchClasses: [0, 3, 7], // C, Eb, G
+    rootPc: 0,
+    vibeTag: { en: 'Poignant · Billie "The 30th"', vi: 'Day dứt · Billie "The 30th"' },
+    tip: {
+      en: 'Zero-barre beginner voicing! Pluck strings 5, 4, 3, 2 (avoid the outer E strings) for that devastatingly soft C minor sound.',
+      vi: 'Thế Cm không cần chặn! Chỉ rải 4 dây giữa (dây 5, 4, 3, 2) để lấy đúng màu trầm buồn trong The 30th.',
+    },
+  },
+  B7: {
+    id: 'B7',
+    name: 'B7',
+    fullName: { en: 'B Dominant 7 (Open Classic)', vi: 'Si 7 (Thế mở kinh điển)' },
+    difficulty: 'easy',
+    frets: [-1, 2, 1, 2, 0, 2],
+    fingers: [0, 2, 1, 3, 0, 4],
+    pitchClasses: [11, 3, 6, 9], // B, D#, F#, A
+    rootPc: 11,
+    vibeTag: { en: 'Dramatic Lead-In · Em Pull', vi: 'Dẫn cao trào về Em cực dính' },
+    tip: {
+      en: 'Avoid string 6 (X). B7 creates strong harmonic pull straight back into Em — super common in Billie Eilish bridges!',
+      vi: 'Tránh gảy dây 6 (X). B7 tạo lực hút cực mạnh kéo về hợp âm Em — rất hay gặp ở đoạn Bridge của Billie Eilish!',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -218,18 +338,43 @@ export const CHORD_ORDER = [
   'Cadd9',
   'Em7',
   'E',
+  'E7',
   'Dm',
+  'Dm7',
+  'Bm7',
+  'B7',
+  'G/F#',
+  'D/F#',
+  'Fm',
+  'Cm',
 ];
+
+const FLAT_ENHARMONICS: Record<string, string> = {
+  'A#': 'Bb',
+  'D#': 'Eb',
+  'G#': 'Ab',
+  'C#': 'Db',
+  'F#': 'F#',
+};
+
+function transposeSingleNote(note: string, capo: number): string {
+  const idx = NOTE_NAMES.indexOf(note as (typeof NOTE_NAMES)[number]);
+  if (idx === -1) return note;
+  const raw = NOTE_NAMES[(idx + capo) % 12];
+  return FLAT_ENHARMONICS[raw] ?? raw;
+}
 
 export function transposeChordName(chordId: string, capo: number): string {
   if (capo === 0) return chordId;
-  const match = chordId.match(/^([A-G]#?)(.*)$/);
-  if (!match) return chordId;
-  const [, root, suffix] = match;
-  const idx = NOTE_NAMES.indexOf(root as (typeof NOTE_NAMES)[number]);
-  if (idx === -1) return chordId;
-  const newRoot = NOTE_NAMES[(idx + capo) % 12];
-  return `${newRoot}${suffix}`;
+  const parts = chordId.split('/');
+  const mainMatch = parts[0].match(/^([A-G]#?)(.*)$/);
+  if (!mainMatch) return chordId;
+  const [, root, suffix] = mainMatch;
+  const transposedMain = `${transposeSingleNote(root, capo)}${suffix}`;
+  if (parts[1]) {
+    return `${transposedMain}/${transposeSingleNote(parts[1], capo)}`;
+  }
+  return transposedMain;
 }
 
 export function getChordMidiNotes(chord: ChordDefinition, capo = 0): number[] {

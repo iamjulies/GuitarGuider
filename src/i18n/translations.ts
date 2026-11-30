@@ -100,6 +100,12 @@ export const UI_TEXT = {
     hitPerfect: { en: 'PERFECT BEAT!', vi: 'CHUẨN NHỊP!' },
     hitGood: { en: 'GOOD TIMING', vi: 'KHÁ ỔN!' },
     hitRest: { en: 'REST BEAT (Hold!)', vi: 'PHÁCH NGHỈ (Đừng quạt!)' },
+    fullSong: { en: 'Full Song', vi: 'Chơi Cả Bài' },
+    loopSection: { en: 'Loop Part', vi: 'Lặp Riêng Đoạn' },
+    songStructure: { en: 'Song Structure', vi: 'Cấu Trúc Bài Hát' },
+    originalKey: { en: 'Studio Key', vi: 'Tông Gốc' },
+    capoShapes: { en: 'Shapes', vi: 'Bộ thế bấm' },
+    sectionOf: { en: 'Part', vi: 'Đoạn' },
   },
   learn: {
     heroBadge: {

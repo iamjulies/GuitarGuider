@@ -35,10 +35,19 @@ export interface StrumBeat {
   label: string;
 }
 
+export type SongSectionId = 'intro' | 'verse' | 'pre-chorus' | 'chorus' | 'bridge' | 'outro';
+
 export interface SongSectionMeasure {
   chordId: string;
   beats: number;
   lyricCue?: string;
+}
+
+export interface SongSection {
+  id: SongSectionId;
+  label: BilingualText;
+  styleNote?: BilingualText;
+  measures: SongSectionMeasure[];
 }
 
 export interface SongDefinition {
@@ -48,6 +57,8 @@ export interface SongDefinition {
   year: number;
   vibeColor: string;
   difficulty: 1 | 2 | 3;
+  originalKey: string;
+  shapeKey: string;
   capo: number;
   bpm: number;
   style: 'strumming' | 'arpeggio';
@@ -56,7 +67,8 @@ export interface SongDefinition {
   chordsUsed: string[];
   description: BilingualText;
   artistNote: BilingualText;
-  progression: SongSectionMeasure[];
+  sections: SongSection[];
+  fullSongOrder: SongSectionId[];
 }
 
 export interface LessonStep {
