@@ -128,6 +128,24 @@ const STRUM_FOLK_SHUFFLE_4_4: StrumBeat[] = [
   { action: 'U', ticks: 1, label: '&' },
 ];
 
+// UG ("girl i've always been" · 190 BPM With Muted Strums): ↓ ↑ × ↑ · ↑ × ×
+const STRUM_GIRL_MUTED_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 1, accent: true, label: '1' },
+  { action: 'U', ticks: 1, label: '&' },
+  { action: 'X', ticks: 1, accent: true, label: '2' },
+  { action: 'U', ticks: 1, label: '&' },
+  { action: '-', ticks: 1, label: '3' },
+  { action: 'U', ticks: 1, label: '&' },
+  { action: 'X', ticks: 1, accent: true, label: '4' },
+  { action: 'X', ticks: 1, label: '&' },
+];
+
+// One-strum per bar (* - one strum ring out)
+const STRUM_ONE_STRUM_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 4, accent: true, label: '1' },
+  { action: '-', ticks: 4, label: '3' },
+];
+
 const STRUM_SWAY_6_8: StrumBeat[] = [
   { action: 'D', ticks: 3, accent: true, label: '1' },
   { action: 'D', ticks: 1, accent: true, label: '4' },
@@ -2382,6 +2400,9 @@ export const SONGS: SongDefinition[] = [
   // =========================================================================
   // 13. Olivia Rodrigo — girl i've always been (4/4 · 94 BPM · D Major · No Capo)
   // =========================================================================
+  // =========================================================================
+  // 13. Olivia Rodrigo — girl i've always been (Official Studio Audio 2:02 & UG Tab · D Major · No Capo · 4/4 · 190 BPM)
+  // =========================================================================
   {
     id: 'olivia-girl-ive-always-been',
     title: "girl i've always been",
@@ -2393,78 +2414,158 @@ export const SONGS: SongDefinition[] = [
     shapeKey: 'D Major',
     capo: 0,
     timeSignature: '4/4',
-    bpm: 94,
+    bpm: 190,
     style: 'strumming',
     patternName: {
-      en: 'Country-Folk Shuffle (♩ · ♪ ♪ · ♪ ♪ ♪ ♪)',
-      vi: 'Quạt Folk/Country nhún (♩ · ♪ ♪ · ♪ ♪ ♪ ♪)',
+      en: 'Country Muted Shuffle · 190 BPM (↓ ↑ × ↑ · ↑ × ×)',
+      vi: 'Quạt Country-Folk chặt dây · 190 BPM (↓ ↑ × ↑ · ↑ × ×)',
     },
-    pattern: STRUM_FOLK_SHUFFLE_4_4,
+    pattern: STRUM_GIRL_MUTED_4_4,
     chordsUsed: ['D', 'G', 'C'],
     description: {
-      en: 'Original Key: D Major (No Capo · 4/4 · 94 BPM). Snappy country-folk acoustic groove using D, G, and C with punchy 2-beat C → G turnarounds!',
-      vi: 'Tông gốc: D Major (Không Capo · Nhịp 4/4 · 94 BPM). Điệu quạt country-folk rộn ràng với D, G, C và cú bẻ nhịp 2 phách C → G cực bắt tai!',
+      en: 'Original Key: D Major (No Capo · 4/4 · 190 BPM). Complete 7-part studio arrangement: spoken N.C. opener + G* "5-6-5-6-7-8" count-in, snappy Verse 1, Chorus 1 (D→G→C→D), Post-Chorus (D→G→C→G), single-strum Verse 2 start, Chorus 2, and D* Outro.',
+      vi: 'Tông gốc: D Major (Không Capo · 4/4 · 190 BPM). Đủ 7 đoạn chuẩn bản thu 2:02: thoại mở đầu N.C. + G* đếm "5-6-7-8", quạt chặt dây × (190 BPM), Post-Chorus D→G→C→G, Verse 2 đánh điểm *, Chorus 2 và Outro D*.',
     },
     artistNote: {
-      en: 'Verified 94 BPM in 4/4! Keep the eighth-note up-down strums snappy and crisp for Olivia’s cheeky country-folk bounce.',
-      vi: 'Chuẩn 94 BPM nhịp 4/4! Quạt các nốt móc đơn (♪) thật gọn cổ tay để ra đúng chất country-folk tinh nghịch.',
+      en: 'Verified 190 BPM in 4/4 with muted strums (↓ ↑ × ↑ · ↑ × ×)! Intro opens with dialogue (N.C.), Verse 2 begins on punchy single strums (D* → G*), and the Chorus drops into the 4-bar D→G→C→G Post-Chorus hook!',
+      vi: 'Chuẩn tốc độ nhanh 190 BPM nhịp 4/4 kèm chặt dây × (↓ ↑ × ↑ · ↑ × ×)! Mở bài có thoại N.C. + G* đếm nhịp, sang Verse 2 đánh điểm * rồi bùng vào Chorus & Post-Chorus D→G→C→G!',
     },
     sections: [
       {
         id: 'intro',
         label: { en: 'Intro', vi: 'Intro' },
-        styleNote: { en: 'Crisp D ↔ G count-in groove', vi: 'Vào nhịp giòn giã D ↔ G' },
+        styleNote: {
+          en: '0:00–0:03 spoken N.C. → D(8) → G(8) → D(8) → G* count-in (0:00)',
+          vi: '0:00 thoại mở N.C. → D → G → D → G* đếm nhịp 5-6-7-8 (0:00)',
+        },
         measures: [
-          { chordId: 'D', beats: 4, lyricCue: 'Crisp folk count-in' },
-          { chordId: 'G', beats: 4, lyricCue: 'Bouncy lift' },
-          { chordId: 'D', beats: 4, lyricCue: 'Snappy groove' },
-          { chordId: 'G', beats: 4, lyricCue: 'Enter Verse' },
+          { chordId: 'N.C.', beats: 10, lyricCue: '0:00 Ready? Spoken opener (N.C.)' },
+          { chordId: 'D', beats: 8, lyricCue: '0:03 Acoustic guitar kicks in (D)' },
+          { chordId: 'G', beats: 8, lyricCue: '0:06 Country bounce (G)' },
+          { chordId: 'D', beats: 8, lyricCue: '0:08 Drive back (D)' },
+          { chordId: 'G', beats: 8, lyricCue: '0:11 Five, six, five, six, seven, eight (G*)' },
         ],
       },
       {
-        id: 'verse',
-        label: { en: 'Verse', vi: 'Verse' },
-        styleNote: { en: 'Cheeky D ↔ G ending with C(2) → G(2)', vi: 'D ↔ G rồi chốt nhanh C(2) → G(2)' },
+        id: 'verse-1',
+        label: { en: 'Verse 1', vi: 'Verse 1' },
+        styleNote: {
+          en: 'D(4)↔G(4) opening → 2-bar holds → C(4)→G(12) setup (0:13)',
+          vi: 'Đổi nhanh D↔G đầu đoạn rồi giữ 2 ô, chốt C(4)→G(12) (0:13)',
+        },
         measures: [
-          { chordId: 'D', beats: 4, lyricCue: 'Verse line 1' },
-          { chordId: 'G', beats: 4, lyricCue: 'Playful bounce' },
-          { chordId: 'D', beats: 4, lyricCue: 'Verse line 2' },
-          { chordId: 'G', beats: 4, lyricCue: 'Keep tempo crisp' },
-          { chordId: 'D', beats: 4, lyricCue: 'Verse line 3' },
-          { chordId: 'G', beats: 4, lyricCue: 'Build sass' },
-          { chordId: 'D', beats: 4, lyricCue: 'Pre-hook pause feel' },
-          { chordId: 'C', beats: 2, lyricCue: 'Quick 2-beat C!' },
-          { chordId: 'G', beats: 2, lyricCue: 'Quick 2-beat G into Chorus' },
+          { chordId: 'D', beats: 4, lyricCue: '0:13 Baby doll, you have...' },
+          { chordId: 'G', beats: 4, lyricCue: '0:15 ...changed / Always say' },
+          { chordId: 'D', beats: 4, lyricCue: "0:16 ...say / Cursin' me" },
+          { chordId: 'G', beats: 4, lyricCue: '0:17 ...trash my name' },
+          { chordId: 'D', beats: 8, lyricCue: '0:18 Rained over your parade (2 bars)' },
+          { chordId: 'G', beats: 8, lyricCue: "0:21 On my couch, fightin' tears (2 bars)" },
+          { chordId: 'D', beats: 8, lyricCue: '0:23 Cruel beyond my years (2 bars)' },
+          { chordId: 'G', beats: 8, lyricCue: "0:26 Walkin' out that door (2 bars)" },
+          { chordId: 'C', beats: 4, lyricCue: "0:28 Say you don't know..." },
+          { chordId: 'G', beats: 12, lyricCue: '0:30 ...me anymore (3 bars)' },
         ],
       },
       {
-        id: 'chorus',
-        label: { en: 'Chorus', vi: 'Chorus' },
-        styleNote: { en: 'Full shuffle on D → G → C → D', vi: 'Quạt dứt khoát D → G → C → D' },
+        id: 'chorus-1',
+        label: { en: 'Chorus 1', vi: 'Chorus 1' },
+        styleNote: {
+          en: 'D → G → C → D then D → G → C(4)→G(4) → D* (0:33)',
+          vi: 'Chuỗi D → G → C → D rồi D → G → C(4)→G(4) → D* (0:33)',
+        },
         measures: [
-          { chordId: 'D', beats: 4, lyricCue: 'Chorus line 1' },
-          { chordId: 'G', beats: 4, lyricCue: 'Bright strum' },
-          { chordId: 'C', beats: 4, lyricCue: 'Folk rock swagger' },
-          { chordId: 'D', beats: 4, lyricCue: 'Title hook!' },
-          { chordId: 'D', beats: 4, lyricCue: 'Chorus line 2' },
-          { chordId: 'G', beats: 4, lyricCue: 'Keep swinging' },
-          { chordId: 'C', beats: 2, lyricCue: '2-beat push' },
-          { chordId: 'G', beats: 2, lyricCue: '2-beat turnaround' },
-          { chordId: 'D', beats: 4, lyricCue: 'Land boldly on D' },
+          { chordId: 'D', beats: 8, lyricCue: '0:33 Captors I call friends (2 bars)' },
+          { chordId: 'G', beats: 8, lyricCue: '0:36 Panic rooms inside head (2 bars)' },
+          { chordId: 'C', beats: 8, lyricCue: '0:39 Down with crooked men (2 bars)' },
+          { chordId: 'D', beats: 8, lyricCue: "0:41 Girl I've always been (2 bars)" },
+          { chordId: 'D', beats: 8, lyricCue: '0:44 Wrapped up in the game (2 bars)' },
+          { chordId: 'G', beats: 8, lyricCue: '0:46 Woke up empty bed (2 bars)' },
+          { chordId: 'C', beats: 4, lyricCue: "0:49 Can't say..." },
+          { chordId: 'G', beats: 4, lyricCue: '0:50 ...perfect ten' },
+          { chordId: 'D', beats: 8, lyricCue: "0:51 Girl I've always been (D*)" },
+        ],
+      },
+      {
+        id: 'post-chorus',
+        label: { en: 'Post-Chorus', vi: 'Post-Chorus' },
+        styleNote: {
+          en: 'Quick 4-beat groove turnaround D → G → C → G (0:54)',
+          vi: 'Đoạn chuyển nhịp D → G → C → G mỗi hợp âm 4 phách (0:54)',
+        },
+        measures: [
+          { chordId: 'D', beats: 4, lyricCue: '0:54 Ah, mmm (D)' },
+          { chordId: 'G', beats: 4, lyricCue: '0:55 ...groove G' },
+          { chordId: 'C', beats: 4, lyricCue: '0:56 ...step C' },
+          { chordId: 'G', beats: 4, lyricCue: '0:57 ...drop into Verse 2' },
+        ],
+      },
+      {
+        id: 'verse-2',
+        label: { en: 'Verse 2', vi: 'Verse 2' },
+        styleNote: {
+          en: 'Starts with punchy D* → G* hits, kicks back into full strum at D (0:59)',
+          vi: 'Nửa đầu đánh điểm D* → G* gọn, từ D thứ 3 quạt sung trở lại (0:59)',
+        },
+        measures: [
+          { chordId: 'D', beats: 4, lyricCue: '0:59 Acting different (D*)' },
+          { chordId: 'G', beats: 4, lyricCue: '1:00 Not consistent (G*)' },
+          { chordId: 'D', beats: 4, lyricCue: '1:01 ...consistent (D*)' },
+          { chordId: 'G', beats: 4, lyricCue: "1:02 You'd be gettin' (G*)" },
+          { chordId: 'D', beats: 8, lyricCue: "1:04 Right from beginnin' (full strum)" },
+          { chordId: 'G', beats: 8, lyricCue: '1:06 On my case... how go? (2 bars)' },
+          { chordId: 'D', beats: 8, lyricCue: "1:09 Never dreamed I'd be cold (2 bars)" },
+          { chordId: 'G', beats: 8, lyricCue: '1:11 Venom on your tongue (2 bars)' },
+          { chordId: 'C', beats: 4, lyricCue: '1:14 Ask who I have...' },
+          { chordId: 'G', beats: 12, lyricCue: '1:15 ...become (3 bars)' },
+        ],
+      },
+      {
+        id: 'chorus-2',
+        label: { en: 'Chorus 2', vi: 'Chorus 2' },
+        styleNote: {
+          en: 'Full driving Chorus 2 ending into D* Outro (1:19)',
+          vi: 'Chorus 2 quạt đầy năng lượng nối sang Outro D* (1:19)',
+        },
+        measures: [
+          { chordId: 'D', beats: 8, lyricCue: '1:19 Well, captors call friends (2 bars)' },
+          { chordId: 'G', beats: 8, lyricCue: '1:21 Panic rooms inside head (2 bars)' },
+          { chordId: 'C', beats: 8, lyricCue: '1:24 Down with crooked men (2 bars)' },
+          { chordId: 'D', beats: 8, lyricCue: "1:27 Girl I've always been (2 bars)" },
+          { chordId: 'D', beats: 8, lyricCue: '1:29 Wrapped up in the game (2 bars)' },
+          { chordId: 'G', beats: 8, lyricCue: '1:32 Woke up empty bed (2 bars)' },
+          { chordId: 'C', beats: 4, lyricCue: "1:34 Can't say..." },
+          { chordId: 'G', beats: 4, lyricCue: '1:35 ...perfect ten' },
+          { chordId: 'D', beats: 8, lyricCue: "1:37 Girl I've always been (D*)" },
         ],
       },
       {
         id: 'outro',
         label: { en: 'Outro', vi: 'Outro' },
-        styleNote: { en: 'Sassy close ending firmly on D', vi: 'Chốt gọn gàng dứt khoát trên D' },
+        styleNote: {
+          en: 'One-strum D* hits ("Candle in the wind...") letting final vocal & ring fade (1:39)',
+          vi: 'Đánh điểm đơn D* ("Candle in the wind...") rồi ngân lắng kết bài (1:39)',
+        },
+        patternOverride: STRUM_ONE_STRUM_4_4,
+        patternNameOverride: {
+          en: 'Single-Strum Ring (* — 𝅗𝅥 —)',
+          vi: 'Đánh Điểm Đơn (* — 𝅗𝅥 —)',
+        },
         measures: [
-          { chordId: 'D', beats: 4, lyricCue: 'Outro line' },
-          { chordId: 'G', beats: 2, lyricCue: 'Quick nod' },
-          { chordId: 'D', beats: 4, lyricCue: 'Final closing D' },
+          { chordId: 'D', beats: 12, lyricCue: '1:39 Candle in the wind (D*)' },
+          { chordId: 'D', beats: 12, lyricCue: '1:43 Turn you out / in (D*)' },
+          { chordId: 'D', beats: 24, lyricCue: "1:47 Girl I've always been (final D* ring)" },
         ],
       },
     ],
-    fullSongOrder: ['intro', 'verse', 'chorus', 'verse', 'chorus', 'outro'],
+    fullSongOrder: [
+      'intro',
+      'verse-1',
+      'chorus-1',
+      'post-chorus',
+      'verse-2',
+      'chorus-2',
+      'outro',
+    ],
   },
 
   // =========================================================================

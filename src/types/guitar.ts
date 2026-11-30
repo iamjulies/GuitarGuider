@@ -53,6 +53,7 @@ export type SongSectionId =
   | 'chorus-1'
   | 'chorus-2'
   | 'chorus-3'
+  | 'post-chorus'
   | 'bridge'
   | 'interlude'
   | 'outro';
