@@ -3048,7 +3048,7 @@ export const SONGS: SongDefinition[] = [
     album: 'GUTS (spilled)',
     year: 2024,
     vibeColor: '#d97706',
-    difficulty: 1,
+    difficulty: 3,
     originalKey: 'D Major',
     shapeKey: 'D Major',
     capo: 0,

@@ -44,8 +44,12 @@ interface PracticeViewProps {
   theme: ThemeMode;
   initialSongId?: string;
   initialKeyboardMode?: boolean;
+  initialSpeedPct?: number;
   onInspectChord: (chordId: string) => void;
 }
+
+const clampPracticeSpeed = (pct?: number): number =>
+  Math.min(115, Math.max(50, Math.round((pct ?? 100) / 5) * 5));
 
 type RhythmFeedback = {
   type: 'perfect' | 'good' | 'rest';
@@ -181,6 +185,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   theme,
   initialSongId,
   initialKeyboardMode = false,
+  initialSpeedPct = 100,
   onInspectChord,
 }) => {
   const [selectedArtist, setSelectedArtist] = useState<string>('ALL');
@@ -202,7 +207,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [isPlaying, setIsPlaying] = useState(false);
   const [loopFullSong, setLoopFullSong] = useState(false);
   const [songCompleted, setSongCompleted] = useState(false);
-  const [speedPct, setSpeedPct] = useState(100);
+  const [speedPct, setSpeedPct] = useState(() => clampPracticeSpeed(initialSpeedPct));
   const [guideAudioOn, setGuideAudioOn] = useState(!initialKeyboardMode);
   const [metronomeOn, setMetronomeOn] = useState(true);
   const [waitMode, setWaitMode] = useState(false);
@@ -526,6 +531,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       setMetronomeOn(true);
     }
   }, [initialKeyboardMode]);
+
+  useEffect(() => {
+    setSpeedPct(clampPracticeSpeed(initialSpeedPct));
+  }, [initialSpeedPct]);
 
   useEffect(() => {
     if (currentChord) {

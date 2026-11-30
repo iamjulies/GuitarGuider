@@ -99,9 +99,13 @@ export interface SongDefinition {
   fullSongOrder: SongSectionId[];
 }
 
+export type LessonChapterNumber = 1 | 2 | 3 | 4 | 5 | 6;
+
 export interface LessonStep {
   id: string;
   day: number;
+  chapter: LessonChapterNumber;
+  chapterTitle?: BilingualText;
   title: BilingualText;
   subtitle: BilingualText;
   durationMin: number;
@@ -111,6 +115,8 @@ export interface LessonStep {
   practiceChords?: string[];
   linkedSongId?: string;
   linkedTab?: AppTab;
+  recommendedSpeedPct?: number;
+  isBoss?: boolean;
 }
 
 export interface PitchResult {

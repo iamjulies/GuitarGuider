@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Scale } from 'lucide-react';
 import { AppTab, Language, ThemeMode } from './types/guitar';
+import { LESSONS } from './data/lessons';
 import { UI_TEXT, t } from './i18n/translations';
 import { Navbar } from './components/layout/Navbar';
 import { DisclaimerModal } from './components/layout/DisclaimerModal';
@@ -15,11 +16,14 @@ const STORAGE_KEYS = {
   progress: 'guitarguider_completed_lessons',
 };
 
+const VALID_LESSON_IDS = new Set(LESSONS.map((l) => l.id));
+
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('learn');
   const [selectedSongId, setSelectedSongId] = useState<string>('olivia-drivers-license');
   const [selectedChordId, setSelectedChordId] = useState<string>('G');
   const [startKeyboardMode, setStartKeyboardMode] = useState(false);
+  const [selectedSpeedPct, setSelectedSpeedPct] = useState<number>(100);
   const [disclaimerOpen, setDisclaimerOpen] = useState(false);
 
   const [theme, setTheme] = useState<ThemeMode>(() => {
@@ -35,7 +39,9 @@ export function App() {
   const [completedLessons, setCompletedLessons] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.progress);
-      return saved ? (JSON.parse(saved) as string[]) : [];
+      if (!saved) return [];
+      const parsed = JSON.parse(saved) as string[];
+      return Array.isArray(parsed) ? parsed.filter((id) => VALID_LESSON_IDS.has(id)) : [];
     } catch {
       return [];
     }
@@ -61,10 +67,13 @@ export function App() {
 
   const handleNavigate = (
     tab: AppTab,
-    options?: { songId?: string; chordId?: string; keyboardMode?: boolean }
+    options?: { songId?: string; chordId?: string; keyboardMode?: boolean; speedPct?: number }
   ) => {
     if (options?.songId) setSelectedSongId(options.songId);
     if (options?.chordId) setSelectedChordId(options.chordId);
+    if (tab === 'practice') {
+      setSelectedSpeedPct(options?.speedPct ?? 100);
+    }
     setStartKeyboardMode(Boolean(options?.keyboardMode));
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -105,6 +114,7 @@ export function App() {
             theme={theme}
             initialSongId={selectedSongId}
             initialKeyboardMode={startKeyboardMode}
+            initialSpeedPct={selectedSpeedPct}
             onInspectChord={(chordId) => handleNavigate('chords', { chordId })}
           />
         )}
