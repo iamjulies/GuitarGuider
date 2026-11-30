@@ -582,6 +582,69 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Đúng thế bấm Intro bài "traitor" (x-2-3-4-3-x): né hai dây E ngoài cùng, rải 4 dây giữa cho ra đúng đoạn ngân mở bài.',
     },
   },
+  G7: {
+    id: 'G7',
+    name: 'G7',
+    fullName: { en: 'G Dominant 7 (Open Tension)', vi: 'Sol 7 (G Dominant 7)' },
+    difficulty: 'beginner',
+    frets: [3, 2, 0, 0, 0, 1],
+    fingers: [3, 2, 0, 0, 0, 1],
+    pitchClasses: [7, 11, 2, 5], // G, B, D, F
+    rootPc: 7,
+    vibeTag: { en: 'Chorus Lift · "hope ur ok"', vi: 'Lên cao trào · Điệp khúc "hope ur ok"' },
+    tip: {
+      en: 'Walk down on string 1: G (fret 3) → G6 (open 0) → G7 (fret 1) right before landing back on C!',
+      vi: 'Chạy nốt giảm dần trên dây 1: G (ngăn 3) → G6 (buông 0) → G7 (ngăn 1) rồi đáp mượt về C trong "hope ur ok"!',
+    },
+  },
+  Bm: {
+    id: 'Bm',
+    name: 'Bm',
+    fullName: { en: 'B Minor (A-Shape Barre)', vi: 'Si Thứ (Bm Chặn)' },
+    difficulty: 'intermediate',
+    frets: [-1, 2, 4, 4, 3, 2],
+    fingers: [0, 1, 3, 4, 2, 1],
+    barre: { fret: 2, fromString: 1, toString: 5 },
+    pitchClasses: [11, 2, 6], // B, D, F#
+    rootPc: 11,
+    vibeTag: { en: 'Bittersweet Minor · "lacy"', vi: 'Thứ da diết · "lacy"' },
+    tip: {
+      en: 'A-shape barre at fret 2. Fingerpick "lacy" softly — focus on clean fretting on strings 5-4-3-2 if the full barre buzzes.',
+      vi: 'Chặn ngăn 2 dáng Am. Khi rải ngón bài "lacy", hãy ưu tiên bấm chắc dây 5-4-3-2 để hợp âm vang tròn tiếng.',
+    },
+  },
+  'F#m': {
+    id: 'F#m',
+    name: 'F#m',
+    fullName: { en: 'F# Minor (Em-Shape Barre)', vi: 'Fa Thăng Thứ (F#m Chặn)' },
+    difficulty: 'intermediate',
+    frets: [2, 4, 4, 2, 2, 2],
+    fingers: [1, 3, 4, 1, 1, 1],
+    barre: { fret: 2, fromString: 0, toString: 5 },
+    pitchClasses: [6, 9, 1], // F#, A, C#
+    rootPc: 6,
+    vibeTag: { en: 'Dreamy Ache · "lacy" Chorus', vi: 'Nỗi buồn mơ màng · Điệp khúc "lacy"' },
+    tip: {
+      en: 'Em-shape barre at fret 2 (one fret above F). Press gently with the bony side of your index finger so treble strings ring cleanly.',
+      vi: 'Dáng Em chặn ngăn 2 (cao hơn F 1 ngăn). Ép nhẹ cạnh ngón trỏ để dây 3-2-1 vang sáng khi rải điệp khúc "lacy".',
+    },
+  },
+  Gm: {
+    id: 'Gm',
+    name: 'Gm',
+    fullName: { en: 'G Minor (Em-Shape Barre)', vi: 'Sol Thứ (Gm Chặn)' },
+    difficulty: 'intermediate',
+    frets: [3, 5, 5, 3, 3, 3],
+    fingers: [1, 3, 4, 1, 1, 1],
+    barre: { fret: 3, fromString: 0, toString: 5 },
+    pitchClasses: [7, 10, 2], // G, Bb, D
+    rootPc: 7,
+    vibeTag: { en: 'Minor Plunge · "lacy" Hook', vi: 'Rơi nhẹ màu thứ · Kết điệp khúc "lacy"' },
+    tip: {
+      en: 'Slide your F#m barre up 1 fret to fret 3! Used at the end of "lacy" chorus for that signature bittersweet minor turn from G major.',
+      vi: 'Dịch thế chặn F#m lên 1 ngăn thành chặn ngăn 3! Chuyển từ G trưởng về Gm cuối điệp khúc "lacy" tạo màu buồn cực đắt.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -589,6 +652,7 @@ export const CHORD_ORDER = [
   'G',
   'Gmaj7',
   'G6',
+  'G7',
   'C',
   'C6',
   'Cmaj7',
@@ -617,8 +681,11 @@ export const CHORD_ORDER = [
   'C#maj7',
   'Dm',
   'Dm7',
+  'Bm',
   'Bm7',
   'B7',
+  'F#m',
+  'Gm',
   'G/F#',
   'D/F#',
   'Fm',

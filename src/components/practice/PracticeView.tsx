@@ -25,6 +25,7 @@ import { UI_TEXT, t } from '../../i18n/translations';
 import { acousticAudio } from '../../audio/synth';
 import { MicChordSession } from '../../audio/chordDetector';
 import { GuitarCanvas } from '../three/GuitarCanvas';
+import { SyncedLyricsPanel } from './SyncedLyricsPanel';
 
 interface PracticeViewProps {
   lang: Language;
@@ -1022,6 +1023,22 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               </div>
             </div>
           )}
+
+          {/* === SPOTIFY / APPLE-MUSIC STYLE SYNCED LYRICS & BEAT STAGE === */}
+          <SyncedLyricsPanel
+            song={song}
+            lang={lang}
+            practiceScope={practiceScope}
+            orderIdx={orderIdx}
+            measureIdx={safeMeasureIdx}
+            tickIdx={safeTickIdx}
+            measureTotalTicks={measureTotalTicks}
+            isPlaying={isPlaying}
+            speedPct={speedPct}
+            onSeek={(nextOrder, nextMeasure) =>
+              resetCursor(practiceScope === 'full' ? nextOrder : 0, nextMeasure, 0, !isPlaying)
+            }
+          />
 
           {/* === SONG STRUCTURE + VARIABLE-DURATION CHORD TIMELINE === */}
           <div className="studio-card rounded-3xl p-5">
