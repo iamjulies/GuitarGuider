@@ -48,6 +48,7 @@ export type SongSectionId =
   | 'pre-chorus'
   | 'pre-chorus-1'
   | 'pre-chorus-2'
+  | 'pre-chorus-3'
   | 'chorus'
   | 'chorus-1'
   | 'chorus-2'
