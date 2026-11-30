@@ -114,7 +114,8 @@ class AcousticAudioEngine {
     chord: ChordDefinition,
     requestedStringIdx: number,
     capo = 0,
-    velocity = 0.72
+    velocity = 0.72,
+    durationSec = 2.0
   ): number {
     let actualIdx = requestedStringIdx;
     // If bass note requested (0) and string 6 is muted, pick chord's actual lowest bass string
@@ -125,7 +126,7 @@ class AcousticAudioEngine {
     if (fret < 0) return -1;
 
     const midi = STANDARD_TUNING_MIDI[actualIdx] + capo + fret;
-    this.playGuitarNote(midiToFreq(midi), 0, velocity, 2.2);
+    this.playGuitarNote(midiToFreq(midi), 0, velocity, durationSec);
     return actualIdx;
   }
 
@@ -134,19 +135,20 @@ class AcousticAudioEngine {
     capo = 0,
     direction: 'D' | 'U' = 'D',
     velocity = 0.7,
-    onStringPluck?: (stringIdx: number) => void
+    onStringPluck?: (stringIdx: number) => void,
+    durationSec = 1.8
   ): void {
     const order = direction === 'D' ? [0, 1, 2, 3, 4, 5] : [5, 4, 3, 2, 1, 0];
     let step = 0;
-    const spreadSec = direction === 'D' ? 0.022 : 0.017;
+    const spreadSec = direction === 'D' ? 0.022 : 0.015;
 
     order.forEach((sIdx) => {
       const fret = chord.frets[sIdx];
       if (fret < 0) return;
       const midi = STANDARD_TUNING_MIDI[sIdx] + capo + fret;
       const delay = step * spreadSec;
-      const vel = direction === 'U' ? velocity * 0.82 : velocity;
-      this.playGuitarNote(midiToFreq(midi), delay, vel, 1.9);
+      const vel = direction === 'U' ? velocity * 0.78 : velocity;
+      this.playGuitarNote(midiToFreq(midi), delay, vel, durationSec);
       if (onStringPluck) {
         window.setTimeout(() => onStringPluck(sIdx), Math.round(delay * 1000));
       }

@@ -18,7 +18,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { CameraPreset, Language, SongSectionId, ThemeMode } from '../../types/guitar';
+import { CameraPreset, Language, SongSectionId, StrumBeat, ThemeMode } from '../../types/guitar';
 import { SONGS } from '../../data/songs';
 import { CHORDS, transposeChordName } from '../../data/chords';
 import { UI_TEXT, t } from '../../i18n/translations';
@@ -42,6 +42,28 @@ type RhythmFeedback = {
 
 type PracticeScope = 'full' | SongSectionId;
 
+interface ExpandedPatternEvent extends StrumBeat {
+  startTick: number;
+  endTick: number; // exclusive
+}
+
+const NOTE_SYMBOL: Record<1 | 2 | 3 | 4, string> = {
+  1: '♪',
+  2: '♩',
+  3: '♩.',
+  4: '𝅗𝅥',
+};
+
+function expandPattern(pattern: StrumBeat[]): { events: ExpandedPatternEvent[]; totalTicks: number } {
+  let cursor = 0;
+  const events: ExpandedPatternEvent[] = pattern.map((beat) => {
+    const startTick = cursor;
+    cursor += beat.ticks;
+    return { ...beat, startTick, endTick: cursor };
+  });
+  return { events, totalTicks: Math.max(1, cursor) };
+}
+
 export const PracticeView: React.FC<PracticeViewProps> = ({
   lang,
   theme,
@@ -54,12 +76,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     SONGS.some((s) => s.id === initialSongId) ? (initialSongId as string) : SONGS[0].id
   );
   const [practiceScope, setPracticeScope] = useState<PracticeScope>('full');
-  const [orderIdx, setOrderIdx] = useState(0); // Position in song.fullSongOrder when practiceScope === 'full'
+  const [orderIdx, setOrderIdx] = useState(0);
   const [measureIdx, setMeasureIdx] = useState(0);
-  const [stepIdx, setStepIdx] = useState(0); // 0..7 (8th notes per 4-beat measure)
+  const [tickIdx, setTickIdx] = useState(0); // Eighth-note tick inside current chord measure
 
   const [isPlaying, setIsPlaying] = useState(false);
-  const [speedPct, setSpeedPct] = useState(85);
+  const [speedPct, setSpeedPct] = useState(90);
   const [guideAudioOn, setGuideAudioOn] = useState(!initialKeyboardMode);
   const [metronomeOn, setMetronomeOn] = useState(true);
   const [waitMode, setWaitMode] = useState(false);
@@ -97,7 +119,6 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
   const song = SONGS.find((s) => s.id === songId) ?? SONGS[0];
 
-  // Resolve currently active section (either Full Song step or Looped single section)
   const activeSectionId: SongSectionId =
     practiceScope === 'full'
       ? song.fullSongOrder[orderIdx % song.fullSongOrder.length]
@@ -106,11 +127,37 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const activeSection =
     song.sections.find((sec) => sec.id === activeSectionId) ?? song.sections[0];
 
+  const activePattern = activeSection.patternOverride ?? song.pattern;
+  const activePatternName = activeSection.patternNameOverride ?? song.patternName;
+
+  const { events: patternEvents, totalTicks: patternTotalTicks } = useMemo(
+    () => expandPattern(activePattern),
+    [activePattern]
+  );
+
   const safeMeasureIdx = measureIdx % activeSection.measures.length;
   const currentMeasure = activeSection.measures[safeMeasureIdx];
   const currentChord = CHORDS[currentMeasure.chordId] ?? CHORDS.G;
 
-  // Compute upcoming chord (including crossing into the next section in Full Song mode!)
+  // Real duration of current chord in eighth-note ticks!
+  // 6/8 stores eighth-note counts directly (e.g. 3, 6, 12); 4/4 & 3/4 store quarter-note beats (e.g. 1, 2, 3, 4, 6, 8 -> *2 ticks)
+  const measureTotalTicks =
+    song.timeSignature === '6/8'
+      ? Math.max(1, Math.round(currentMeasure.beats))
+      : Math.max(2, Math.round(currentMeasure.beats * 2));
+
+  const safeTickIdx = tickIdx % measureTotalTicks;
+  const localPatternTick = safeTickIdx % patternTotalTicks;
+
+  const activeEventIdx = useMemo(
+    () =>
+      patternEvents.findIndex(
+        (ev) => localPatternTick >= ev.startTick && localPatternTick < ev.endTick
+      ),
+    [patternEvents, localPatternTick]
+  );
+
+  // Compute upcoming chord (including crossing into next section in Full Song mode)
   const { nextChordId, nextSectionLabel } = useMemo(() => {
     if (safeMeasureIdx + 1 < activeSection.measures.length) {
       return {
@@ -135,13 +182,21 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
   const effectiveBpm = Math.round((song.bpm * speedPct) / 100);
 
+  // Exact eighth-note tick duration in ms based on real time signature!
+  // 6/8: BPM = dotted-quarter (= 3 eighth-notes) -> tickMs = 60 / (bpm * 3) * 1000
+  // 4/4 & 3/4: BPM = quarter-note (= 2 eighth-notes) -> tickMs = 60 / (bpm * 2) * 1000
+  const tickMs =
+    song.timeSignature === '6/8'
+      ? (60 / (effectiveBpm * 3)) * 1000
+      : (60 / (effectiveBpm * 2)) * 1000;
+
   useEffect(() => {
     if (initialSongId && SONGS.some((s) => s.id === initialSongId)) {
       setSongId(initialSongId);
       setPracticeScope('full');
       setOrderIdx(0);
       setMeasureIdx(0);
-      setStepIdx(0);
+      setTickIdx(0);
       setIsPlaying(false);
       setWaitingForChord(false);
     }
@@ -156,7 +211,6 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     }
   }, [initialKeyboardMode]);
 
-  // Sync live mic target whenever chord or song changes
   useEffect(() => {
     micSessionRef.current?.setTarget(currentChord.id, song.capo);
   }, [currentChord.id, song.capo]);
@@ -180,69 +234,86 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     setRhythmFeedback({ type, label, id });
     if (type === 'perfect') {
       setJustMatched(true);
-      window.setTimeout(() => setJustMatched(false), 320);
+      window.setTimeout(() => setJustMatched(false), 300);
     }
     window.setTimeout(() => {
       setRhythmFeedback((curr) => (curr && curr.id === id ? null : curr));
     }, 650);
   }, []);
 
-  // Trigger manual strum or pluck in No-Guitar Keyboard Mode
+  // Trigger manual strum or pluck in No-Guitar Keyboard Mode (duration-aware!)
   const performKeyboardAction = useCallback(
     (forcedDirection?: 'D' | 'U', forcedStringIdx?: number) => {
       setPadPressed(true);
-      window.setTimeout(() => setPadPressed(false), 120);
+      window.setTimeout(() => setPadPressed(false), 110);
 
-      const beatObj = song.pattern[stepIdx % song.pattern.length];
+      const currEvent = patternEvents[activeEventIdx] ?? patternEvents[0];
+      const sustainSec = Math.min(2.4, Math.max(0.9, ((currEvent?.ticks ?? 2) * tickMs) / 1000 * 2.1));
 
       if (typeof forcedStringIdx === 'number') {
-        const actual = acousticAudio.pluckChordString(currentChord, forcedStringIdx, song.capo, 0.8);
+        const actual = acousticAudio.pluckChordString(
+          currentChord,
+          forcedStringIdx,
+          song.capo,
+          0.8,
+          sustainSec
+        );
         if (actual >= 0) triggerPluckVisual(actual);
-      } else if (song.style === 'arpeggio') {
+      } else if (currEvent?.action === 'P' || song.style === 'arpeggio') {
         const targetString =
-          beatObj && beatObj.action === 'P' && typeof beatObj.stringIdx === 'number'
-            ? beatObj.stringIdx
+          currEvent && currEvent.action === 'P' && typeof currEvent.stringIdx === 'number'
+            ? currEvent.stringIdx
             : 0;
-        const actual = acousticAudio.pluckChordString(currentChord, targetString, song.capo, 0.82);
+        const actual = acousticAudio.pluckChordString(
+          currentChord,
+          targetString,
+          song.capo,
+          0.82,
+          sustainSec
+        );
         if (actual >= 0) triggerPluckVisual(actual);
       } else {
         const dir: 'D' | 'U' =
-          forcedDirection ?? (beatObj && beatObj.action === 'U' ? 'U' : 'D');
-        acousticAudio.strumChord(currentChord, song.capo, dir, 0.8, triggerPluckVisual);
+          forcedDirection ?? (currEvent && currEvent.action === 'U' ? 'U' : 'D');
+        acousticAudio.strumChord(currentChord, song.capo, dir, 0.8, triggerPluckVisual, sustainSec);
       }
 
       if (!isPlaying) return;
 
-      const hitKey = `${orderIdx}-${safeMeasureIdx}-${stepIdx}`;
+      const hitKey = `${orderIdx}-${safeMeasureIdx}-${activeEventIdx}-${Math.floor(
+        safeTickIdx / patternTotalTicks
+      )}`;
       if (lastHitKeyRef.current === hitKey) return;
       lastHitKeyRef.current = hitKey;
 
       setAttempts((a) => a + 1);
 
-      if (beatObj && beatObj.action !== '-') {
+      if (currEvent && currEvent.action !== '-') {
+        const isExactStart = localPatternTick === currEvent.startTick;
         setHits((h) => h + 1);
         setCombo((c) => c + 1);
-        flashFeedback('perfect', t(UI_TEXT.practice.hitPerfect, lang));
+        flashFeedback(
+          isExactStart ? 'perfect' : 'good',
+          isExactStart ? t(UI_TEXT.practice.hitPerfect, lang) : t(UI_TEXT.practice.hitGood, lang)
+        );
       } else {
-        const prevBeat = song.pattern[(stepIdx - 1 + song.pattern.length) % song.pattern.length];
-        const nextBeat = song.pattern[(stepIdx + 1) % song.pattern.length];
-        if (prevBeat?.action !== '-' || nextBeat?.action !== '-') {
-          setHits((h) => h + 1);
-          setCombo((c) => c + 1);
-          flashFeedback('good', t(UI_TEXT.practice.hitGood, lang));
-        } else {
-          setCombo(0);
-          flashFeedback('rest', t(UI_TEXT.practice.hitRest, lang));
-        }
+        setCombo(0);
+        flashFeedback('rest', t(UI_TEXT.practice.hitRest, lang));
       }
     },
     [
-      song,
-      stepIdx,
+      patternEvents,
+      activeEventIdx,
+      tickMs,
       currentChord,
+      song.capo,
+      song.style,
       isPlaying,
       orderIdx,
       safeMeasureIdx,
+      safeTickIdx,
+      patternTotalTicks,
+      localPatternTick,
       triggerPluckVisual,
       flashFeedback,
       lang,
@@ -333,48 +404,66 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
     if (ok) {
       setWaitMode(true);
-      if (isPlaying && stepIdx === 0) {
+      if (isPlaying && safeTickIdx === 0) {
         setWaitingForChord(true);
       }
     }
   };
 
-  // Core rhythmic sequencer loop (eighth-note steps across sections & full song)
+  // === TRUE VARIABLE-DURATION & MULTI-METER SEQUENCER (4/4, 6/8, 3/4) ===
   useEffect(() => {
     if (!isPlaying || waitingForChord) return;
 
-    const eighthNoteMs = (60 / effectiveBpm / 2) * 1000;
-    const beatObj = song.pattern[stepIdx % song.pattern.length];
+    const barTicks = song.timeSignature === '4/4' ? 8 : 6;
+    const barTick = safeTickIdx % barTicks;
 
-    if (metronomeOn && stepIdx % 2 === 0) {
-      acousticAudio.playMetronomeClick(stepIdx === 0);
+    // Accurate musical metronome accent per time signature
+    if (metronomeOn) {
+      if (song.timeSignature === '6/8') {
+        if (barTick === 0) acousticAudio.playMetronomeClick(true);
+        else if (barTick === 3) acousticAudio.playMetronomeClick(false);
+      } else {
+        // 4/4 (0, 2, 4, 6) and 3/4 (0, 2, 4)
+        if (barTick % 2 === 0) {
+          acousticAudio.playMetronomeClick(barTick === 0);
+        }
+      }
     }
 
-    if (guideAudioOn && beatObj) {
-      if (beatObj.action === 'D' || beatObj.action === 'U') {
+    // Trigger strum/pluck ONLY on the exact start tick of a musical note event!
+    const startingEvent = patternEvents.find((ev) => ev.startTick === localPatternTick);
+    if (guideAudioOn && startingEvent && startingEvent.action !== '-') {
+      // Scale note ring/sustain to match its musical note value (♪ crisp vs ♩. / 𝅗𝅥 lush!)
+      const sustainSec = Math.min(
+        2.6,
+        Math.max(0.75, ((startingEvent.ticks * tickMs) / 1000) * 2.15)
+      );
+      if (startingEvent.action === 'D' || startingEvent.action === 'U') {
         acousticAudio.strumChord(
           currentChord,
           song.capo,
-          beatObj.action,
-          beatObj.accent ? 0.78 : 0.56,
-          triggerPluckVisual
+          startingEvent.action,
+          startingEvent.accent ? 0.78 : 0.56,
+          triggerPluckVisual,
+          sustainSec
         );
-      } else if (beatObj.action === 'P' && typeof beatObj.stringIdx === 'number') {
+      } else if (startingEvent.action === 'P' && typeof startingEvent.stringIdx === 'number') {
         const actual = acousticAudio.pluckChordString(
           currentChord,
-          beatObj.stringIdx,
+          startingEvent.stringIdx,
           song.capo,
-          beatObj.accent ? 0.8 : 0.62
+          startingEvent.accent ? 0.8 : 0.6,
+          sustainSec
         );
         if (actual >= 0) triggerPluckVisual(actual);
       }
     }
 
     const timer = window.setTimeout(() => {
-      const nextStep = stepIdx + 1;
-      if (nextStep >= song.pattern.length) {
+      const nextTick = safeTickIdx + 1;
+      if (nextTick >= measureTotalTicks) {
         const nextMeasureInSec = safeMeasureIdx + 1;
-        setStepIdx(0);
+        setTickIdx(0);
         if (nextMeasureInSec >= activeSection.measures.length) {
           setMeasureIdx(0);
           if (practiceScope === 'full') {
@@ -387,20 +476,23 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           setWaitingForChord(true);
         }
       } else {
-        setStepIdx(nextStep);
+        setTickIdx(nextTick);
       }
-    }, eighthNoteMs);
+    }, tickMs);
 
     return () => window.clearTimeout(timer);
   }, [
     isPlaying,
     waitingForChord,
-    stepIdx,
+    safeTickIdx,
+    localPatternTick,
+    measureTotalTicks,
     safeMeasureIdx,
     activeSection.measures.length,
     practiceScope,
-    effectiveBpm,
+    tickMs,
     song,
+    patternEvents,
     currentChord,
     guideAudioOn,
     metronomeOn,
@@ -413,7 +505,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     setPracticeScope('full');
     setOrderIdx(0);
     setMeasureIdx(0);
-    setStepIdx(0);
+    setTickIdx(0);
     setIsPlaying(false);
     setWaitingForChord(false);
     setCombo(0);
@@ -428,7 +520,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       setOrderIdx(0);
     }
     setMeasureIdx(0);
-    setStepIdx(0);
+    setTickIdx(0);
     setWaitingForChord(false);
     lastHitKeyRef.current = '';
   };
@@ -437,14 +529,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     setPracticeScope('full');
     setOrderIdx(idx);
     setMeasureIdx(0);
-    setStepIdx(0);
+    setTickIdx(0);
     setWaitingForChord(false);
     lastHitKeyRef.current = '';
   };
 
   const handlePlayToggle = () => {
     if (!isPlaying) {
-      if (waitMode && stepIdx === 0) {
+      if (waitMode && safeTickIdx === 0) {
         setWaitingForChord(true);
       }
       setIsPlaying(true);
@@ -457,7 +549,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const handleRestart = () => {
     setOrderIdx(0);
     setMeasureIdx(0);
-    setStepIdx(0);
+    setTickIdx(0);
     setWaitingForChord(false);
     setNailedCount(0);
     setCombo(0);
@@ -469,6 +561,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const handlePluck3D = (sIdx: number) => {
     const actual = acousticAudio.pluckChordString(currentChord, sIdx, song.capo, 0.76);
     if (actual >= 0) triggerPluckVisual(actual);
+  };
+
+  const formatBeatsBadge = (beats: number): string => {
+    if (song.timeSignature === '6/8') {
+      return `${beats}/8`;
+    }
+    return `${beats} ${t(UI_TEXT.practice.beatsUnit, lang)}`;
   };
 
   const accuracyPct = attempts > 0 ? Math.round((hits / attempts) * 100) : 100;
@@ -581,11 +680,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 <span className="rounded-md bg-black/5 px-2 py-0.5 font-mono dark:bg-white/5">
                   {item.originalKey}
                 </span>
+                <span className="rounded-md bg-black/5 px-2 py-0.5 font-mono font-semibold text-[var(--accent)] dark:bg-white/5">
+                  {item.timeSignature}
+                </span>
                 <span className="rounded-md bg-black/5 px-2 py-0.5 font-mono dark:bg-white/5">
                   {item.bpm} BPM
-                </span>
-                <span className="ml-auto font-mono text-[10px] opacity-80">
-                  {item.sections.length} {lang === 'vi' ? 'đoạn' : 'parts'}
                 </span>
               </div>
             </button>
@@ -646,11 +745,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 <div className="font-mono text-[11px] text-[var(--text-muted)]">
                   {song.style === 'arpeggio'
                     ? lang === 'vi'
-                      ? 'Phím SPACE: Rải theo nhịp · Phím 6→1: Gảy từng dây'
-                      : 'SPACE: Pluck beat · Keys 6→1: Individual strings'
+                      ? 'Phím SPACE: Rải theo trường độ · Phím 6→1: Gảy từng dây'
+                      : 'SPACE: Pluck on beat · Keys 6→1: Individual strings'
                     : lang === 'vi'
-                    ? 'Phím SPACE / ↓ / ↑: Quạt chả đúng nhịp'
-                    : 'SPACE / ↓ / ↑: Strum on highlighted beat'}
+                    ? 'Phím SPACE / ↓ / ↑: Quạt đúng ô nhịp sáng'
+                    : 'SPACE / ↓ / ↑: Strum on highlighted note'}
                 </div>
               </div>
 
@@ -703,10 +802,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             </div>
           )}
 
-          {/* === SONG STRUCTURE + FULL SONG / SECTION LOOP SELECTOR === */}
+          {/* === SONG STRUCTURE + VARIABLE-DURATION CHORD TIMELINE === */}
           <div className="studio-card rounded-3xl p-5">
-            {/* Verified Original Key + Capo Math Header */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3.5" style={{ borderColor: 'var(--border-subtle)' }}>
+            {/* Verified Original Key + Capo + Meter Header */}
+            <div
+              className="flex flex-wrap items-center justify-between gap-2 border-b pb-3.5"
+              style={{ borderColor: 'var(--border-subtle)' }}
+            >
               <div>
                 <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   {song.artist} — {song.title}
@@ -720,6 +822,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       ? `Capo ${song.capo} · ${t(UI_TEXT.practice.capoShapes, lang)} ${song.shapeKey}`
                       : `No Capo · ${song.shapeKey}`}
                   </span>
+                  <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono font-semibold text-emerald-500">
+                    {t(UI_TEXT.practice.timeSig, lang)} {song.timeSignature}
+                  </span>
                 </div>
               </div>
 
@@ -730,7 +835,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               )}
             </div>
 
-            {/* Scope Selector: Full Song vs Loop Any Individual Part */}
+            {/* Scope Selector: Full Song vs Loop Any Part */}
             <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
@@ -767,9 +872,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               })}
             </div>
 
-            {/* Full Song Arrangement Map Strip (visible when playing Full Song!) */}
+            {/* Full Song Arrangement Map Strip */}
             {practiceScope === 'full' && (
-              <div className="mt-3 flex flex-wrap items-center gap-1.5 rounded-2xl p-2.5" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+              <div
+                className="mt-3 flex flex-wrap items-center gap-1.5 rounded-2xl p-2.5"
+                style={{ backgroundColor: 'var(--bg-secondary)' }}
+              >
                 <span className="mr-1 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                   {t(UI_TEXT.practice.songStructure, lang)}:
                 </span>
@@ -797,7 +905,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               </div>
             )}
 
-            {/* Chord Progression Measures of Active Section */}
+            {/* Active Section Chord Measures WITH REAL BEAT DURATIONS */}
             <div className="mt-4 flex items-center justify-between text-xs">
               <span className="font-semibold text-[var(--text-primary)]">
                 {t(UI_TEXT.practice.sectionOf, lang)}:{' '}
@@ -811,7 +919,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               <span className="text-[var(--text-secondary)]">{currentMeasure.lyricCue}</span>
             </div>
 
-            <div className="mt-2.5 grid grid-cols-4 gap-2 sm:grid-cols-6">
+            <div className="mt-2.5 grid grid-cols-3 gap-2 sm:grid-cols-6">
               {activeSection.measures.map((m, idx) => {
                 const isCurrent = idx === safeMeasureIdx;
                 return (
@@ -820,25 +928,28 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     type="button"
                     onClick={() => {
                       setMeasureIdx(idx);
-                      setStepIdx(0);
+                      setTickIdx(0);
                       setWaitingForChord(false);
                     }}
-                    className={`relative cursor-pointer overflow-hidden rounded-2xl border py-3 text-center transition-all ${
+                    className={`relative cursor-pointer overflow-hidden rounded-2xl border px-1.5 py-2.5 text-center transition-all ${
                       isCurrent
                         ? 'scale-[1.03] border-[var(--accent)] bg-[var(--accent)] text-white shadow-md'
                         : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:border-[var(--accent)]'
                     }`}
                   >
                     <div className="font-mono text-sm font-bold sm:text-base">{m.chordId}</div>
-                    {song.capo > 0 && (
-                      <div className={`font-mono text-[9px] ${isCurrent ? 'text-white/80' : 'text-[var(--text-muted)]'}`}>
-                        {transposeChordName(m.chordId, song.capo)}
-                      </div>
-                    )}
+                    <div
+                      className={`mt-0.5 font-mono text-[9px] ${
+                        isCurrent ? 'text-white/90' : 'text-[var(--text-muted)]'
+                      }`}
+                    >
+                      {song.capo > 0 ? `${transposeChordName(m.chordId, song.capo)} · ` : ''}
+                      {formatBeatsBadge(m.beats)}
+                    </div>
                     {isCurrent && (
                       <div
-                        className="absolute bottom-0 left-0 h-1 bg-white/85 transition-all duration-100"
-                        style={{ width: `${((stepIdx + 1) / song.pattern.length) * 100}%` }}
+                        className="absolute bottom-0 left-0 h-1 bg-white/90 transition-all duration-100"
+                        style={{ width: `${((safeTickIdx + 1) / measureTotalTicks) * 100}%` }}
                       />
                     )}
                   </button>
@@ -846,43 +957,70 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               })}
             </div>
 
-            {/* Right-Hand Strumming / Arpeggio Pattern Visualizer */}
+            {/* === PROPORTIONAL NOTE-DURATION RHYTHM BAR (♪ ♩ ♩. 𝅗𝅥) === */}
             <div className="mt-5">
-              <div className="mb-2 flex items-center justify-between text-xs">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-semibold text-[var(--text-secondary)]">
-                  {t(UI_TEXT.practice.rhythmPattern, lang)}
+                  {t(UI_TEXT.practice.rhythmPattern, lang)} ({song.timeSignature})
                 </span>
                 <span className="font-mono text-[11px] text-[var(--accent)]">
-                  {t(song.patternName, lang)}
+                  {t(activePatternName, lang)}
                 </span>
               </div>
 
-              <div className="grid grid-cols-8 gap-1.5">
-                {song.pattern.map((beat, idx) => {
-                  const isActive = isPlaying && idx === stepIdx;
+              <div
+                className="grid gap-1.5"
+                style={{
+                  gridTemplateColumns: `repeat(${patternTotalTicks}, minmax(0, 1fr))`,
+                }}
+              >
+                {patternEvents.map((ev, idx) => {
+                  const isActive = isPlaying && idx === activeEventIdx;
+                  const noteTitle = t(UI_TEXT.practice.noteLegend[ev.ticks], lang);
                   return (
                     <div
-                      key={idx}
-                      className={`flex flex-col items-center justify-center rounded-xl border py-2 transition-all ${
+                      key={`${ev.startTick}-${idx}`}
+                      title={noteTitle}
+                      style={{ gridColumn: `span ${ev.ticks} / span ${ev.ticks}` }}
+                      className={`relative flex flex-col items-center justify-center rounded-xl border px-1 py-2.5 transition-all ${
                         isActive
-                          ? 'scale-105 border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm'
+                          ? 'scale-[1.03] border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm'
+                          : ev.action === '-'
+                          ? 'border-dashed border-[var(--border-subtle)] bg-transparent text-[var(--text-muted)]'
                           : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)]'
                       }`}
                     >
-                      <div className="flex h-5 items-center justify-center">
-                        {beat.action === 'D' && <ArrowDown className="h-4 w-4 stroke-[2.5]" />}
-                        {beat.action === 'U' && <ArrowUp className="h-4 w-4 stroke-[2.5]" />}
-                        {beat.action === 'P' && (
-                          <span className="font-mono text-xs font-bold">{beat.label}</span>
+                      {/* Note Value Symbol (♪, ♩, ♩., 𝅗𝅥) */}
+                      <span
+                        className={`absolute right-1.5 top-1 text-[11px] leading-none font-bold ${
+                          isActive ? 'text-white/90' : 'text-[var(--accent)] opacity-85'
+                        }`}
+                      >
+                        {NOTE_SYMBOL[ev.ticks]}
+                      </span>
+
+                      <div className="mt-1 flex h-5 items-center justify-center">
+                        {ev.action === 'D' && <ArrowDown className="h-4 w-4 stroke-[2.5]" />}
+                        {ev.action === 'U' && <ArrowUp className="h-4 w-4 stroke-[2.5]" />}
+                        {ev.action === 'P' && (
+                          <span className="font-mono text-xs font-bold">{ev.label}</span>
                         )}
-                        {beat.action === '-' && <span className="opacity-35">·</span>}
+                        {ev.action === '-' && <span className="font-mono text-xs opacity-50">—</span>}
                       </div>
+
                       <span className="mt-0.5 font-mono text-[10px] opacity-75">
-                        {beat.action === 'P' ? idx + 1 : beat.label}
+                        {ev.action === 'P' ? `t${ev.startTick + 1}` : ev.label}
                       </span>
                     </div>
                   );
                 })}
+              </div>
+
+              {/* Note Duration Legend */}
+              <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-[var(--text-muted)]">
+                {([1, 2, 3, 4] as const).map((tk) => (
+                  <span key={tk}>{t(UI_TEXT.practice.noteLegend[tk], lang)}</span>
+                ))}
               </div>
             </div>
           </div>
@@ -890,7 +1028,6 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
         {/* Right: Transport & Modes */}
         <div className="space-y-4 lg:col-span-4">
-          {/* Active & Next Chord Card */}
           <div className="studio-card rounded-3xl p-5">
             <div className="grid grid-cols-2 gap-3">
               <div
@@ -906,11 +1043,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 <div className="mt-1 font-display text-4xl leading-none sm:text-5xl">
                   {currentChord.name}
                 </div>
-                {song.capo > 0 && (
-                  <div className="mt-1 font-mono text-[11px] text-[var(--text-secondary)]">
-                    = {transposeChordName(currentChord.id, song.capo)}
-                  </div>
-                )}
+                <div className="mt-1 font-mono text-[11px] text-[var(--text-secondary)]">
+                  {song.capo > 0 ? `= ${transposeChordName(currentChord.id, song.capo)} · ` : ''}
+                  {formatBeatsBadge(currentMeasure.beats)}
+                </div>
               </div>
 
               <div
@@ -952,7 +1088,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               </div>
             )}
 
-            {/* Main Play / Pause / Restart Controls */}
+            {/* Play / Pause / Restart */}
             <div className="mt-5 flex items-center gap-2">
               <button
                 type="button"
@@ -984,7 +1120,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold">{t(UI_TEXT.practice.speed, lang)}</span>
                 <span className="font-mono font-bold text-[var(--accent)]">
-                  {speedPct}% · {effectiveBpm} BPM
+                  {speedPct}% · {effectiveBpm} BPM ({song.timeSignature})
                 </span>
               </div>
               <input
@@ -1004,7 +1140,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             </div>
 
             {/* Practice Modes */}
-            <div className="mt-5 space-y-2.5 border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div
+              className="mt-5 space-y-2.5 border-t pt-4"
+              style={{ borderColor: 'var(--border-subtle)' }}
+            >
               <button
                 type="button"
                 onClick={handleToggleKeyboardMode}
@@ -1067,7 +1206,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-muted)]'
                   }`}
                 >
-                  {guideAudioOn ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+                  {guideAudioOn ? (
+                    <Volume2 className="h-3.5 w-3.5" />
+                  ) : (
+                    <VolumeX className="h-3.5 w-3.5" />
+                  )}
                   <span>{t(UI_TEXT.practice.backingSound, lang)}</span>
                 </button>
 
@@ -1091,7 +1234,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>
-                {lang === 'vi' ? 'Ghi chú tông gốc & phong cách' : 'Verified Key & Artist Note'}
+                {lang === 'vi' ? 'Ghi chú tông gốc & nhịp điệu' : 'Verified Key & Rhythm Note'}
               </span>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">

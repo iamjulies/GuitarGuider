@@ -106,6 +106,15 @@ export const UI_TEXT = {
     originalKey: { en: 'Studio Key', vi: 'Tông Gốc' },
     capoShapes: { en: 'Shapes', vi: 'Bộ thế bấm' },
     sectionOf: { en: 'Part', vi: 'Đoạn' },
+    timeSig: { en: 'Meter', vi: 'Nhịp' },
+    beatsUnit: { en: 'beats', vi: 'phách' },
+    eighthUnit: { en: '8ths', vi: 'móc đơn' },
+    noteLegend: {
+      1: { en: '♪ Eighth (½ beat)', vi: '♪ Móc đơn (½ phách)' },
+      2: { en: '♩ Quarter (1 beat)', vi: '♩ Nốt đen (1 phách)' },
+      3: { en: '♩. Dotted (1½ beats)', vi: '♩. Đen chấm dôi (1½ phách)' },
+      4: { en: '𝅗𝅥 Half (2 beats)', vi: '𝅗𝅥 Nốt trắng (2 phách)' },
+    },
   },
   learn: {
     heroBadge: {

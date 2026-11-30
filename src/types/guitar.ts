@@ -26,9 +26,13 @@ export interface ChordDefinition {
   tip: BilingualText;
 }
 
+export type TimeSignature = '4/4' | '6/8' | '3/4';
+
 export interface StrumBeat {
   /** 'D' = down, 'U' = up, 'P' = pluck string, '-' = rest */
   action: 'D' | 'U' | 'P' | '-';
+  /** Note duration in eighth-note ticks: 1 = ♪ (eighth), 2 = ♩ (quarter), 3 = ♩. (dotted quarter), 4 = 𝅗𝅥 (half) */
+  ticks: 1 | 2 | 3 | 4;
   /** For 'P' (arpeggio), which string index 0..5 (0=Low E, 5=High E) */
   stringIdx?: number;
   accent?: boolean;
@@ -39,6 +43,7 @@ export type SongSectionId = 'intro' | 'verse' | 'pre-chorus' | 'chorus' | 'bridg
 
 export interface SongSectionMeasure {
   chordId: string;
+  /** In 4/4 & 3/4: quarter-note beats (e.g. 1, 2, 3, 4, 6, 8). In 6/8: eighth-note counts (e.g. 3 = half bar, 6 = 1 bar, 12 = 2 bars). */
   beats: number;
   lyricCue?: string;
 }
@@ -47,6 +52,9 @@ export interface SongSection {
   id: SongSectionId;
   label: BilingualText;
   styleNote?: BilingualText;
+  /** Optional rhythm pattern override for sections with different groove/intensity (e.g., sparse Intro vs driving Bridge) */
+  patternOverride?: StrumBeat[];
+  patternNameOverride?: BilingualText;
   measures: SongSectionMeasure[];
 }
 
@@ -60,6 +68,8 @@ export interface SongDefinition {
   originalKey: string;
   shapeKey: string;
   capo: number;
+  timeSignature: TimeSignature;
+  /** Quarter-note BPM for 4/4 & 3/4; dotted-quarter BPM for 6/8 */
   bpm: number;
   style: 'strumming' | 'arpeggio';
   patternName: BilingualText;
