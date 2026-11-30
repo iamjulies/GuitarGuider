@@ -53,8 +53,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             <Guitar className="h-5 w-5" />
           </div>
           <div>
-            <div className="font-display text-2xl leading-none tracking-tight">GuitarGuider</div>
-            <div className="hidden text-[11px] font-medium text-[var(--text-muted)] sm:block">
+            <div className="flex items-center gap-2">
+              <span className="font-display text-2xl leading-none tracking-tight">GuitarGuider</span>
+              <span
+                className="rounded-full border border-[var(--border)] bg-[var(--bg-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold leading-none text-[var(--text-muted)]"
+                title="Build version"
+              >
+                build12
+              </span>
+            </div>
+            <div className="hidden whitespace-nowrap text-[11px] font-medium text-[var(--text-muted)] lg:block">
               {t(UI_TEXT.brandTagline, lang)}
             </div>
           </div>
@@ -62,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Main Nav Tabs (Desktop) */}
         <nav
-          className="hidden items-center gap-1 rounded-full border p-1 md:flex"
+          className="hidden shrink-0 items-center gap-1 rounded-full border p-1 md:flex"
           style={{
             backgroundColor: 'var(--bg-secondary)',
             borderColor: 'var(--border-subtle)',
@@ -75,13 +83,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={id}
                 type="button"
                 onClick={() => onTabChange(id)}
-                className={`flex cursor-pointer items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
+                className={`flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-all lg:gap-2 lg:px-4 ${
                   active
                     ? 'bg-[var(--accent)] text-white shadow-sm'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="h-4 w-4 shrink-0" />
                 <span>{t(UI_TEXT.nav[id], lang)}</span>
               </button>
             );
@@ -89,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Right Controls: Lang + Theme + Disclaimer */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={onToggleLang}
