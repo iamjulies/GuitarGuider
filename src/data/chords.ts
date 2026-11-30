@@ -552,6 +552,36 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Đúng bước lướt Intro bài "Special" (x-x-0-2-3-x): né dây 1 để chỉ vang 3 nốt D - A - D cực gọn trước khi về F.',
     },
   },
+  C6: {
+    id: 'C6',
+    name: 'C6',
+    fullName: { en: 'C Major 6 (Open Color)', vi: 'Đô Trưởng 6 (C6 Mở)' },
+    difficulty: 'easy',
+    frets: [-1, 3, 2, 2, 1, 0],
+    fingers: [0, 3, 2, 4, 1, 0],
+    pitchClasses: [0, 4, 9], // C, E, A
+    rootPc: 0,
+    vibeTag: { en: 'Bittersweet Lift · "drivers license"', vi: 'Màu da diết · "drivers license"' },
+    tip: {
+      en: 'Hold an open C chord and tuck pinky (4) onto string 3 fret 2! Used right on "\'Cause you said forever" in "drivers license".',
+      vi: 'Giữ nguyên hợp âm C mở rồi bấm thêm ngón út (4) vào dây 3 ngăn 2! Đây chính là cú chuyển đắt giá ở câu "\'Cause you said forever".',
+    },
+  },
+  Bdim: {
+    id: 'Bdim',
+    name: 'Bdim',
+    fullName: { en: 'B Diminished (Open Triad)', vi: 'Si Giảm (Bdim Mở)' },
+    difficulty: 'easy',
+    frets: [-1, 2, 3, 4, 3, -1],
+    fingers: [0, 1, 2, 4, 3, 0],
+    pitchClasses: [11, 2, 5], // B, D, F
+    rootPc: 11,
+    vibeTag: { en: 'Haunting Intro Step · "traitor"', vi: 'Ám ảnh mơ màng · Intro "traitor"' },
+    tip: {
+      en: 'Exact "traitor" Intro voicing (x-2-3-4-3-x): mute outer E strings and pluck the 4 middle strings for that ghostly harmony turn.',
+      vi: 'Đúng thế bấm Intro bài "traitor" (x-2-3-4-3-x): né hai dây E ngoài cùng, rải 4 dây giữa cho ra đúng đoạn ngân mở bài.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -560,6 +590,7 @@ export const CHORD_ORDER = [
   'Gmaj7',
   'G6',
   'C',
+  'C6',
   'Cmaj7',
   'Am',
   'Am7',
@@ -578,6 +609,7 @@ export const CHORD_ORDER = [
   'E',
   'E7',
   'B',
+  'Bdim',
   'Bmaj7',
   'C#m',
   'G#m',
