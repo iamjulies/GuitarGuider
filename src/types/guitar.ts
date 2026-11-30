@@ -39,7 +39,22 @@ export interface StrumBeat {
   label: string;
 }
 
-export type SongSectionId = 'intro' | 'verse' | 'pre-chorus' | 'chorus' | 'bridge' | 'outro';
+export type SongSectionId =
+  | 'intro'
+  | 'verse'
+  | 'verse-1'
+  | 'verse-2'
+  | 'verse-3'
+  | 'pre-chorus'
+  | 'pre-chorus-1'
+  | 'pre-chorus-2'
+  | 'chorus'
+  | 'chorus-1'
+  | 'chorus-2'
+  | 'chorus-3'
+  | 'bridge'
+  | 'interlude'
+  | 'outro';
 
 export interface SongSectionMeasure {
   chordId: string;

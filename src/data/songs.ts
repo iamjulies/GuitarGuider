@@ -35,6 +35,19 @@ const STRUM_NEOSOUL_SPARSE_4_4: StrumBeat[] = [
   { action: 'D', ticks: 1, label: '&' },
 ];
 
+const STRUM_SUPERMODEL_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 3, accent: true, label: '1' },
+  { action: 'U', ticks: 3, label: '2&' },
+  { action: 'D', ticks: 2, label: '4' },
+];
+
+const STRUM_SUPERMODEL_CHORUS_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 3, accent: true, label: '1' },
+  { action: 'U', ticks: 3, accent: true, label: '2&' },
+  { action: 'D', ticks: 1, label: '4' },
+  { action: 'U', ticks: 1, label: '&' },
+];
+
 const STRUM_FOLK_SHUFFLE_4_4: StrumBeat[] = [
   { action: 'D', ticks: 2, accent: true, label: '1' },
   { action: 'D', ticks: 1, label: '2' },
@@ -2196,7 +2209,7 @@ export const SONGS: SongDefinition[] = [
   // WAVE 3: SZA ACOUSTIC & SOS PACK (MATCHED TO EXACT ULTIMATE GUITAR TABS)
   // =========================================================================
 
-  // 21. SZA — Supermodel (UG #2049561 · 4/4 · 91 BPM · F# Major · Capo 4 · Dmaj7 → Amaj7 → Gmaj7)
+  // 21. SZA — Supermodel (UG #2049561 + Studio Audio · 4/4 · 91 BPM · F# Major · No Capo · Exact Sections & N.C.)
   {
     id: 'sza-supermodel',
     title: 'Supermodel',
@@ -2205,86 +2218,149 @@ export const SONGS: SongDefinition[] = [
     vibeColor: '#16a34a',
     difficulty: 1,
     originalKey: 'F# Major',
-    shapeKey: 'D Major',
-    capo: 4,
+    shapeKey: 'F#maj7 (No Capo)',
+    capo: 0,
     timeSignature: '4/4',
     bpm: 91,
     style: 'strumming',
     patternName: {
-      en: 'Sparse Ctrl Neo-Soul Strum (𝅗𝅥 · ♩ · ♪ ♪)',
-      vi: 'Quạt Neo-Soul thưa Ctrl (𝅗𝅥 · ♩ · ♪ ♪)',
+      en: 'Ctrl Syncopated Groove (♩. · ♩. · ♩)',
+      vi: 'Nhịp Ctrl đảo phách (♩. · ♩. · ♩)',
     },
-    pattern: STRUM_NEOSOUL_SPARSE_4_4,
-    chordsUsed: ['Dmaj7', 'Amaj7', 'Gmaj7'],
+    pattern: STRUM_SUPERMODEL_4_4,
+    chordsUsed: ['F#maj7', 'C#maj7', 'Bmaj7'],
     description: {
-      en: 'Matched to UG #2049561 (F# Major · Capo 4 + D shapes · 4/4 · 91 BPM). Raw, spacious Neo-Soul half-note strums on Dmaj7 (= F#maj7) → Amaj7 (= C#maj7) → Gmaj7 (= Bmaj7), zero barre!',
-      vi: 'Khớp tab UG #2049561 (F# Major · Capo 4 + bộ D · Nhịp 4/4 · 91 BPM). Quạt nốt trắng (𝅗𝅥) thưa và mộc kiểu Ctrl trên Dmaj7 (= F#maj7) → Amaj7 (= C#maj7) → Gmaj7 (= Bmaj7), không cần chặn!',
+      en: 'Synced 1:1 with Studio Audio & UG #2049561 (F# Major · Standard Tuning · 4/4 · 91 BPM). Exact 8-4-4 bar structure: Intro (1×), Verse 1 (4×), Chorus 1 (3×), Verse 2 (2×), Chorus 2 (3× with 8-beat N.C. drop!), and Outro (4×).',
+      vi: 'Đồng bộ 1:1 theo bản thu gốc & tab UG #2049561 (F# Major · Không Capo · Nhịp 4/4 · 91 BPM). Chuẩn từng ô nhịp 8-4-4: Intro (1 lần), Verse 1 (4 vòng), Chorus 1 (3 vòng), Verse 2 (2 vòng), Chorus 2 (3 vòng có đoạn N.C. dừng đàn!), Outro (4 vòng).',
     },
     artistNote: {
-      en: 'Supermodel uses slow, breathing half-note strums (𝅗𝅥 = 2 beats ring!) rather than busy picking — let each Maj7 chord hang in the air like the Ctrl recording.',
-      vi: 'Supermodel dùng nhát quạt nốt trắng (𝅗𝅥) ngân dài 2 phách rất thoáng chứ không rải nhanh — cứ để từng hợp âm Maj7 ngân tự nhiên đúng chất Ctrl!',
+      en: 'Every phrase runs 8 beats F#maj7 (x-x-4-6-6-x) → 4 beats C#maj7 (x-4-6-5-6-x) → 4 beats Bmaj7 (x-2-4-3-4-x) on beats "1 · 2& · 4" (♩. · ♩. · ♩). In Chorus 2, guitar drops completely for 8 beats (N.C.)!',
+      vi: 'Mỗi vòng chạy đúng 8 phách F#maj7 (x-x-4-6-6-x) → 4 phách C#maj7 (x-4-6-5-6-x) → 4 phách Bmaj7 (x-2-4-3-4-x) theo nhịp đảo phách "1 · 2& · 4" (♩. · ♩. · ♩). Ở vòng 2 của Chorus 2 có 8 phách N.C. dừng đàn đúng như bản gốc!',
     },
     sections: [
       {
         id: 'intro',
         label: { en: 'Intro', vi: 'Intro' },
-        styleNote: { en: 'Slow half-note (𝅗𝅥) Neo-Soul rings', vi: 'Quạt thưa ngân dài nốt trắng (𝅗𝅥)' },
+        styleNote: {
+          en: 'Enters at 0:12 after spoken intro · 1 cycle (8-4-4)',
+          vi: 'Đàn vào ở 0:12 sau đoạn thoại · 1 vòng (8-4-4)',
+        },
         measures: [
-          { chordId: 'Dmaj7', beats: 4, lyricCue: '4 beats — F#maj7 glow' },
-          { chordId: 'Amaj7', beats: 4, lyricCue: '4 beats — C#maj7 shimmer' },
-          { chordId: 'Gmaj7', beats: 8, lyricCue: '8 beats — Bmaj7 linger' },
+          { chordId: 'F#maj7', beats: 8, lyricCue: '0:12 Intro · 2 bars (8 beats)' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: '0:17 Intro · 1 bar (4 beats)' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: '0:20 Intro · 1 bar (4 beats)' },
         ],
       },
       {
-        id: 'verse',
-        label: { en: 'Verse', vi: 'Verse' },
-        styleNote: { en: 'Laid-back 4-4-8 sparse strumming', vi: 'Quạt lơi thoáng nhịp tỉ lệ 4-4-8' },
+        id: 'verse-1',
+        label: { en: 'Verse 1', vi: 'Verse 1' },
+        styleNote: {
+          en: '4 full cycles (16 bars · 64 beats)',
+          vi: '4 vòng đầy đủ (16 ô · 64 phách)',
+        },
         measures: [
-          { chordId: 'Dmaj7', beats: 4, lyricCue: 'Verse phrase 1' },
-          { chordId: 'Amaj7', beats: 4, lyricCue: 'Silky slide' },
-          { chordId: 'Gmaj7', beats: 8, lyricCue: 'Hold 2 full bars' },
-          { chordId: 'Dmaj7', beats: 4, lyricCue: 'Verse phrase 2' },
-          { chordId: 'Amaj7', beats: 4, lyricCue: 'Laid-back pulse' },
-          { chordId: 'Gmaj7', beats: 8, lyricCue: 'Lead into Chorus' },
+          { chordId: 'F#maj7', beats: 8, lyricCue: 'Cycle 1/4 · 0:22 Opening lines' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: 'Cycle 1/4 · New homies' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: 'Cycle 1/4 · New hobbies' },
+          { chordId: 'F#maj7', beats: 8, lyricCue: 'Cycle 2/4 · 0:33 Help / lick you' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: 'Cycle 2/4 · What\'s done is done' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: 'Cycle 2/4 · Nothing else' },
+          { chordId: 'F#maj7', beats: 8, lyricCue: 'Cycle 3/4 · 0:44 Tell you a secret' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: 'Cycle 3/4 · Vegas line' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: 'Cycle 3/4 · Valentine\'s Day' },
+          { chordId: 'F#maj7', beats: 8, lyricCue: 'Cycle 4/4 · 0:54 Easy to forget' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: 'Cycle 4/4 · Oh yes I did' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: 'Cycle 4/4 · Do it again' },
         ],
       },
       {
-        id: 'chorus',
-        label: { en: 'Chorus', vi: 'Chorus' },
-        styleNote: { en: 'Warmer fuller strums on 4-4-8', vi: 'Quạt dày tiếng hơn tỉ lệ 4-4-8' },
-        patternOverride: STRUM_BALLAD_DRIVE_4_4,
-        patternNameOverride: { en: 'Chorus Neo-Soul Swell (♩ ♩ ♪ ♪ ♪ ♪)', vi: 'Quạt dày Chorus (♩ ♩ ♪ ♪ ♪ ♪)' },
+        id: 'chorus-1',
+        label: { en: 'Chorus 1', vi: 'Chorus 1' },
+        styleNote: {
+          en: '3 full cycles (12 bars · 48 beats)',
+          vi: '3 vòng đầy đủ (12 ô · 48 phách)',
+        },
+        patternOverride: STRUM_SUPERMODEL_CHORUS_4_4,
+        patternNameOverride: {
+          en: 'Chorus Drive (♩. · ♩. · ♪ ♪)',
+          vi: 'Quạt Chorus (♩. · ♩. · ♪ ♪)',
+        },
         measures: [
-          { chordId: 'Dmaj7', beats: 4, lyricCue: 'Chorus — Emotional confession' },
-          { chordId: 'Amaj7', beats: 4, lyricCue: 'Warm swell' },
-          { chordId: 'Gmaj7', beats: 8, lyricCue: 'Let strings shimmer (8 beats)' },
-          { chordId: 'Dmaj7', beats: 4, lyricCue: 'Title hook' },
-          { chordId: 'Amaj7', beats: 4, lyricCue: 'Rich Maj7 color' },
-          { chordId: 'Gmaj7', beats: 8, lyricCue: 'Resolve smoothly' },
+          { chordId: 'F#maj7', beats: 8, lyricCue: 'Cycle 1/3 · 1:05 Leave me lonely' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: 'Cycle 1/3 · Too much attention' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: 'Cycle 1/3 · Wrong for shit' },
+          { chordId: 'F#maj7', beats: 8, lyricCue: 'Cycle 2/3 · 1:15 Supermodel hook' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: 'Cycle 2/3 · See it in me' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: 'Cycle 2/3 · Don\'t see myself' },
+          { chordId: 'F#maj7', beats: 8, lyricCue: 'Cycle 3/3 · 1:26 Stay alone' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: 'Cycle 3/3 · But I need you' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: 'Cycle 3/3 · Final need you' },
         ],
       },
       {
-        id: 'bridge',
-        label: { en: 'Bridge', vi: 'Bridge' },
-        styleNote: { en: 'Vulnerable stripped-back strums', vi: 'Hạ nhỏ về quạt thưa tự sự' },
+        id: 'verse-2',
+        label: { en: 'Verse 2', vi: 'Verse 2' },
+        styleNote: {
+          en: 'Shorter 2 cycles (8 bars · 32 beats)',
+          vi: 'Ngắn bằng nửa V1: 2 vòng (8 ô · 32 phách)',
+        },
         measures: [
-          { chordId: 'Dmaj7', beats: 4, lyricCue: 'Bridge reflection' },
-          { chordId: 'Amaj7', beats: 4, lyricCue: 'Tender tension' },
-          { chordId: 'Gmaj7', beats: 8, lyricCue: 'Open breathing room' },
+          { chordId: 'F#maj7', beats: 8, lyricCue: 'Cycle 1/2 · 1:37 Got chemistry' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: 'Cycle 1/2 · Look so good' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: 'Cycle 1/2 · For real' },
+          { chordId: 'F#maj7', beats: 8, lyricCue: 'Cycle 2/2 · 1:47 Stayed with ya' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: 'Cycle 2/2 · Temporary love' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: 'Cycle 2/2 · Temporary lover' },
+        ],
+      },
+      {
+        id: 'chorus-2',
+        label: { en: 'Chorus 2', vi: 'Chorus 2' },
+        styleNote: {
+          en: '3 cycles with 8-beat N.C. drop at Cycle 2!',
+          vi: '3 vòng — Vòng 2 dừng đàn 8 phách (N.C.)!',
+        },
+        patternOverride: STRUM_SUPERMODEL_CHORUS_4_4,
+        patternNameOverride: {
+          en: 'Chorus Drive (♩. · ♩. · ♪ ♪)',
+          vi: 'Quạt Chorus (♩. · ♩. · ♪ ♪)',
+        },
+        measures: [
+          { chordId: 'F#maj7', beats: 8, lyricCue: 'Cycle 1/3 · 1:57 Leave me lonely' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: 'Cycle 1/3 · Too much attention' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: 'Cycle 1/3 · Wrong for shit' },
+          { chordId: 'N.C.', beats: 8, lyricCue: 'Cycle 2/3 · 2:08 N.C. Guitar drops out!' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: 'Cycle 2/3 · Guitar re-enters' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: 'Cycle 2/3 · Don\'t see myself' },
+          { chordId: 'F#maj7', beats: 8, lyricCue: 'Cycle 3/3 · 2:19 Stay alone' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: 'Cycle 3/3 · But I need you' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: 'Cycle 3/3 · Final need you' },
         ],
       },
       {
         id: 'outro',
         label: { en: 'Outro', vi: 'Outro' },
-        styleNote: { en: 'Dreamy fade lingering on Gmaj7', vi: 'Chậm dần và thả ngân trên Gmaj7 (= Bmaj7)' },
+        styleNote: {
+          en: '4 instrumental/spoken cycles (16 bars per UG tab)',
+          vi: '4 vòng hòa âm kết bài theo đúng tab UG (16 ô)',
+        },
         measures: [
-          { chordId: 'Dmaj7', beats: 4, lyricCue: 'Soft farewell' },
-          { chordId: 'Amaj7', beats: 4, lyricCue: 'Gentle echo' },
-          { chordId: 'Gmaj7', beats: 8, lyricCue: 'Final dreamy Bmaj7 ring' },
+          { chordId: 'F#maj7', beats: 8, lyricCue: 'Outro 1/4 · 2:29 Instrumental groove' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: 'Outro 1/4 · C#maj7' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: 'Outro 1/4 · Bmaj7' },
+          { chordId: 'F#maj7', beats: 8, lyricCue: 'Outro 2/4 · 2:40 Spoken overlay' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: 'Outro 2/4 · C#maj7' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: 'Outro 2/4 · Bmaj7' },
+          { chordId: 'F#maj7', beats: 8, lyricCue: 'Outro 3/4 · 2:50 Fade groove' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: 'Outro 3/4 · C#maj7' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: 'Outro 3/4 · Bmaj7' },
+          { chordId: 'F#maj7', beats: 8, lyricCue: 'Outro 4/4 · Final UG cycle' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: 'Outro 4/4 · C#maj7' },
+          { chordId: 'Bmaj7', beats: 4, lyricCue: 'Outro 4/4 · Closing ring' },
         ],
       },
     ],
-    fullSongOrder: ['intro', 'verse', 'chorus', 'verse', 'chorus', 'bridge', 'outro'],
+    fullSongOrder: ['intro', 'verse-1', 'chorus-1', 'verse-2', 'chorus-2', 'outro'],
   },
 
   // 22. SZA — 20 Something (UG #2054023 · 4/4 · 82 BPM · B Major · Capo 4 · Gmaj7 ↔ Cmaj7 + Am7 → Em Bridge)

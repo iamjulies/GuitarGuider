@@ -38,6 +38,7 @@ interface GuitarCanvasProps {
   onCameraPresetChange: (preset: CameraPreset) => void;
   onPluckString?: (stringIdx: number) => void;
   highlightMatched?: boolean;
+  isNoChord?: boolean;
   heightClass?: string;
 }
 
@@ -54,6 +55,7 @@ export const GuitarCanvas: React.FC<GuitarCanvasProps> = ({
   onCameraPresetChange,
   onPluckString,
   highlightMatched = false,
+  isNoChord = false,
   heightClass = 'h-[340px] sm:h-[400px]',
 }) => {
   const bgHex = theme === 'dark' ? '#14110f' : '#efe7da';
@@ -182,6 +184,13 @@ export const GuitarCanvas: React.FC<GuitarCanvasProps> = ({
       {highlightMatched && (
         <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-emerald-500/90 px-4 py-1 text-xs font-semibold text-white shadow-lg backdrop-blur">
           {lang === 'vi' ? '✓ Nghe chuẩn hợp âm!' : '✓ Clean Chord Detected!'}
+        </div>
+      )}
+
+      {/* N.C. (No Chord / Guitar Tacet) Banner */}
+      {isNoChord && (
+        <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/20 bg-zinc-900/85 px-4 py-1.5 text-xs font-semibold text-amber-300 shadow-lg backdrop-blur">
+          {lang === 'vi' ? 'N.C. · Đàn dừng — Chỉ giữ nhịp trống' : 'N.C. · Guitar Tacet — Keep counting'}
         </div>
       )}
     </div>

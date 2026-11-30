@@ -109,6 +109,10 @@ export const UI_TEXT = {
     timeSig: { en: 'Meter', vi: 'Nhịp' },
     beatsUnit: { en: 'beats', vi: 'phách' },
     eighthUnit: { en: '8ths', vi: 'móc đơn' },
+    noChordLabel: { en: 'N.C. (Guitar Rest)', vi: 'N.C. (Dừng đàn)' },
+    noChordHint: { en: 'Vocals/drums only — keep counting!', vi: 'Đàn nghỉ — chỉ giữ nhịp theo beat!' },
+    loopFull: { en: 'Repeat Song', vi: 'Lặp cả bài' },
+    songDone: { en: 'Full Song Complete! Press Play to replay.', vi: '✓ Đã chơi hết trọn bài! Bấm Play để tập lại.' },
     noteLegend: {
       1: { en: '♪ Eighth (½ beat)', vi: '♪ Móc đơn (½ phách)' },
       2: { en: '♩ Quarter (1 beat)', vi: '♩ Nốt đen (1 phách)' },

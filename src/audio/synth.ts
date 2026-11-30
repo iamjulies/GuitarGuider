@@ -20,8 +20,8 @@ class AcousticAudioEngine {
 
       const trebleSoft = this.ctx.createBiquadFilter();
       trebleSoft.type = 'lowpass';
-      trebleSoft.frequency.value = 4600;
-      trebleSoft.Q.value = 0.6;
+      trebleSoft.frequency.value = 3400;
+      trebleSoft.Q.value = 0.55;
 
       this.masterGain = this.ctx.createGain();
       this.masterGain.gain.value = 0.72;
@@ -54,13 +54,18 @@ class AcousticAudioEngine {
     const period = Math.max(2, Math.round(sampleRate / freq));
     const ring = new Float32Array(period);
 
-    // Warm shaped noise excitation (pick softness)
+    // Warm shaped noise excitation (pick softness) + zero-DC centering
     let prevNoise = 0;
+    let sum = 0;
     for (let i = 0; i < period; i++) {
       const white = Math.random() * 2 - 1;
-      // Low-pass the initial pluck slightly for warm acoustic tone
-      prevNoise = 0.55 * white + 0.45 * prevNoise;
+      prevNoise = 0.45 * white + 0.55 * prevNoise;
       ring[i] = prevNoise * velocity;
+      sum += ring[i];
+    }
+    const mean = sum / period;
+    for (let i = 0; i < period; i++) {
+      ring[i] -= mean;
     }
 
     // Frequency-dependent decay so bass strings sustain longer than high strings
@@ -87,8 +92,8 @@ class AcousticAudioEngine {
 
     const noteGain = ctx.createGain();
     const startAt = ctx.currentTime + delaySec;
-    noteGain.gain.setValueAtTime(0.001, startAt);
-    noteGain.gain.linearRampToValueAtTime(0.55, startAt + 0.004);
+    noteGain.gain.setValueAtTime(0.0005, startAt);
+    noteGain.gain.linearRampToValueAtTime(0.55, startAt + 0.008);
     noteGain.gain.exponentialRampToValueAtTime(0.0008, startAt + durationSec);
 
     source.connect(noteGain);

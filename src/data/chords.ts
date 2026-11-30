@@ -413,6 +413,51 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Chỉ dùng đúng 2 ngón! Rải 4 dây giữa (dây 5, 4, 3, 2) để ra đúng màu R&B da diết cuối vòng Open Arms.',
     },
   },
+  'F#maj7': {
+    id: 'F#maj7',
+    name: 'F#maj7',
+    fullName: { en: 'F# Major 7 (Ctrl 3-String Shape)', vi: 'Fa# Trưởng 7 (Thế 3 dây Ctrl)' },
+    difficulty: 'easy',
+    frets: [-1, -1, 4, 6, 6, -1],
+    fingers: [0, 0, 1, 3, 4, 0],
+    pitchClasses: [6, 1, 5], // F#, C#, F
+    rootPc: 6,
+    vibeTag: { en: 'Signature · SZA "Supermodel"', vi: 'Bản gốc · SZA "Supermodel"' },
+    tip: {
+      en: 'Exact UG #2049561 voicing (x-x-4-6-6-x), zero barre needed! Press D-4 with index (1) and G-6 / B-6 with fingers 3 & 4.',
+      vi: 'Đúng thế bấm tab UG #2049561 (x-x-4-6-6-x), không cần chặn! Ngón trỏ (1) bấm dây 4 ngăn 4, ngón 3 & 4 bấm dây 3 & 2 ngăn 6.',
+    },
+  },
+  'C#maj7': {
+    id: 'C#maj7',
+    name: 'C#maj7',
+    fullName: { en: 'C# Major 7 (Neo-Soul 4-String)', vi: 'Đô# Trưởng 7 (Thế 4 dây R&B)' },
+    difficulty: 'easy',
+    frets: [-1, 4, 6, 5, 6, -1],
+    fingers: [0, 1, 3, 2, 4, 0],
+    pitchClasses: [1, 8, 0, 5], // C#, G#, C, F
+    rootPc: 1,
+    vibeTag: { en: 'Warm · SZA "Supermodel"', vi: 'Êm ấm · SZA "Supermodel"' },
+    tip: {
+      en: 'Exact UG #2049561 voicing (x-4-6-5-6-x)! Pluck or lightly strum only the middle 4 strings (5-4-3-2) — no barre required.',
+      vi: 'Đúng thế bấm tab UG #2049561 (x-4-6-5-6-x)! Chỉ gảy/quạt nhẹ 4 dây giữa (5-4-3-2), hoàn toàn không cần bấm chặn.',
+    },
+  },
+  Bmaj7: {
+    id: 'Bmaj7',
+    name: 'Bmaj7',
+    fullName: { en: 'B Major 7 (Neo-Soul 4-String)', vi: 'Si Trưởng 7 (Thế 4 dây R&B)' },
+    difficulty: 'easy',
+    frets: [-1, 2, 4, 3, 4, -1],
+    fingers: [0, 1, 3, 2, 4, 0],
+    pitchClasses: [11, 6, 10, 3], // B, F#, A#, D#
+    rootPc: 11,
+    vibeTag: { en: 'Dreamy · SZA "Supermodel"', vi: 'Mơ màng · SZA "Supermodel"' },
+    tip: {
+      en: 'Exact UG #2049561 voicing (x-2-4-3-4-x): literally the exact same shape as C#maj7 slid down 2 frets!',
+      vi: 'Đúng thế bấm tab UG #2049561 (x-2-4-3-4-x): giữ nguyên y hệt khuôn tay của C#maj7 rồi trượt lùi xuống 2 ngăn!',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -439,6 +484,9 @@ export const CHORD_ORDER = [
   'Dm7',
   'Bm7',
   'B7',
+  'F#maj7',
+  'C#maj7',
+  'Bmaj7',
   'G/F#',
   'D/F#',
   'Fm',
