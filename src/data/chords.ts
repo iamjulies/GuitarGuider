@@ -383,6 +383,36 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Chỉ dùng 2 ngón! Hoàn thiện câu giai điệu đi xuống cực đẹp ở dây 1: G (ngăn 3) → Gmaj7 (ngăn 2) → G6 (buông).',
     },
   },
+  Amaj7: {
+    id: 'Amaj7',
+    name: 'Amaj7',
+    fullName: { en: 'A Major 7 (Neo-Soul Open)', vi: 'La Trưởng 7 (Màu R&B / SZA)' },
+    difficulty: 'beginner',
+    frets: [-1, 0, 2, 1, 2, 0],
+    fingers: [0, 0, 2, 1, 3, 0],
+    pitchClasses: [9, 1, 4, 8], // A, C#, E, G#
+    rootPc: 9,
+    vibeTag: { en: 'Silky · SZA Neo-Soul', vi: 'Mượt mà · Chuẩn R&B SZA' },
+    tip: {
+      en: 'Drop the middle note of A major back 1 fret to fret 1 on string 3 — instant dreamy Neo-Soul warmth!',
+      vi: 'Lùi nốt giữa của thế A trưởng về ngăn 1 dây 3 — ra ngay chất Neo-Soul êm ái của SZA!',
+    },
+  },
+  Am7b5: {
+    id: 'Am7b5',
+    name: 'Am7b5',
+    fullName: { en: 'A Half-Diminished 7 (2-Finger R&B)', vi: 'La Thứ 7 Giáng 5 (2 ngón R&B)' },
+    difficulty: 'easy',
+    frets: [-1, 0, 1, 0, 1, -1],
+    fingers: [0, 0, 1, 0, 2, 0],
+    pitchClasses: [9, 0, 3, 7], // A, C, Eb, G
+    rootPc: 9,
+    vibeTag: { en: 'Lush Tension · SZA "Open Arms"', vi: 'Màu R&B sâu · SZA "Open Arms"' },
+    tip: {
+      en: 'Only 2 fingers! Pluck the 4 middle strings (5, 4, 3, 2) for that signature soul-melting SZA turnaround chord.',
+      vi: 'Chỉ dùng đúng 2 ngón! Rải 4 dây giữa (dây 5, 4, 3, 2) để ra đúng màu R&B da diết cuối vòng Open Arms.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -394,7 +424,9 @@ export const CHORD_ORDER = [
   'Cmaj7',
   'Am',
   'Am7',
+  'Am7b5',
   'A',
+  'Amaj7',
   'D',
   'D7',
   'Dmaj7',
