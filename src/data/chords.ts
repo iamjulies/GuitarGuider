@@ -660,6 +660,36 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Dịch thế chặn F#m lên 1 ngăn thành chặn ngăn 3! Chuyển từ G trưởng về Gm cuối điệp khúc "lacy" tạo màu buồn cực đắt.',
     },
   },
+  Dm7b5: {
+    id: 'Dm7b5',
+    name: 'Dm7b5',
+    fullName: { en: 'D Half-Diminished 7 (Open Tension)', vi: 'Rê Thứ 7 Giáng 5 (Dm7b5 Mở)' },
+    difficulty: 'easy',
+    frets: [-1, -1, 0, 1, 1, 1],
+    fingers: [0, 0, 0, 1, 2, 3],
+    pitchClasses: [2, 5, 8, 0], // D, F, Ab, C
+    rootPc: 2,
+    vibeTag: { en: 'Signature Color · Happier Than Ever', vi: 'Màu da diết · Happier Than Ever' },
+    tip: {
+      en: 'Open D string + fret 1 on strings 3, 2, 1 (x-x-0-1-1-1)! Just shift your Dm7 middle finger back one fret (or use a mini index bar at fret 1).',
+      vi: 'Dây 4 buông + ngăn 1 trên 3 dây dưới (x-x-0-1-1-1)! Từ Dm7 chỉ cần lùi ngón ngăn 2 dây 3 về ngăn 1 (hoặc chặn nhẹ ngón trỏ 3 dây dưới ở ngăn 1).',
+    },
+  },
+  'Am/G': {
+    id: 'Am/G',
+    name: 'Am/G',
+    fullName: { en: 'A Minor / G Bass (Walkdown)', vi: 'La Thứ bass Sol (Chạy bass)' },
+    difficulty: 'easy',
+    frets: [3, 0, 2, 2, 1, 0],
+    fingers: [4, 0, 2, 3, 1, 0],
+    pitchClasses: [7, 9, 0, 4], // G, A, C, E
+    rootPc: 9,
+    vibeTag: { en: 'Descending Bass · Verse Walkdown', vi: 'Chạy nốt bass trầm · Verse Walkdown' },
+    tip: {
+      en: 'Keep your open Am grip planted and simply add pinky (4) onto string 6 fret 3 (3-0-2-2-1-0)! Smoothly bridges Am down into D/F#.',
+      vi: 'Giữ nguyên thế Am quen thuộc và đặt thêm ngón út (4) vào ngăn 3 dây 6 (3-0-2-2-1-0)! Nối cực mượt câu chạy bass Am → Am/G → D/F#.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -704,6 +734,8 @@ export const CHORD_ORDER = [
   'G/F#',
   'G/D',
   'D/F#',
+  'Am/G',
+  'Dm7b5',
   'Fm',
   'Cm',
 ];
