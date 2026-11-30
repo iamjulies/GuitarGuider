@@ -158,9 +158,68 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Giống hệt thế bấm của Am nhưng dời toàn bộ lên 1 dây! Bạn có thể quạt đầy đủ cả 6 dây.',
     },
   },
+  Cmaj7: {
+    id: 'Cmaj7',
+    name: 'Cmaj7',
+    fullName: { en: 'C Major 7 (Dreamy Open)', vi: 'Đô Trưởng 7 (Mơ màng · 2 ngón)' },
+    difficulty: 'beginner',
+    frets: [-1, 3, 2, 0, 0, 0],
+    fingers: [0, 3, 2, 0, 0, 0],
+    pitchClasses: [0, 4, 7, 11], // C, E, G, B
+    rootPc: 0,
+    vibeTag: { en: 'Nostalgic · favorite crime', vi: 'Hoài niệm · Màu Indie/SOUR' },
+    tip: {
+      en: 'Even easier than C major — just lift your index finger! Creates that bittersweet, nostalgic acoustic sparkle.',
+      vi: 'Dễ hơn cả hợp âm C — chỉ cần nhấc ngón trỏ lên! Tạo ngay âm sắc trong trẻo, hoài niệm chuẩn Olivia & SZA.',
+    },
+  },
+  Am7: {
+    id: 'Am7',
+    name: 'Am7',
+    fullName: { en: 'A Minor 7 (Velvet Open)', vi: 'La Thứ 7 (Êm dịu · 2 ngón)' },
+    difficulty: 'beginner',
+    frets: [-1, 0, 2, 0, 1, 0],
+    fingers: [0, 0, 2, 0, 1, 0],
+    pitchClasses: [9, 0, 4, 7], // A, C, E, G
+    rootPc: 9,
+    vibeTag: { en: 'Soft · lacy & R&B', vi: 'Mềm mại · Chuẩn lacy & R&B' },
+    tip: {
+      en: 'Only 2 fingers! Lift your ring finger from Am so the open G string rings out softly.',
+      vi: 'Chỉ dùng đúng 2 ngón! Nhấc ngón áp út khỏi thế Am để dây 3 (G) vang mở cực êm.',
+    },
+  },
+  Dmaj7: {
+    id: 'Dmaj7',
+    name: 'Dmaj7',
+    fullName: { en: 'D Major 7 (Indie Shimmer)', vi: 'Rê Trưởng 7 (Màu Indie/R&B)' },
+    difficulty: 'easy',
+    frets: [-1, -1, 0, 2, 2, 2],
+    fingers: [0, 0, 0, 1, 2, 3],
+    pitchClasses: [2, 6, 9, 1], // D, F#, A, C#
+    rootPc: 2,
+    vibeTag: { en: 'Lush · Neo-Soul & Folk', vi: 'Bay bổng · Neo-Soul & Indie' },
+    tip: {
+      en: 'Stack fingers 1, 2, 3 tightly in fret 2 on the bottom three strings, and strum from the open D string down.',
+      vi: 'Xếp gọn 3 ngón 1-2-3 cùng nằm ở ngăn 2 trên 3 dây dưới cùng, quạt nhẹ từ dây 4 (D) trở xuống.',
+    },
+  },
 };
 
-export const CHORD_ORDER = ['Em', 'G', 'C', 'Am', 'D', 'Fmaj7', 'Cadd9', 'Em7', 'E', 'Dm'];
+export const CHORD_ORDER = [
+  'Em',
+  'G',
+  'C',
+  'Cmaj7',
+  'Am',
+  'Am7',
+  'D',
+  'Dmaj7',
+  'Fmaj7',
+  'Cadd9',
+  'Em7',
+  'E',
+  'Dm',
+];
 
 export function transposeChordName(chordId: string, capo: number): string {
   if (capo === 0) return chordId;

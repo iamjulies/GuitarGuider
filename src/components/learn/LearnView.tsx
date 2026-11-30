@@ -5,6 +5,7 @@ import {
   Circle,
   Clock,
   Disc3,
+  Keyboard,
   Mic,
   Sparkles,
   Volume2,
@@ -22,7 +23,10 @@ interface LearnViewProps {
   theme: ThemeMode;
   completedLessons: string[];
   onToggleComplete: (id: string) => void;
-  onNavigate: (tab: AppTab, options?: { songId?: string; chordId?: string }) => void;
+  onNavigate: (
+    tab: AppTab,
+    options?: { songId?: string; chordId?: string; keyboardMode?: boolean }
+  ) => void;
 }
 
 export const LearnView: React.FC<LearnViewProps> = ({
@@ -108,14 +112,32 @@ export const LearnView: React.FC<LearnViewProps> = ({
 
             <button
               type="button"
-              onClick={() => onNavigate('tuner')}
+              onClick={() =>
+                onNavigate('practice', {
+                  songId: 'olivia-favorite-crime',
+                  keyboardMode: true,
+                })
+              }
               className="inline-flex cursor-pointer items-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold transition-colors hover:border-[var(--accent)]"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-strong)',
               }}
             >
-              <Mic className="h-4 w-4 text-[var(--accent)]" />
+              <Keyboard className="h-4 w-4 text-[var(--accent)]" />
+              <span>{t(UI_TEXT.learn.noGuitarCta, lang)}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('tuner')}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-3 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
+              style={{
+                backgroundColor: 'var(--bg-secondary)',
+                borderColor: 'var(--border-subtle)',
+              }}
+            >
+              <Mic className="h-3.5 w-3.5 text-[var(--accent)]" />
               <span>{t(UI_TEXT.learn.openTuner, lang)}</span>
             </button>
           </div>

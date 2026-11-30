@@ -19,6 +19,7 @@ export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('learn');
   const [selectedSongId, setSelectedSongId] = useState<string>('olivia-drivers-license');
   const [selectedChordId, setSelectedChordId] = useState<string>('G');
+  const [startKeyboardMode, setStartKeyboardMode] = useState(false);
   const [disclaimerOpen, setDisclaimerOpen] = useState(false);
 
   const [theme, setTheme] = useState<ThemeMode>(() => {
@@ -58,9 +59,13 @@ export function App() {
     localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(completedLessons));
   }, [completedLessons]);
 
-  const handleNavigate = (tab: AppTab, options?: { songId?: string; chordId?: string }) => {
+  const handleNavigate = (
+    tab: AppTab,
+    options?: { songId?: string; chordId?: string; keyboardMode?: boolean }
+  ) => {
     if (options?.songId) setSelectedSongId(options.songId);
     if (options?.chordId) setSelectedChordId(options.chordId);
+    setStartKeyboardMode(Boolean(options?.keyboardMode));
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -99,6 +104,7 @@ export function App() {
             lang={lang}
             theme={theme}
             initialSongId={selectedSongId}
+            initialKeyboardMode={startKeyboardMode}
             onInspectChord={(chordId) => handleNavigate('chords', { chordId })}
           />
         )}

@@ -87,6 +87,19 @@ export const UI_TEXT = {
     streak: { en: 'Chords Nailed', vi: 'Hợp âm chuẩn' },
     rhythmPattern: { en: 'Right-Hand Pattern', vi: 'Điệu Tay Phải' },
     openInChordLab: { en: 'Inspect in 3D Lab', vi: 'Xem thế bấm 3D' },
+    allArtists: { en: 'All Artists', vi: 'Tất cả' },
+    keyboardMode: { en: 'No-Guitar Mode (Keyboard)', vi: 'Chế độ Không Đàn (Bàn phím)' },
+    keyboardModeHint: {
+      en: 'No guitar yet? Tap SPACE on each highlighted beat (or press 6–1 to pluck strings) to master rhythm!',
+      vi: 'Chưa có đàn? Gõ SPACE đúng nhịp sáng (hoặc bấm phím 6–1 để rải từng dây) để luyện nhịp ngay!',
+    },
+    keyboardPadStrum: { en: 'TAP / SPACE TO STRUM', vi: 'BẤM / GÕ SPACE ĐỂ QUẠT' },
+    keyboardPadPluck: { en: 'TAP / SPACE TO PLUCK', vi: 'BẤM / GÕ SPACE ĐỂ RẢI DÂY' },
+    combo: { en: 'Rhythm Combo', vi: 'Chuỗi Đúng Nhịp' },
+    accuracy: { en: 'Accuracy', vi: 'Chính xác' },
+    hitPerfect: { en: 'PERFECT BEAT!', vi: 'CHUẨN NHỊP!' },
+    hitGood: { en: 'GOOD TIMING', vi: 'KHÁ ỔN!' },
+    hitRest: { en: 'REST BEAT (Hold!)', vi: 'PHÁCH NGHỈ (Đừng quạt!)' },
   },
   learn: {
     heroBadge: {
@@ -103,6 +116,7 @@ export const UI_TEXT = {
     },
     startPractice: { en: 'Jump into Song Studio', vi: 'Vào tập bài hát ngay' },
     openTuner: { en: 'Tune My Guitar First', vi: 'Lên dây đàn trước' },
+    noGuitarCta: { en: 'No Guitar Yet? Try Keyboard Mode', vi: 'Chưa có đàn? Tập bằng Bàn phím' },
     progressLabel: { en: 'Your Beginner Progress', vi: 'Tiến độ người mới của bạn' },
     completed: { en: 'Completed', vi: 'Đã hoàn thành' },
     markDone: { en: 'Mark Complete', vi: 'Đánh dấu xong' },
