@@ -28,6 +28,13 @@ const STRUM_BALLAD_DRIVE_4_4: StrumBeat[] = [
   { action: 'U', ticks: 1, label: '&' },
 ];
 
+const STRUM_NEOSOUL_SPARSE_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 4, accent: true, label: '1' },
+  { action: 'D', ticks: 2, label: '3' },
+  { action: 'U', ticks: 1, label: '4' },
+  { action: 'D', ticks: 1, label: '&' },
+];
+
 const STRUM_FOLK_SHUFFLE_4_4: StrumBeat[] = [
   { action: 'D', ticks: 2, accent: true, label: '1' },
   { action: 'D', ticks: 1, label: '2' },
@@ -2186,10 +2193,10 @@ export const SONGS: SongDefinition[] = [
   },
 
   // =========================================================================
-  // WAVE 3: SZA ACOUSTIC & SOS PACK (5 VERIFIED FULL-SONG CHARTS)
+  // WAVE 3: SZA ACOUSTIC & SOS PACK (MATCHED TO EXACT ULTIMATE GUITAR TABS)
   // =========================================================================
 
-  // 21. SZA — Supermodel (4/4 · 91 BPM · F# Major · Capo 4 · Dmaj7 → Amaj7 → Gmaj7!)
+  // 21. SZA — Supermodel (UG #2049561 · 4/4 · 91 BPM · F# Major · Capo 4 · Dmaj7 → Amaj7 → Gmaj7)
   {
     id: 'sza-supermodel',
     title: 'Supermodel',
@@ -2202,26 +2209,26 @@ export const SONGS: SongDefinition[] = [
     capo: 4,
     timeSignature: '4/4',
     bpm: 91,
-    style: 'arpeggio',
+    style: 'strumming',
     patternName: {
-      en: 'Ctrl Neo-Soul Pluck (♪ ♪ ♪ ♪ | ♩ ♪ ♪)',
-      vi: 'Rải Neo-Soul Ctrl (♪ ♪ ♪ ♪ | ♩ ♪ ♪)',
+      en: 'Sparse Ctrl Neo-Soul Strum (𝅗𝅥 · ♩ · ♪ ♪)',
+      vi: 'Quạt Neo-Soul thưa Ctrl (𝅗𝅥 · ♩ · ♪ ♪)',
     },
-    pattern: ARPEGGIO_4_4_WARM,
+    pattern: STRUM_NEOSOUL_SPARSE_4_4,
     chordsUsed: ['Dmaj7', 'Amaj7', 'Gmaj7'],
     description: {
-      en: 'Original Key: F# Major (Capo 4 + D shapes = F# Major · 4/4 · 91 BPM). Lush 3-chord Ctrl opener: Dmaj7 (= F#maj7) → Amaj7 (= C#maj7) → Gmaj7 (= Bmaj7), zero barre chords!',
-      vi: 'Tông gốc: Fa thăng Trưởng (F# Major — Capo 4 + bộ D · Nhịp 4/4 · 91 BPM). Bộ 3 hợp âm Maj7 đậm chất Neo-Soul từ album Ctrl: Dmaj7 (= F#maj7) → Amaj7 (= C#maj7) → Gmaj7 (= Bmaj7), không cần chặn!',
+      en: 'Matched to UG #2049561 (F# Major · Capo 4 + D shapes · 4/4 · 91 BPM). Raw, spacious Neo-Soul half-note strums on Dmaj7 (= F#maj7) → Amaj7 (= C#maj7) → Gmaj7 (= Bmaj7), zero barre!',
+      vi: 'Khớp tab UG #2049561 (F# Major · Capo 4 + bộ D · Nhịp 4/4 · 91 BPM). Quạt nốt trắng (𝅗𝅥) thưa và mộc kiểu Ctrl trên Dmaj7 (= F#maj7) → Amaj7 (= C#maj7) → Gmaj7 (= Bmaj7), không cần chặn!',
     },
     artistNote: {
-      en: 'Verified F# Major (Capo 4: Dmaj7 = F#maj7, Amaj7 = C#maj7, Gmaj7 = Bmaj7)! Notice how Gmaj7 holds twice as long (8 beats) at the end of every phrase — that laid-back space is pure SZA.',
-      vi: 'Chuẩn F# Major (Capo 4: Dmaj7 = F#maj7, Amaj7 = C#maj7, Gmaj7 = Bmaj7)! Gmaj7 ngân dài 8 phách cuối mỗi câu tạo độ lơi cực sang kiểu SZA.',
+      en: 'Supermodel uses slow, breathing half-note strums (𝅗𝅥 = 2 beats ring!) rather than busy picking — let each Maj7 chord hang in the air like the Ctrl recording.',
+      vi: 'Supermodel dùng nhát quạt nốt trắng (𝅗𝅥) ngân dài 2 phách rất thoáng chứ không rải nhanh — cứ để từng hợp âm Maj7 ngân tự nhiên đúng chất Ctrl!',
     },
     sections: [
       {
         id: 'intro',
         label: { en: 'Intro', vi: 'Intro' },
-        styleNote: { en: 'Warm electric-acoustic Maj7 swell', vi: 'Rải êm 3 hợp âm Maj7 mở đầu' },
+        styleNote: { en: 'Slow half-note (𝅗𝅥) Neo-Soul rings', vi: 'Quạt thưa ngân dài nốt trắng (𝅗𝅥)' },
         measures: [
           { chordId: 'Dmaj7', beats: 4, lyricCue: '4 beats — F#maj7 glow' },
           { chordId: 'Amaj7', beats: 4, lyricCue: '4 beats — C#maj7 shimmer' },
@@ -2231,7 +2238,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'verse',
         label: { en: 'Verse', vi: 'Verse' },
-        styleNote: { en: 'Conversational 4-4-8 Neo-Soul groove', vi: 'Nhịp kể chuyện Neo-Soul tỉ lệ 4-4-8' },
+        styleNote: { en: 'Laid-back 4-4-8 sparse strumming', vi: 'Quạt lơi thoáng nhịp tỉ lệ 4-4-8' },
         measures: [
           { chordId: 'Dmaj7', beats: 4, lyricCue: 'Verse phrase 1' },
           { chordId: 'Amaj7', beats: 4, lyricCue: 'Silky slide' },
@@ -2244,9 +2251,9 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'chorus',
         label: { en: 'Chorus', vi: 'Chorus' },
-        styleNote: { en: 'Soft, lush strumming on 4-4-8', vi: 'Quạt mềm đầy đặn tỉ lệ 4-4-8' },
+        styleNote: { en: 'Warmer fuller strums on 4-4-8', vi: 'Quạt dày tiếng hơn tỉ lệ 4-4-8' },
         patternOverride: STRUM_BALLAD_DRIVE_4_4,
-        patternNameOverride: { en: 'Soft Neo-Soul Strum (♩ ♩ ♪ ♪ ♪ ♪)', vi: 'Quạt Neo-Soul êm (♩ ♩ ♪ ♪ ♪ ♪)' },
+        patternNameOverride: { en: 'Chorus Neo-Soul Swell (♩ ♩ ♪ ♪ ♪ ♪)', vi: 'Quạt dày Chorus (♩ ♩ ♪ ♪ ♪ ♪)' },
         measures: [
           { chordId: 'Dmaj7', beats: 4, lyricCue: 'Chorus — Emotional confession' },
           { chordId: 'Amaj7', beats: 4, lyricCue: 'Warm swell' },
@@ -2259,7 +2266,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'bridge',
         label: { en: 'Bridge', vi: 'Bridge' },
-        styleNote: { en: 'Vulnerable stripped-back plucking', vi: 'Quay về rải mộc nhẹ và sâu' },
+        styleNote: { en: 'Vulnerable stripped-back strums', vi: 'Hạ nhỏ về quạt thưa tự sự' },
         measures: [
           { chordId: 'Dmaj7', beats: 4, lyricCue: 'Bridge reflection' },
           { chordId: 'Amaj7', beats: 4, lyricCue: 'Tender tension' },
@@ -2280,7 +2287,7 @@ export const SONGS: SongDefinition[] = [
     fullSongOrder: ['intro', 'verse', 'chorus', 'verse', 'chorus', 'bridge', 'outro'],
   },
 
-  // 22. SZA — 20 Something (4/4 · 82 BPM · B Major · Capo 4 · Gmaj7 ↔ Cmaj7 + Am7 Bridge!)
+  // 22. SZA — 20 Something (UG #2054023 · 4/4 · 82 BPM · B Major · Capo 4 · Gmaj7 ↔ Cmaj7 + Am7 → Em Bridge)
   {
     id: 'sza-20-something',
     title: '20 Something',
@@ -2293,65 +2300,64 @@ export const SONGS: SongDefinition[] = [
     capo: 4,
     timeSignature: '4/4',
     bpm: 82,
-    style: 'arpeggio',
+    style: 'strumming',
     patternName: {
-      en: 'Ctrl Closer Pluck (♪ ♪ ♪ ♪ | ♪ ♪ ♩)',
-      vi: 'Rải dây mộc Ctrl (♪ ♪ ♪ ♪ | ♪ ♪ ♩)',
+      en: 'Sparse Lo-Fi Strum (𝅗𝅥 · ♩ · ♪ ♪)',
+      vi: 'Quạt Lo-Fi thưa (𝅗𝅥 · ♩ · ♪ ♪)',
     },
-    pattern: ARPEGGIO_4_4_TREBLE,
-    chordsUsed: ['Gmaj7', 'Cmaj7', 'Am7'],
+    pattern: STRUM_NEOSOUL_SPARSE_4_4,
+    chordsUsed: ['Gmaj7', 'Cmaj7', 'Am7', 'Em'],
     description: {
-      en: 'Original Key: B Major (Capo 4 + G shapes = B Major · 4/4 · 82 BPM). Ultra-accessible 2-chord hypnotic sway Gmaj7 (= Bmaj7) ↔ Cmaj7 (= Emaj7), plus Am7 (= C#m7) on the Bridge!',
-      vi: 'Tông gốc: Si Trưởng (B Major — Capo 4 + bộ G · Nhịp 4/4 · 82 BPM). Siêu dễ tập chỉ với 2 hợp âm Gmaj7 (= Bmaj7) ↔ Cmaj7 (= Emaj7), kèm điểm nhấn Am7 (= C#m7) ở đoạn Bridge!',
+      en: 'Matched to UG #2054023 (B Major · Capo 4 + G shapes · 4/4 · 82 BPM). Intimate 4-beat Gmaj7 (= Bmaj7) ↔ Cmaj7 (= Emaj7) sway, plus the exact UG Bridge Am7 (= C#m) → Em (= G#m) → Gmaj7 → Cmaj7!',
+      vi: 'Khớp tab UG #2054023 (B Major · Capo 4 + bộ G · Nhịp 4/4 · 82 BPM). Đổi đều 4 phách Gmaj7 (= Bmaj7) ↔ Cmaj7 (= Emaj7), kèm đúng đoạn Bridge UG: Am7 (= C#m) → Em (= G#m) → Gmaj7 → Cmaj7!',
     },
     artistNote: {
-      en: 'Verified B Major (Capo 4: Gmaj7 = Bmaj7, Cmaj7 = Emaj7, Am7 = C#m7)! One of the best songs ever for learning Maj7 fingerpicking without any barre chords.',
-      vi: 'Chuẩn B Major (Capo 4: Gmaj7 = Bmaj7, Cmaj7 = Emaj7, Am7 = C#m7)! Bài tuyệt vời nhất để tập rải hợp âm màu Maj7 mà không hề đau tay.',
+      en: 'Matched to UG #2054023! Capo 4 turns B – E – C#m – G#m into effortless open shapes Gmaj7 – Cmaj7 – Am7 – Em with warm half-note rings.',
+      vi: 'Khớp chuẩn UG #2054023! Capo 4 chuyển B – E – C#m – G#m thành bộ mở siêu dễ Gmaj7 – Cmaj7 – Am7 – Em ngân nốt trắng cực êm.',
     },
     sections: [
       {
         id: 'intro',
         label: { en: 'Intro', vi: 'Intro' },
-        styleNote: { en: 'Sparse, dreamy 8-beat Maj7 sway', vi: 'Rải thưa mỗi hợp âm 8 phách mơ màng' },
+        styleNote: { en: 'Warm 4-beat Gmaj7 ↔ Cmaj7 rings', vi: 'Quạt nhẹ 4 phách Gmaj7 ↔ Cmaj7' },
         measures: [
-          { chordId: 'Gmaj7', beats: 8, lyricCue: '2 bars — Bmaj7 glow' },
-          { chordId: 'Cmaj7', beats: 8, lyricCue: '2 bars — Emaj7 warmth' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: 'Bmaj7 warm opening' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: 'Emaj7 glow' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: 'Second sway' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: 'Enter Verse' },
         ],
       },
       {
         id: 'verse',
         label: { en: 'Verse', vi: 'Verse' },
-        styleNote: { en: 'Unrushed 8-beat Gmaj7 ↔ Cmaj7', vi: 'Rải chậm rãi 8 phách Gmaj7 ↔ Cmaj7' },
+        styleNote: { en: 'Steady 4-beat Gmaj7 ↔ Cmaj7', vi: 'Đều tay 4 phách Gmaj7 ↔ Cmaj7' },
         measures: [
-          { chordId: 'Gmaj7', beats: 8, lyricCue: 'Verse phrase 1' },
-          { chordId: 'Cmaj7', beats: 8, lyricCue: 'Honest reflection' },
-          { chordId: 'Gmaj7', beats: 8, lyricCue: 'Verse phrase 2' },
-          { chordId: 'Cmaj7', beats: 8, lyricCue: 'Lead into Chorus' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: 'Verse line 1' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: 'Honest reflection' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: 'Verse line 2' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: 'Lead into Chorus' },
         ],
       },
       {
         id: 'chorus',
         label: { en: 'Chorus', vi: 'Chorus' },
-        styleNote: { en: 'Shorter 4-beat alternation builds intimacy', vi: 'Rút gọn còn 4 phách/hợp âm tăng cảm xúc' },
+        styleNote: { en: 'Slightly fuller 4-beat sway', vi: 'Quạt rõ tiếng hơn mỗi 4 phách' },
         measures: [
           { chordId: 'Gmaj7', beats: 4, lyricCue: 'Chorus hook 1' },
           { chordId: 'Cmaj7', beats: 4, lyricCue: 'Bittersweet shimmer' },
           { chordId: 'Gmaj7', beats: 4, lyricCue: 'Chorus hook 2' },
           { chordId: 'Cmaj7', beats: 4, lyricCue: 'Warm swell' },
-          { chordId: 'Gmaj7', beats: 4, lyricCue: 'Chorus hook 3' },
-          { chordId: 'Cmaj7', beats: 4, lyricCue: 'Resolve softly' },
         ],
       },
       {
         id: 'bridge',
         label: { en: 'Bridge', vi: 'Bridge' },
-        styleNote: { en: 'Adds tender Am7 (= C#m7) twist!', vi: 'Thêm cú chuyển Am7 (= C#m7) cực tình cảm!' },
+        styleNote: { en: 'Exact UG Bridge: Am7 → Em → Gmaj7 → Cmaj7!', vi: 'Đúng Bridge UG: Am7 (= C#m) → Em (= G#m) → Gmaj7 → Cmaj7!' },
         measures: [
-          { chordId: 'Gmaj7', beats: 4, lyricCue: 'Bridge opening' },
-          { chordId: 'Cmaj7', beats: 4, lyricCue: 'Riptide swell' },
-          { chordId: 'Gmaj7', beats: 4, lyricCue: 'Wave rising' },
-          { chordId: 'Am7', beats: 4, lyricCue: 'Poignant C#m7 turn!' },
-          { chordId: 'Cmaj7', beats: 8, lyricCue: 'Linger before final Chorus' },
+          { chordId: 'Am7', beats: 4, lyricCue: 'C#m — Riptide shift!' },
+          { chordId: 'Em', beats: 4, lyricCue: 'G#m — Deep wave!' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: 'Bmaj7 — Hold steady' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: 'Emaj7 — Please stay' },
         ],
       },
       {
@@ -2368,7 +2374,7 @@ export const SONGS: SongDefinition[] = [
     fullSongOrder: ['intro', 'verse', 'chorus', 'verse', 'chorus', 'bridge', 'chorus', 'outro'],
   },
 
-  // 23. SZA — Nobody Gets Me (6/8 · 50 dotted-quarter BPM · G Major · No Capo!)
+  // 23. SZA — Nobody Gets Me (UG #4454243 · 6/8 · 50 BPM · G Major · No Capo · Pre-Chorus C→Cm, Chorus G→D→Am!)
   {
     id: 'sza-nobody-gets-me',
     title: 'Nobody Gets Me',
@@ -2389,12 +2395,12 @@ export const SONGS: SongDefinition[] = [
     pattern: STRUM_SWAY_6_8,
     chordsUsed: ['G', 'D', 'Am', 'C', 'Cm'],
     description: {
-      en: 'Original Key: G Major (Verified Musicnotes: No Capo · 6/8 compound meter · 50 dotted-quarter BPM). Iconic acoustic ballad from SOS featuring the gut-wrenching C → Cm pre-chorus turn!',
-      vi: 'Tông gốc: Sol Trưởng (G Major — Chuẩn Musicnotes: Không Capo · Nhịp 6/8 · 50 BPM chấm dôi). Bản ballad quốc dân của SOS với cú chuyển C → Cm đầy day dứt!',
+      en: 'Matched to UG #4454243 & Musicnotes (G Major · No Capo · 6/8 · 50 BPM). Exact Verse G → D → Am, Pre-Chorus C → Cm ("It\'s too late..."), and Chorus starting on G → D → Am!',
+      vi: 'Khớp chuẩn UG #4454243 & Musicnotes (G Major · Không Capo · Nhịp 6/8 · 50 BPM). Đúng Verse G → D → Am, Pre-Chorus C → Cm và Chorus bắt đầu chuẩn từ G → D → Am!',
     },
     artistNote: {
-      en: 'Verified 6/8 meter & No Capo (G Major)! Notice the 6/8 lilt ("ONE-2-3, FOUR-5-6") and the quick 3/8 G → D lift at the end of the Chorus.',
-      vi: 'Chuẩn nhịp 6/8 và KHÔNG Capo (G Major)! Nhịp lắc 1-2-3 · 4-5-6 cùng cú chuyển nhanh 3/8 G → D cuối điệp khúc nghe cực giống bản thu SOS.',
+      en: 'Matched line-for-line to UG #4454243: Pre-Chorus hits C → Cm, then Chorus lands right on G ("What\'s left of you") → D ("How am I supposed to tell you") → Am!',
+      vi: 'Khớp từng dòng tab UG #4454243: Pre-Chorus chuyển C → Cm rồi thả thẳng Chorus vào G → D → Am chuẩn chỉnh không lệch 1 ô nhịp!',
     },
     sections: [
       {
@@ -2412,47 +2418,44 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'verse',
         label: { en: 'Verse', vi: 'Verse' },
-        styleNote: { en: 'G → D → Am (2 bars), ending C → Cm → G!', vi: 'G → D → Am (2 ô), chốt C → Cm → G!' },
+        styleNote: { en: 'Clean G(6) → D(6) → Am(12) ×2', vi: 'Vòng Verse G(6/8) → D(6/8) → Am(12/8)' },
         patternOverride: STRUM_SOFT_6_8,
         patternNameOverride: { en: 'Soft 6/8 Verse (♩. · ♩ · ♪)', vi: '6/8 êm dịu (♩. · ♩ · ♪)' },
         measures: [
-          { chordId: 'G', beats: 6, lyricCue: 'Verse phrase 1' },
+          { chordId: 'G', beats: 6, lyricCue: 'Verse line 1' },
           { chordId: 'D', beats: 6, lyricCue: 'Storytelling sway' },
           { chordId: 'Am', beats: 12, lyricCue: 'Hold 2 bars' },
-          { chordId: 'G', beats: 6, lyricCue: 'Verse phrase 2' },
+          { chordId: 'G', beats: 6, lyricCue: 'Verse line 2' },
           { chordId: 'D', beats: 6, lyricCue: 'Build emotion' },
-          { chordId: 'Am', beats: 12, lyricCue: 'Hold 2 bars' },
-          { chordId: 'C', beats: 6, lyricCue: 'Pre-hook major lift' },
+          { chordId: 'Am', beats: 12, lyricCue: 'Lead into Pre-Chorus' },
+        ],
+      },
+      {
+        id: 'pre-chorus',
+        label: { en: 'Pre-Chorus', vi: 'Pre-Chorus' },
+        styleNote: { en: 'Iconic C → Cm tension before Chorus!', vi: 'Đoạn chuyển C → Cm siêu đắt trước Chorus!' },
+        measures: [
+          { chordId: 'C', beats: 6, lyricCue: 'Major lift' },
           { chordId: 'Cm', beats: 6, lyricCue: 'Heartbreak Cm twist!' },
-          { chordId: 'G', beats: 6, lyricCue: 'Resolve into Chorus' },
         ],
       },
       {
         id: 'chorus',
         label: { en: 'Chorus', vi: 'Chorus' },
-        styleNote: { en: 'Full 6/8 strum opening boldly on D!', vi: 'Quạt 6/8 dày lực, mở thẳng từ D!' },
+        styleNote: { en: 'Exact UG Chorus starting on G → D → Am!', vi: 'Đúng Chorus UG bắt đầu từ G → D → Am!' },
         measures: [
-          { chordId: 'D', beats: 6, lyricCue: 'Chorus — Soaring D entry' },
+          { chordId: 'G', beats: 6, lyricCue: 'Chorus landing on G' },
+          { chordId: 'D', beats: 6, lyricCue: 'Soaring D lift' },
           { chordId: 'Am', beats: 12, lyricCue: 'Hold Am 2 bars' },
-          { chordId: 'G', beats: 6, lyricCue: 'Home hook' },
-          { chordId: 'D', beats: 6, lyricCue: 'Second soaring line' },
-          { chordId: 'Am', beats: 12, lyricCue: 'Deep emotional hold' },
-          { chordId: 'G', beats: 3, lyricCue: '3/8 quick step' },
+          { chordId: 'G', beats: 6, lyricCue: 'Second wave on G' },
+          { chordId: 'D', beats: 6, lyricCue: 'Emotional climb' },
+          { chordId: 'Am', beats: 12, lyricCue: 'Deep hold' },
+          { chordId: 'G', beats: 3, lyricCue: '3/8 hook step' },
           { chordId: 'D', beats: 3, lyricCue: '3/8 lift' },
-          { chordId: 'Am', beats: 6, lyricCue: 'Echo hook' },
-          { chordId: 'G', beats: 6, lyricCue: 'Warm landing on G' },
-        ],
-      },
-      {
-        id: 'bridge',
-        label: { en: 'Bridge', vi: 'Bridge' },
-        styleNote: { en: 'Opens with dramatic C → Cm swell', vi: 'Mở kịch tính với bước chuyển C → Cm' },
-        measures: [
-          { chordId: 'C', beats: 6, lyricCue: 'Bridge lift' },
-          { chordId: 'Cm', beats: 6, lyricCue: 'Raw minor ache' },
-          { chordId: 'G', beats: 6, lyricCue: 'Full strum' },
-          { chordId: 'D', beats: 6, lyricCue: 'Climb' },
-          { chordId: 'Am', beats: 12, lyricCue: 'Suspend into final Chorus' },
+          { chordId: 'Am', beats: 6, lyricCue: 'Echo refrain 1' },
+          { chordId: 'G', beats: 3, lyricCue: '3/8 hook step' },
+          { chordId: 'D', beats: 3, lyricCue: '3/8 lift' },
+          { chordId: 'Am', beats: 6, lyricCue: 'Echo refrain 2' },
         ],
       },
       {
@@ -2469,10 +2472,10 @@ export const SONGS: SongDefinition[] = [
         ],
       },
     ],
-    fullSongOrder: ['intro', 'verse', 'chorus', 'verse', 'chorus', 'bridge', 'chorus', 'outro'],
+    fullSongOrder: ['intro', 'verse', 'pre-chorus', 'chorus', 'verse', 'pre-chorus', 'chorus', 'outro'],
   },
 
-  // 24. SZA — Special (4/4 · 76 BPM · C Major · No Capo!)
+  // 24. SZA — Special (UG #4455494 · 4/4 · 76 BPM · C Major · No Capo · Sparse Acoustic Strum!)
   {
     id: 'sza-special',
     title: 'Special',
@@ -2485,28 +2488,28 @@ export const SONGS: SongDefinition[] = [
     capo: 0,
     timeSignature: '4/4',
     bpm: 76,
-    style: 'arpeggio',
+    style: 'strumming',
     patternName: {
-      en: 'Tender Acoustic Pluck (♪ ♪ ♪ ♪ | ♪ ♪ ♩)',
-      vi: 'Rải dây mộc dịu dàng (♪ ♪ ♪ ♪ | ♪ ♪ ♩)',
+      en: 'Sparse Acoustic Ring (𝅗𝅥 · ♩ · ♪ ♪)',
+      vi: 'Quạt mộc thưa (𝅗𝅥 · ♩ · ♪ ♪)',
     },
-    pattern: ARPEGGIO_4_4_TREBLE,
+    pattern: STRUM_NEOSOUL_SPARSE_4_4,
     chordsUsed: ['C', 'Cmaj7', 'Fmaj7', 'Dm7', 'Am'],
     description: {
-      en: 'Original Key: C Major (No Capo · 4/4 · 76 BPM). Vulnerable stripped-back SOS acoustic track moving C → Cmaj7 → Fmaj7 in Verses and launching the Chorus on warm Dm7!',
-      vi: 'Tông gốc: Đô Trưởng (C Major — Không Capo · Nhịp 4/4 · 76 BPM). Bản acoustic mộc đầy tự sự của SOS: Verse đi C → Cmaj7 → Fmaj7 và Chorus mở bằng Dm7 ấm áp!',
+      en: 'Matched to UG #4455494 (C Major · No Capo · 4/4 · 76 BPM). Spacious acoustic strumming: Verse C(6) → Cmaj7(2) → Fmaj7(8), Chorus Dm7(8) → C(6) → Cmaj7(2) → Dm7(8) → C(6) → Cmaj7(2) → Fmaj7(8)!',
+      vi: 'Khớp chuẩn UG #4455494 (C Major · Không Capo · Nhịp 4/4 · 76 BPM). Quạt mộc thoáng: Verse C(6) → Cmaj7(2) → Fmaj7(8), Chorus Dm7(8) → C(6) → Cmaj7(2) rồi chốt Fmaj7(8)!',
     },
     artistNote: {
-      en: 'Verified No Capo (C Major · 76 BPM)! Moving C → Cmaj7 just lifts your index finger (1) — listen to that gentle high B note open up.',
-      vi: 'Chuẩn không Capo (C Major · 76 BPM)! Chuyển C → Cmaj7 chỉ cần nhấc đúng ngón trỏ (1) để nốt Si mở vang lên cực tinh tế.',
+      en: 'Matched to UG #4455494! Holding C for 6 beats and dipping to Cmaj7 for just 2 passing beats right before Fmaj7/Dm7 nails the exact SOS acoustic guitar phrasing.',
+      vi: 'Khớp UG #4455494! Giữ C dài 6 phách rồi lướt nhẹ Cmaj7 đúng 2 phách ngay trước khi chuyển sang Fmaj7/Dm7 nghe giống bản gốc cực kỳ!',
     },
     sections: [
       {
         id: 'intro',
         label: { en: 'Intro', vi: 'Intro' },
-        styleNote: { en: 'Intimate C → Cmaj7 → Fmaj7 plucking', vi: 'Rải nhẹ C → Cmaj7 → Fmaj7' },
+        styleNote: { en: 'Spacious half-note acoustic rings', vi: 'Quạt mộc ngân dài thoáng nhịp' },
         measures: [
-          { chordId: 'C', beats: 4, lyricCue: 'Gentle acoustic C' },
+          { chordId: 'C', beats: 4, lyricCue: 'Warm C ring' },
           { chordId: 'Cmaj7', beats: 4, lyricCue: 'Lift finger 1 for Maj7' },
           { chordId: 'Fmaj7', beats: 8, lyricCue: 'Hold 2 calm bars' },
         ],
@@ -2514,45 +2517,34 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'verse',
         label: { en: 'Verse', vi: 'Verse' },
-        styleNote: { en: 'Vulnerable 4-4-8 storytelling', vi: 'Rải đều tỉ lệ 4-4-8 kể chuyện' },
+        styleNote: { en: 'C(6) → quick Cmaj7(2) → Fmaj7(8)', vi: 'C(6 phách) → lướt Cmaj7(2) → Fmaj7(8)' },
         measures: [
-          { chordId: 'C', beats: 4, lyricCue: 'Verse line 1' },
-          { chordId: 'Cmaj7', beats: 4, lyricCue: 'Soft sparkle' },
+          { chordId: 'C', beats: 6, lyricCue: 'Verse line 1 (6 beats)' },
+          { chordId: 'Cmaj7', beats: 2, lyricCue: '2-beat Maj7 dip' },
           { chordId: 'Fmaj7', beats: 8, lyricCue: 'Hold 2 bars' },
-          { chordId: 'C', beats: 4, lyricCue: 'Verse line 2' },
-          { chordId: 'Cmaj7', beats: 4, lyricCue: 'Quiet confession' },
+          { chordId: 'C', beats: 6, lyricCue: 'Verse line 2 (6 beats)' },
+          { chordId: 'Cmaj7', beats: 2, lyricCue: '2-beat Maj7 dip' },
           { chordId: 'Fmaj7', beats: 8, lyricCue: 'Lead into Chorus' },
         ],
       },
       {
         id: 'chorus',
         label: { en: 'Chorus', vi: 'Chorus' },
-        styleNote: { en: 'Starts on Dm7 (8 beats), ends C(2) → Cmaj7(2) → Fmaj7(4)', vi: 'Mở bằng Dm7 (8 phách), chốt C(2) → Cmaj7(2) → Fmaj7(4)' },
+        styleNote: { en: 'Exact UG #4455494 Chorus phrasing', vi: 'Đúng nhịp Chorus UG #4455494' },
         measures: [
-          { chordId: 'Dm7', beats: 8, lyricCue: 'Chorus — Tender Dm7 (2 bars)' },
-          { chordId: 'C', beats: 4, lyricCue: 'Honest drop' },
-          { chordId: 'Cmaj7', beats: 4, lyricCue: 'Bittersweet shimmer' },
-          { chordId: 'Dm7', beats: 8, lyricCue: 'Second wave (2 bars)' },
-          { chordId: 'C', beats: 2, lyricCue: '2-beat step' },
+          { chordId: 'Dm7', beats: 8, lyricCue: 'Chorus — Dm7 (2 bars)' },
+          { chordId: 'C', beats: 6, lyricCue: 'Honest drop (6 beats)' },
           { chordId: 'Cmaj7', beats: 2, lyricCue: '2-beat shimmer' },
-          { chordId: 'Fmaj7', beats: 4, lyricCue: 'Emotional resolve' },
-        ],
-      },
-      {
-        id: 'bridge',
-        label: { en: 'Bridge', vi: 'Bridge' },
-        styleNote: { en: 'Warm 4-beat Dm7 → C → Cmaj7 → Fmaj7', vi: 'Chuyển đều 4 phách Dm7 → C → Cmaj7 → Fmaj7' },
-        measures: [
-          { chordId: 'Dm7', beats: 4, lyricCue: 'Bridge reflection' },
-          { chordId: 'C', beats: 4, lyricCue: 'Open ring' },
-          { chordId: 'Cmaj7', beats: 4, lyricCue: 'Soft glow' },
-          { chordId: 'Fmaj7', beats: 4, lyricCue: 'Return softly' },
+          { chordId: 'Dm7', beats: 8, lyricCue: 'Second wave Dm7 (2 bars)' },
+          { chordId: 'C', beats: 6, lyricCue: 'Regret & ache (6 beats)' },
+          { chordId: 'Cmaj7', beats: 2, lyricCue: '2-beat pass' },
+          { chordId: 'Fmaj7', beats: 8, lyricCue: 'Linger on Fmaj7 (2 bars)' },
         ],
       },
       {
         id: 'outro',
         label: { en: 'Outro', vi: 'Outro' },
-        styleNote: { en: 'Soft fade Fmaj7 → Cmaj7 → Am → C', vi: 'Lắng dịu Fmaj7 → Cmaj7 → Am → C' },
+        styleNote: { en: 'Exact UG Outro: Fmaj7 → Cmaj7 → Am → C', vi: 'Đúng Outro UG: Fmaj7 → Cmaj7 → Am → C' },
         measures: [
           { chordId: 'Fmaj7', beats: 4, lyricCue: 'Quiet fade' },
           { chordId: 'Cmaj7', beats: 4, lyricCue: 'Soft hum' },
@@ -2561,98 +2553,100 @@ export const SONGS: SongDefinition[] = [
         ],
       },
     ],
-    fullSongOrder: ['intro', 'verse', 'chorus', 'verse', 'chorus', 'bridge', 'outro'],
+    fullSongOrder: ['intro', 'verse', 'chorus', 'verse', 'chorus', 'outro'],
   },
 
-  // 25. SZA — Open Arms (4/4 · 78 BPM · A Major · Capo 2 · Gmaj7 → Bm7 → Am7 → Am7b5!)
+  // 25. SZA — Open Arms (UG #4454957 · 4/4 · 78 BPM · A Major · Capo 2 · G → Bm7 → C → Cm = A → C#m → D → Dm!)
   {
     id: 'sza-open-arms',
     title: 'Open Arms',
     artist: 'SZA',
     year: 2022,
     vibeColor: '#7c3aed',
-    difficulty: 2,
+    difficulty: 1,
     originalKey: 'A Major',
     shapeKey: 'G Major',
     capo: 2,
     timeSignature: '4/4',
     bpm: 78,
-    style: 'arpeggio',
+    style: 'strumming',
     patternName: {
-      en: 'Velvet R&B Arpeggio (♪ ♪ ♪ ♪ | ♩ ♪ ♪)',
-      vi: 'Rải dây R&B mượt (♪ ♪ ♪ ♪ | ♩ ♪ ♪)',
+      en: 'Velvet R&B Half-Note Strum (𝅗𝅥 · ♩ · ♪ ♪)',
+      vi: 'Quạt R&B ngân êm (𝅗𝅥 · ♩ · ♪ ♪)',
     },
-    pattern: ARPEGGIO_4_4_WARM,
-    chordsUsed: ['Gmaj7', 'Bm7', 'Am7', 'Am7b5'],
+    pattern: STRUM_NEOSOUL_SPARSE_4_4,
+    chordsUsed: ['G', 'Bm7', 'C', 'Cm'],
     description: {
-      en: 'Original Key: A Major (Capo 2 + G shapes = A Major · 4/4 · 78 BPM). Authentic lush R&B harmonies transposed cleanly from Amaj7 → C#m7 → Bm7 → Bm7b5 into zero-barre Gmaj7 → Bm7 → Am7 → Am7b5!',
-      vi: 'Tông gốc: La Trưởng (A Major — Capo 2 + bộ G · Nhịp 4/4 · 78 BPM). Quy đổi chuẩn từng nốt từ Amaj7 → C#m7 → Bm7 → Bm7b5 sang bộ mở không chặn Gmaj7 → Bm7 → Am7 → Am7b5!',
+      en: 'Matched to UG #4454957 (A Major · Capo 2 + G shapes = A Major · 4/4 · 78 BPM). Transposes UG’s exact A → C#m → D → Dm progression into zero-barre G → Bm7 → C → Cm!',
+      vi: 'Khớp chuẩn UG #4454957 (A Major · Capo 2 + bộ G · Nhịp 4/4 · 78 BPM). Quy đổi chính xác vòng A → C#m → D → Dm của tab gốc sang bộ mở không chặn G → Bm7 → C → Cm!',
     },
     artistNote: {
-      en: 'Verified A Major (Capo 2: Gmaj7 = Amaj7, Bm7 = C#m7, Am7 = Bm7, Am7b5 = Bm7b5)! That 2-finger Am7b5 at the end of every 4-bar cycle gives Open Arms its unmistakable soul-melting magic.',
-      vi: 'Chuẩn A Major (Capo 2: Gmaj7 = Amaj7, Bm7 = C#m7, Am7 = Bm7, Am7b5 = Bm7b5)! Hợp âm Am7b5 chỉ 2 ngón ở cuối mỗi vòng tạo đúng chất R&B da diết của Open Arms.',
+      en: 'Matched directly to UG #4454957 (A → C#m → D → Dm)! With Capo 2, G → Bm7 → C → Cm delivers that exact soul-melting D → Dm major-to-minor drop without any barre chords.',
+      vi: 'Khớp thẳng tab UG #4454957 (A → C#m → D → Dm)! Kẹp Capo 2 đánh G → Bm7 → C → Cm tạo đúng cú chuyển Trưởng sang Thứ (D → Dm) cực thấm mà không cần chặn.',
     },
     sections: [
       {
         id: 'intro',
         label: { en: 'Intro', vi: 'Intro' },
-        styleNote: { en: 'Lush 4-chord R&B loop under vocal intro', vi: 'Rải mượt vòng 4 hợp âm R&B mở đầu' },
+        styleNote: { en: 'Sparse velvet R&B half-note rings', vi: 'Quạt thưa ngân dài nốt trắng (𝅗𝅥)' },
         measures: [
-          { chordId: 'Gmaj7', beats: 4, lyricCue: 'Amaj7 warm opening' },
-          { chordId: 'Bm7', beats: 4, lyricCue: 'C#m7 silky step' },
-          { chordId: 'Am7', beats: 4, lyricCue: 'Bm7 velvet drop' },
-          { chordId: 'Am7b5', beats: 4, lyricCue: 'Bm7b5 soul-melting twist' },
+          { chordId: 'G', beats: 4, lyricCue: 'A Major warm opening' },
+          { chordId: 'Bm7', beats: 4, lyricCue: 'C#m silky step' },
+          { chordId: 'C', beats: 4, lyricCue: 'D Major warm lift' },
+          { chordId: 'Cm', beats: 4, lyricCue: 'Dm heartbreaking drop!' },
         ],
       },
       {
         id: 'verse',
         label: { en: 'Verse', vi: 'Verse' },
-        styleNote: { en: 'Laid-back 4-beat Neo-Soul groove', vi: 'Rải đều tay 4 phách kiểu Neo-Soul' },
+        styleNote: { en: 'Exact UG #4454957 loop: G → Bm7 → C → Cm', vi: 'Đúng vòng UG: G (= A) → Bm7 (= C#m) → C (= D) → Cm (= Dm)' },
         measures: [
-          { chordId: 'Gmaj7', beats: 4, lyricCue: 'Verse line 1' },
+          { chordId: 'G', beats: 4, lyricCue: 'Verse line 1' },
           { chordId: 'Bm7', beats: 4, lyricCue: 'Smooth glide' },
-          { chordId: 'Am7', beats: 4, lyricCue: 'Warm descent' },
-          { chordId: 'Am7b5', beats: 4, lyricCue: '2-finger half-dim glow' },
-          { chordId: 'Gmaj7', beats: 4, lyricCue: 'Verse line 2' },
+          { chordId: 'C', beats: 4, lyricCue: 'Warm lift' },
+          { chordId: 'Cm', beats: 4, lyricCue: 'Signature IV → iv drop' },
+          { chordId: 'G', beats: 4, lyricCue: 'Verse line 2' },
           { chordId: 'Bm7', beats: 4, lyricCue: 'Keep tone gentle' },
-          { chordId: 'Am7', beats: 4, lyricCue: 'Even thumb' },
-          { chordId: 'Am7b5', beats: 4, lyricCue: 'Lead into Chorus' },
+          { chordId: 'C', beats: 4, lyricCue: 'Open ring' },
+          { chordId: 'Cm', beats: 4, lyricCue: 'Lead into Chorus' },
         ],
       },
       {
         id: 'chorus',
         label: { en: 'Chorus', vi: 'Chorus' },
-        styleNote: { en: 'Richer, fuller plucking on "Open arms"', vi: 'Rải đầy và rõ tiếng hơn ở điệp khúc' },
+        styleNote: { en: 'Richer, fuller strumming on "Open arms"', vi: 'Quạt đầy và ấm hơn ở điệp khúc' },
+        patternOverride: STRUM_BALLAD_DRIVE_4_4,
+        patternNameOverride: { en: 'Chorus R&B Swell (♩ ♩ ♪ ♪ ♪ ♪)', vi: 'Quạt dày Chorus (♩ ♩ ♪ ♪ ♪ ♪)' },
         measures: [
-          { chordId: 'Gmaj7', beats: 4, lyricCue: 'Open arms — Warm bloom' },
+          { chordId: 'G', beats: 4, lyricCue: 'Open arms — Warm bloom' },
           { chordId: 'Bm7', beats: 4, lyricCue: 'Devoted sway' },
-          { chordId: 'Am7', beats: 4, lyricCue: 'Tender pull' },
-          { chordId: 'Am7b5', beats: 4, lyricCue: 'Lush R&B turnaround' },
-          { chordId: 'Gmaj7', beats: 4, lyricCue: 'Second wave' },
+          { chordId: 'C', beats: 4, lyricCue: 'Tender lift' },
+          { chordId: 'Cm', beats: 4, lyricCue: 'Soulful Dm resolve' },
+          { chordId: 'G', beats: 4, lyricCue: 'Second wave' },
           { chordId: 'Bm7', beats: 4, lyricCue: 'Keep strings ringing' },
-          { chordId: 'Am7', beats: 4, lyricCue: 'Deep warmth' },
-          { chordId: 'Am7b5', beats: 4, lyricCue: 'Resolve back to Gmaj7' },
+          { chordId: 'C', beats: 4, lyricCue: 'Deep warmth' },
+          { chordId: 'Cm', beats: 4, lyricCue: 'Resolve back to G' },
         ],
       },
       {
         id: 'bridge',
         label: { en: 'Bridge', vi: 'Bridge' },
-        styleNote: { en: 'Steady hypnotic R&B pocket', vi: 'Giữ groove ổn định, chắc nhịp' },
+        styleNote: { en: 'Laid-back pocket under feature verse', vi: 'Hạ về quạt thưa chắc nhịp' },
         measures: [
-          { chordId: 'Gmaj7', beats: 4, lyricCue: 'Bridge pocket' },
-          { chordId: 'Bm7', beats: 4, lyricCue: 'Smooth lift' },
-          { chordId: 'Am7', beats: 4, lyricCue: 'Laid-back bounce' },
-          { chordId: 'Am7b5', beats: 4, lyricCue: 'Turn into final Chorus' },
+          { chordId: 'G', beats: 4, lyricCue: 'Bridge pocket' },
+          { chordId: 'Bm7', beats: 4, lyricCue: 'Smooth glide' },
+          { chordId: 'C', beats: 4, lyricCue: 'Laid-back sway' },
+          { chordId: 'Cm', beats: 4, lyricCue: 'Turn into final Chorus' },
         ],
       },
       {
         id: 'outro',
         label: { en: 'Outro', vi: 'Outro' },
-        styleNote: { en: 'Lingering Am7 → Am7b5 → Gmaj7 close', vi: 'Lắng dịu Am7 → Am7b5 rồi kết trên Gmaj7' },
+        styleNote: { en: 'Lingering C → Cm → G close', vi: 'Lắng dịu C → Cm rồi kết tròn trên G (= A)' },
         measures: [
-          { chordId: 'Am7', beats: 4, lyricCue: 'Quiet wind-down' },
-          { chordId: 'Am7b5', beats: 4, lyricCue: 'Final haunting tension' },
-          { chordId: 'Gmaj7', beats: 8, lyricCue: 'Warm Amaj7 closing ring' },
+          { chordId: 'C', beats: 4, lyricCue: 'Quiet wind-down' },
+          { chordId: 'Cm', beats: 4, lyricCue: 'Final soft Dm sigh' },
+          { chordId: 'G', beats: 8, lyricCue: 'Warm A Major closing ring' },
         ],
       },
     ],
