@@ -70,6 +70,23 @@ const STRUM_NOBODY_GETS_ME_3_4: StrumBeat[] = [
   { action: 'D', ticks: 2, label: '3' },
 ];
 
+// UG #4455494 ("Special" · 76 BPM): ↓ · ↓ ↑ ↑ ↓ ↓ × (chunky R&B groove with 4& muted chuck)
+const STRUM_SPECIAL_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 2, accent: true, label: '1' },
+  { action: 'D', ticks: 1, label: '2' },
+  { action: 'U', ticks: 1, label: '2&' },
+  { action: 'U', ticks: 1, label: '3' },
+  { action: 'D', ticks: 1, accent: true, label: '3&' },
+  { action: 'D', ticks: 1, label: '4' },
+  { action: 'X', ticks: 1, label: '×' },
+];
+
+const STRUM_SPECIAL_OUTRO_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 4, accent: true, label: '1' },
+  { action: 'U', ticks: 2, label: '3' },
+  { action: 'D', ticks: 2, label: '4' },
+];
+
 const STRUM_FOLK_SHUFFLE_4_4: StrumBeat[] = [
   { action: 'D', ticks: 2, accent: true, label: '1' },
   { action: 'D', ticks: 1, label: '2' },
@@ -2724,7 +2741,7 @@ export const SONGS: SongDefinition[] = [
     fullSongOrder: ['intro', 'verse-1', 'chorus-1', 'verse-2', 'chorus-2', 'outro'],
   },
 
-  // 24. SZA — Special (UG #4455494 · 4/4 · 76 BPM · C Major · No Capo · Sparse Acoustic Strum!)
+  // 24. SZA — Special (UG #4455494 & Official Studio Audio · 4/4 · 76 BPM · C Major · No Capo)
   {
     id: 'sza-special',
     title: 'Special',
@@ -2739,70 +2756,127 @@ export const SONGS: SongDefinition[] = [
     bpm: 76,
     style: 'strumming',
     patternName: {
-      en: 'Sparse Acoustic Ring (𝅗𝅥 · ♩ · ♪ ♪)',
-      vi: 'Quạt mộc thưa (𝅗𝅥 · ♩ · ♪ ♪)',
+      en: 'UG #4455494 R&B Groove (↓ · ↓ ↑ ↑ ↓ ↓ × @ 76 BPM)',
+      vi: 'Quạt R&B chuẩn UG #4455494 (↓ · ↓ ↑ ↑ ↓ ↓ × · 76 BPM)',
     },
-    pattern: STRUM_NEOSOUL_SPARSE_4_4,
-    chordsUsed: ['C', 'Cmaj7', 'Fmaj7', 'Dm7', 'Am'],
+    pattern: STRUM_SPECIAL_4_4,
+    chordsUsed: ['C', 'Cmaj7', 'F', 'Fmaj7#11/C', 'Dm7', 'D5'],
     description: {
-      en: 'Matched to UG #4455494 (C Major · No Capo · 4/4 · 76 BPM). Spacious acoustic strumming: Verse C(6) → Cmaj7(2) → Fmaj7(8), Chorus Dm7(8) → C(6) → Cmaj7(2) → Dm7(8) → C(6) → Cmaj7(2) → Fmaj7(8)!',
-      vi: 'Khớp chuẩn UG #4455494 (C Major · Không Capo · Nhịp 4/4 · 76 BPM). Quạt mộc thoáng: Verse C(6) → Cmaj7(2) → Fmaj7(8), Chorus Dm7(8) → C(6) → Cmaj7(2) rồi chốt Fmaj7(8)!',
+      en: 'Rebuilt 1:1 from official studio audio (2:39) & UG #4455494 (C Major · No Capo · 4/4 · 76 BPM). Includes Intro C → D5 → F, Chorus 1 N.C. drop, Verse 2 Fmaj7#11/C color chord, and soft Outro F → Cmaj7.',
+      vi: 'Chuẩn 1:1 theo bản thu gốc (2:39) & UG #4455494 (C Major · Không Capo · 4/4 · 76 BPM). Đủ vòng Intro C → D5 → F, cú ngắt N.C. cuối Chorus 1, hợp âm màu Fmaj7#11/C ở Verse 2/Chorus và Outro F → Cmaj7.',
     },
     artistNote: {
-      en: 'Matched to UG #4455494! Holding C for 6 beats and dipping to Cmaj7 for just 2 passing beats right before Fmaj7/Dm7 nails the exact SOS acoustic guitar phrasing.',
-      vi: 'Khớp UG #4455494! Giữ C dài 6 phách rồi lướt nhẹ Cmaj7 đúng 2 phách ngay trước khi chuyển sang Fmaj7/Dm7 nghe giống bản gốc cực kỳ!',
+      en: 'Notice three authentic details from UG #4455494 & the studio track: beat 4& slaps a muted chuck (×), Chorus 1 cuts to a 1-bar N.C. drop before Verse 2 slams back in, and Verse 2/Chorus use Fmaj7#11/C (x-3-3-2-0-0).',
+      vi: 'Bám sát 3 điểm đắt giá từ UG #4455494 & bản gốc: phách 4& chận dây gõ nhẹ (×), cuối Chorus 1 ngắt N.C. trọn 1 ô trước khi Verse 2 vào lại, và Chorus/Verse 2 dùng hợp âm mở Fmaj7#11/C (x-3-3-2-0-0).',
     },
     sections: [
       {
         id: 'intro',
         label: { en: 'Intro', vi: 'Intro' },
-        styleNote: { en: 'Spacious half-note acoustic rings', vi: 'Quạt mộc ngân dài thoáng nhịp' },
+        styleNote: {
+          en: '0:01–0:14 · C (3) → quick D5 (1) → F (4) ×2',
+          vi: '0:01–0:14 · C (3 phách) → lướt D5 (1 phách) → F (4 phách) ×2',
+        },
         measures: [
-          { chordId: 'C', beats: 4, lyricCue: 'Warm C ring' },
-          { chordId: 'Cmaj7', beats: 4, lyricCue: 'Lift finger 1 for Maj7' },
-          { chordId: 'Fmaj7', beats: 8, lyricCue: 'Hold 2 calm bars' },
+          { chordId: 'C', beats: 3, lyricCue: '0:01 Wurlitzer intro C (3 beats)' },
+          { chordId: 'D5', beats: 1, lyricCue: '0:03 Quick D5 lift (beat 4)' },
+          { chordId: 'F', beats: 4, lyricCue: '0:04 Warm F ring (1 bar)' },
+          { chordId: 'C', beats: 3, lyricCue: '0:07 Repeat Intro C (3 beats)' },
+          { chordId: 'D5', beats: 1, lyricCue: '0:10 Passing D5' },
+          { chordId: 'F', beats: 4, lyricCue: '0:11 F swell into Verse 1' },
         ],
       },
       {
-        id: 'verse',
-        label: { en: 'Verse', vi: 'Verse' },
-        styleNote: { en: 'C(6) → quick Cmaj7(2) → Fmaj7(8)', vi: 'C(6 phách) → lướt Cmaj7(2) → Fmaj7(8)' },
+        id: 'verse-1',
+        label: { en: 'Verse 1', vi: 'Verse 1' },
+        styleNote: {
+          en: '0:14–0:39 · C (6) → Cmaj7 (2) → F (8) ×2 (32 beats)',
+          vi: '0:14–0:39 · Vòng Verse C (6) → lướt Cmaj7 (2) → F (8) ×2',
+        },
         measures: [
-          { chordId: 'C', beats: 6, lyricCue: 'Verse line 1 (6 beats)' },
-          { chordId: 'Cmaj7', beats: 2, lyricCue: '2-beat Maj7 dip' },
-          { chordId: 'Fmaj7', beats: 8, lyricCue: 'Hold 2 bars' },
-          { chordId: 'C', beats: 6, lyricCue: 'Verse line 2 (6 beats)' },
-          { chordId: 'Cmaj7', beats: 2, lyricCue: '2-beat Maj7 dip' },
-          { chordId: 'Fmaj7', beats: 8, lyricCue: 'Lead into Chorus' },
+          { chordId: 'C', beats: 6, lyricCue: '0:14 Gucci store... / Never wore makeup...' },
+          { chordId: 'Cmaj7', beats: 2, lyricCue: '0:19 Owns couture (Cmaj7 · 2 beats)' },
+          { chordId: 'F', beats: 8, lyricCue: '0:20 Beauty marks / Elbows & knees (2 bars)' },
+          { chordId: 'C', beats: 6, lyricCue: '0:26 Never liked her... / Look at her...' },
+          { chordId: 'Cmaj7', beats: 2, lyricCue: '0:31 Never saw me (Cmaj7 · 2 beats)' },
+          { chordId: 'F', beats: 8, lyricCue: '0:33 Art piece / Ordinary girl (2 bars)' },
         ],
       },
       {
-        id: 'chorus',
-        label: { en: 'Chorus', vi: 'Chorus' },
-        styleNote: { en: 'Exact UG #4455494 Chorus phrasing', vi: 'Đúng nhịp Chorus UG #4455494' },
+        id: 'chorus-1',
+        label: { en: 'Chorus 1', vi: 'Chorus 1' },
+        styleNote: {
+          en: '0:39–1:11 · Opens Fmaj7#11/C → Dm7, ends with 1-bar N.C. drop!',
+          vi: '0:39–1:11 · Mở Fmaj7#11/C → Dm7, kết bằng 1 ô ngắt N.C. cực dính!',
+        },
         measures: [
-          { chordId: 'Dm7', beats: 8, lyricCue: 'Chorus — Dm7 (2 bars)' },
-          { chordId: 'C', beats: 6, lyricCue: 'Honest drop (6 beats)' },
-          { chordId: 'Cmaj7', beats: 2, lyricCue: '2-beat shimmer' },
-          { chordId: 'Dm7', beats: 8, lyricCue: 'Second wave Dm7 (2 bars)' },
-          { chordId: 'C', beats: 6, lyricCue: 'Regret & ache (6 beats)' },
-          { chordId: 'Cmaj7', beats: 2, lyricCue: '2-beat pass' },
-          { chordId: 'Fmaj7', beats: 8, lyricCue: 'Linger on Fmaj7 (2 bars)' },
+          { chordId: 'Fmaj7#11/C', beats: 2, lyricCue: '0:39 I wish I was... (2 beats)' },
+          { chordId: 'Dm7', beats: 6, lyricCue: '0:41 special / Gave all my special (6 beats)' },
+          { chordId: 'C', beats: 8, lyricCue: "0:45 To a loser / Now I'm just... (2 bars)" },
+          { chordId: 'Cmaj7', beats: 2, lyricCue: '0:52 Used to be... (2 beats)' },
+          { chordId: 'Dm7', beats: 6, lyricCue: '0:53 special / Made me hate me (6 beats)' },
+          { chordId: 'C', beats: 6, lyricCue: '0:58 Regret I changed me... (6 beats)' },
+          { chordId: 'Cmaj7', beats: 2, lyricCue: '1:03 Made me (Cmaj7 · 2 beats)' },
+          { chordId: 'F', beats: 4, lyricCue: '1:04 Just like you (F · 1 bar)' },
+          { chordId: 'N.C.', beats: 4, lyricCue: '1:07 Just like you (N.C. cutout · 1 bar)' },
+        ],
+      },
+      {
+        id: 'verse-2',
+        label: { en: 'Verse 2', vi: 'Verse 2' },
+        styleNote: {
+          en: '1:11–1:36 · Same Verse bounce + Fmaj7#11/C turnaround in bar 4',
+          vi: '1:11–1:36 · Verse 2 thêm điểm nhấn Fmaj7#11/C ở ô nhịp 4',
+        },
+        measures: [
+          { chordId: 'C', beats: 6, lyricCue: '1:11 Thick / Thin · Pilates is in...' },
+          { chordId: 'Cmaj7', beats: 2, lyricCue: '1:15 Windows out (Cmaj7 · 2 beats)' },
+          { chordId: 'F', beats: 6, lyricCue: '1:17 Kick me out · Too wild... (6 beats)' },
+          { chordId: 'Fmaj7#11/C', beats: 2, lyricCue: '1:22 Hate me now (Fmaj7#11/C · 2 beats)' },
+          { chordId: 'C', beats: 6, lyricCue: '1:23 Got me... / Thinkin’ ’bout...' },
+          { chordId: 'Cmaj7', beats: 2, lyricCue: '1:28 Why’d you have to... (Cmaj7)' },
+          { chordId: 'F', beats: 8, lyricCue: '1:30 Treat me like an ordinary girl (2 bars)' },
+        ],
+      },
+      {
+        id: 'chorus-2',
+        label: { en: 'Chorus 2', vi: 'Chorus 2' },
+        styleNote: {
+          en: '1:36–2:07 · Holds F full 8 beats straight into soft Outro (no N.C.)',
+          vi: '1:36–2:07 · Giữ trọn 8 phách F cuối nối thẳng sang Outro',
+        },
+        measures: [
+          { chordId: 'Fmaj7#11/C', beats: 2, lyricCue: '1:36 I wish I was... (2 beats)' },
+          { chordId: 'Dm7', beats: 6, lyricCue: '1:37 special / Gave all my special (6 beats)' },
+          { chordId: 'C', beats: 8, lyricCue: "1:42 To a loser / Now I'm just... (2 bars)" },
+          { chordId: 'Cmaj7', beats: 2, lyricCue: '1:48 Used to be... (2 beats)' },
+          { chordId: 'Dm7', beats: 6, lyricCue: '1:50 special / Made me hate me (6 beats)' },
+          { chordId: 'C', beats: 6, lyricCue: '1:55 Regret I changed me... (6 beats)' },
+          { chordId: 'Cmaj7', beats: 2, lyricCue: '2:00 Made me (Cmaj7 · 2 beats)' },
+          { chordId: 'F', beats: 8, lyricCue: '2:01 Just like you ×2 (holds F · 2 bars)' },
         ],
       },
       {
         id: 'outro',
         label: { en: 'Outro', vi: 'Outro' },
-        styleNote: { en: 'Exact UG Outro: Fmaj7 → Cmaj7 → Am → C', vi: 'Đúng Outro UG: Fmaj7 → Cmaj7 → Am → C' },
+        styleNote: {
+          en: '2:07–2:39 · Lush half-note F (8) → Cmaj7 (8) → F (8) → Cmaj7 (8)',
+          vi: '2:07–2:39 · Outro êm ngân nhẹ F → Cmaj7 → F → Cmaj7 đến hết bài',
+        },
+        patternOverride: STRUM_SPECIAL_OUTRO_4_4,
+        patternNameOverride: {
+          en: 'Dreamy Outro Swell (𝅗𝅥 · ♩ · ♩)',
+          vi: 'Quạt ngân Outro dịu êm (𝅗𝅥 · ♩ · ♩)',
+        },
         measures: [
-          { chordId: 'Fmaj7', beats: 4, lyricCue: 'Quiet fade' },
-          { chordId: 'Cmaj7', beats: 4, lyricCue: 'Soft hum' },
-          { chordId: 'Am', beats: 4, lyricCue: 'Tender minor sigh' },
-          { chordId: 'C', beats: 4, lyricCue: 'Final peaceful C' },
+          { chordId: 'F', beats: 8, lyricCue: '2:07 (Just like you) · F 2 bars' },
+          { chordId: 'Cmaj7', beats: 8, lyricCue: '2:14 (Just like you) · Cmaj7 2 bars' },
+          { chordId: 'F', beats: 8, lyricCue: '2:20 (Just like you) · F 2 bars' },
+          { chordId: 'Cmaj7', beats: 8, lyricCue: '2:26 (Just like you) · Final Cmaj7 fade' },
         ],
       },
     ],
-    fullSongOrder: ['intro', 'verse', 'chorus', 'verse', 'chorus', 'outro'],
+    fullSongOrder: ['intro', 'verse-1', 'chorus-1', 'verse-2', 'chorus-2', 'outro'],
   },
 
   // 25. SZA — Open Arms (UG #4454957 · 4/4 · 78 BPM · A Major · Capo 2 · G → Bm7 → C → Cm = A → C#m → D → Dm!)

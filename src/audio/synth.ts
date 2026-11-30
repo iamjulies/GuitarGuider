@@ -161,6 +161,48 @@ class AcousticAudioEngine {
     });
   }
 
+  /**
+   * Percussive muted-string chuck (palm/fret-hand mute slap '×' on beat &).
+   */
+  public strumChuck(onStringPluck?: (stringIdx: number) => void, velocity = 0.5): void {
+    const ctx = this.ensureContext();
+    if (!this.masterGain) return;
+
+    const durationSec = 0.055;
+    const totalSamples = Math.floor(ctx.sampleRate * durationSec);
+    const buffer = ctx.createBuffer(1, totalSamples, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+
+    for (let i = 0; i < totalSamples; i++) {
+      const env = Math.exp(-i / (ctx.sampleRate * 0.011));
+      data[i] = (Math.random() * 2 - 1) * env * velocity;
+    }
+
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 1150;
+    filter.Q.value = 1.4;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.65, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durationSec);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.masterGain);
+    src.start();
+    src.stop(ctx.currentTime + durationSec + 0.01);
+
+    if (onStringPluck) {
+      [2, 3, 4, 5].forEach((sIdx, idx) => {
+        window.setTimeout(() => onStringPluck(sIdx), idx * 5);
+      });
+    }
+  }
+
   public arpeggiateChord(
     chord: ChordDefinition,
     capo = 0,

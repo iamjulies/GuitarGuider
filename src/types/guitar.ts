@@ -29,8 +29,8 @@ export interface ChordDefinition {
 export type TimeSignature = '4/4' | '6/8' | '3/4';
 
 export interface StrumBeat {
-  /** 'D' = down, 'U' = up, 'P' = pluck string, '-' = rest */
-  action: 'D' | 'U' | 'P' | '-';
+  /** 'D' = down, 'U' = up, 'P' = pluck string, 'X' = muted string chuck, '-' = rest */
+  action: 'D' | 'U' | 'P' | 'X' | '-';
   /** Note duration in eighth-note ticks: 1 = ♪ (eighth), 2 = ♩ (quarter), 3 = ♩. (dotted quarter), 4 = 𝅗𝅥 (half) */
   ticks: 1 | 2 | 3 | 4;
   /** For 'P' (arpeggio), which string index 0..5 (0=Low E, 5=High E) */

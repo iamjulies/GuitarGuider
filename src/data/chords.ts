@@ -506,6 +506,52 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Dáng Em chặn ngăn 4. Mẹo nhẹ tay cho người mới: chỉ cần chặn 3 dây dưới ở ngăn 4 (x-x-6-4-4-4) vẫn ra đúng hợp âm G#m!',
     },
   },
+  F: {
+    id: 'F',
+    name: 'F',
+    fullName: { en: 'F Major (E-Shape Barre)', vi: 'Fa Trưởng (F Major)' },
+    difficulty: 'intermediate',
+    frets: [1, 3, 3, 2, 1, 1],
+    fingers: [1, 3, 4, 2, 1, 1],
+    barre: { fret: 1, fromString: 0, toString: 5 },
+    pitchClasses: [5, 9, 0], // F, A, C
+    rootPc: 5,
+    vibeTag: { en: 'Warm Subdominant · Pop/R&B', vi: 'Ấm áp kinh điển · Pop/R&B' },
+    tip: {
+      en: 'Full E-shape barre at fret 1. Easy UG #4455494 swap for "Special": play x-3-3-2-1-0 (Fmaj7/C) so moving to Fmaj7#11/C only lifts finger 1!',
+      vi: 'Dáng chặn ngăn 1 chuẩn. Mẹo dễ bấm cho bài "Special" (UG #4455494): có thể bấm thế mở x-3-3-2-1-0 (thả dây 1 buông), chuyển qua Fmaj7#11/C chỉ cần nhấc ngón trỏ!',
+    },
+  },
+  'Fmaj7#11/C': {
+    id: 'Fmaj7#11/C',
+    name: 'Fmaj7#11/C',
+    fullName: { en: 'F Major 7 (#11) / C Bass', vi: 'Fa Trưởng 7 (#11) bass Đô' },
+    difficulty: 'easy',
+    frets: [-1, 3, 3, 2, 0, 0],
+    fingers: [0, 3, 4, 2, 0, 0],
+    pitchClasses: [5, 9, 0, 4, 11], // C, F, A, B, E
+    rootPc: 5,
+    vibeTag: { en: 'Dreamy SZA Voicing · "Special"', vi: 'Màu R&B mơ màng · "Special"' },
+    tip: {
+      en: 'Exact UG #4455494 voicing (x-3-3-2-0-0) — zero barre! Lift your index finger off string 2 so open B & E create that shimmering R&B color.',
+      vi: 'Đúng thế bấm UG #4455494 (x-3-3-2-0-0) không cần chặn! Nhấc ngón trỏ khỏi dây 2 để dây B và E buông vang cực sáng!',
+    },
+  },
+  D5: {
+    id: 'D5',
+    name: 'D5',
+    fullName: { en: 'D Power Chord (Open Intro Step)', vi: 'Rê 5 (Power Chord Mở)' },
+    difficulty: 'beginner',
+    frets: [-1, -1, 0, 2, 3, -1],
+    fingers: [0, 0, 0, 1, 3, 0],
+    pitchClasses: [2, 9], // D, A
+    rootPc: 2,
+    vibeTag: { en: 'Quick Lift · "Special" Intro', vi: 'Bước chuyển sáng · Intro "Special"' },
+    tip: {
+      en: 'Exact UG #4455494 Intro step (x-x-0-2-3-x): leave out string 1 so only open D, A, and D ring brightly right into F.',
+      vi: 'Đúng bước lướt Intro bài "Special" (x-x-0-2-3-x): né dây 1 để chỉ vang 3 nốt D - A - D cực gọn trước khi về F.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -521,9 +567,12 @@ export const CHORD_ORDER = [
   'A',
   'Amaj7',
   'D',
+  'D5',
   'D7',
   'Dmaj7',
+  'F',
   'Fmaj7',
+  'Fmaj7#11/C',
   'Cadd9',
   'Em7',
   'E',

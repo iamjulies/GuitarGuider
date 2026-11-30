@@ -210,7 +210,17 @@ export const ChordLabView: React.FC<ChordLabViewProps> = ({
           <div className="studio-card rounded-3xl p-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="font-display text-5xl leading-none">{chord.name}</div>
+                <div
+                  className={`font-display leading-none ${
+                    chord.name.length >= 8
+                      ? 'text-2xl sm:text-3xl'
+                      : chord.name.length >= 5
+                      ? 'text-3xl sm:text-4xl'
+                      : 'text-5xl'
+                  }`}
+                >
+                  {chord.name}
+                </div>
                 <div className="mt-1 text-sm font-medium text-[var(--text-secondary)]">
                   {t(chord.fullName, lang)}
                 </div>

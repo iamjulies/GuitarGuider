@@ -285,6 +285,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           sustainSec
         );
         if (actual >= 0) triggerPluckVisual(actual);
+      } else if (currEvent?.action === 'X' && !forcedDirection) {
+        acousticAudio.strumChuck(triggerPluckVisual, 0.58);
       } else {
         const dir: 'D' | 'U' =
           forcedDirection ?? (currEvent && currEvent.action === 'U' ? 'U' : 'D');
@@ -460,6 +462,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           triggerPluckVisual,
           sustainSec
         );
+      } else if (startingEvent.action === 'X') {
+        acousticAudio.strumChuck(triggerPluckVisual, startingEvent.accent ? 0.62 : 0.45);
       } else if (startingEvent.action === 'P' && typeof startingEvent.stringIdx === 'number') {
         const actual = acousticAudio.pluckChordString(
           currentChord,
@@ -983,7 +987,15 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                         : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:border-[var(--accent)]'
                     }`}
                   >
-                    <div className="font-mono text-sm font-bold sm:text-base">{m.chordId}</div>
+                    <div
+                      className={`font-mono font-bold ${
+                        m.chordId.length >= 8
+                          ? 'text-[11px] tracking-tight sm:text-xs'
+                          : 'text-sm sm:text-base'
+                      }`}
+                    >
+                      {m.chordId}
+                    </div>
                     <div
                       className={`mt-0.5 font-mono text-[9px] ${
                         isCurrent ? 'text-white/90' : 'text-[var(--text-muted)]'
@@ -1050,6 +1062,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       <div className="mt-1 flex h-5 items-center justify-center">
                         {ev.action === 'D' && <ArrowDown className="h-4 w-4 stroke-[2.5]" />}
                         {ev.action === 'U' && <ArrowUp className="h-4 w-4 stroke-[2.5]" />}
+                        {ev.action === 'X' && <span className="font-mono text-base font-black leading-none">×</span>}
                         {ev.action === 'P' && (
                           <span className="font-mono text-xs font-bold">{ev.label}</span>
                         )}
@@ -1088,7 +1101,15 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 <div className="text-[10px] font-bold tracking-wider text-[var(--accent)]">
                   {t(UI_TEXT.practice.nowPlaying, lang)}
                 </div>
-                <div className="mt-1 font-display text-4xl leading-none sm:text-5xl">
+                <div
+                  className={`mt-1 font-display leading-none ${
+                    (currentChord?.name.length ?? 0) >= 8
+                      ? 'text-xl sm:text-2xl'
+                      : (currentChord?.name.length ?? 0) >= 5
+                      ? 'text-3xl sm:text-4xl'
+                      : 'text-4xl sm:text-5xl'
+                  }`}
+                >
                   {currentChord ? currentChord.name : 'N.C.'}
                 </div>
                 <div className="mt-1 font-mono text-[11px] text-[var(--text-secondary)]">
@@ -1112,7 +1133,15 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 <div className="text-[10px] font-bold tracking-wider text-[var(--text-muted)]">
                   {nextSectionLabel ? `→ ${nextSectionLabel}` : t(UI_TEXT.practice.upNext, lang)}
                 </div>
-                <div className="mt-1 font-display text-3xl leading-none opacity-80 sm:text-4xl">
+                <div
+                  className={`mt-1 font-display leading-none opacity-80 ${
+                    nextChordId.length >= 8
+                      ? 'text-lg sm:text-xl'
+                      : nextChordId.length >= 5
+                      ? 'text-2xl sm:text-3xl'
+                      : 'text-3xl sm:text-4xl'
+                  }`}
+                >
                   {nextChordId}
                 </div>
                 {currentChord && (
