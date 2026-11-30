@@ -54,14 +54,23 @@ const NOTE_SYMBOL: Record<1 | 2 | 3 | 4, string> = {
   4: '𝅗𝅥',
 };
 
+const expandedPatternCache = new WeakMap<
+  StrumBeat[],
+  { events: ExpandedPatternEvent[]; totalTicks: number }
+>();
+
 function expandPattern(pattern: StrumBeat[]): { events: ExpandedPatternEvent[]; totalTicks: number } {
+  const cached = expandedPatternCache.get(pattern);
+  if (cached) return cached;
   let cursor = 0;
   const events: ExpandedPatternEvent[] = pattern.map((beat) => {
     const startTick = cursor;
     cursor += beat.ticks;
     return { ...beat, startTick, endTick: cursor };
   });
-  return { events, totalTicks: Math.max(1, cursor) };
+  const result = { events, totalTicks: Math.max(1, cursor) };
+  expandedPatternCache.set(pattern, result);
+  return result;
 }
 
 export const PracticeView: React.FC<PracticeViewProps> = ({
@@ -107,6 +116,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const waitingRef = useRef(false);
   waitingRef.current = waitingForChord;
   const lastHitKeyRef = useRef<string>('');
+  const uiTimersRef = useRef<Set<number>>(new Set());
+  const cursorRef = useRef({ orderIdx: 0, measureIdx: 0, tickIdx: 0 });
+  const visualCursorRef = useRef({ orderIdx: 0, measureIdx: 0, tickIdx: 0 });
+  const nextAudioTimeRef = useRef(0);
+  const [schedulerEpoch, setSchedulerEpoch] = useState(0);
 
   const artists = useMemo(() => {
     const counts = new Map<string, number>();
@@ -193,17 +207,43 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       ? (60 / (effectiveBpm * 3)) * 1000
       : (60 / (effectiveBpm * 2)) * 1000;
 
+  const clearScheduledUiTimers = useCallback(() => {
+    uiTimersRef.current.forEach((id) => window.clearTimeout(id));
+    uiTimersRef.current.clear();
+  }, []);
+
+  const resetCursor = useCallback(
+    (nextOrder: number, nextMeasure: number, nextTick: number, stopPlayback = false) => {
+      clearScheduledUiTimers();
+      acousticAudio.dampAllStrings();
+      cursorRef.current = {
+        orderIdx: nextOrder,
+        measureIdx: nextMeasure,
+        tickIdx: nextTick,
+      };
+      visualCursorRef.current = { ...cursorRef.current };
+      setOrderIdx(nextOrder);
+      setMeasureIdx(nextMeasure);
+      setTickIdx(nextTick);
+      setSongCompleted(false);
+      setWaitingForChord(false);
+      lastHitKeyRef.current = '';
+      if (stopPlayback) {
+        setIsPlaying(false);
+      } else {
+        setSchedulerEpoch((e) => e + 1);
+      }
+    },
+    [clearScheduledUiTimers]
+  );
+
   useEffect(() => {
     if (initialSongId && SONGS.some((s) => s.id === initialSongId)) {
       setSongId(initialSongId);
       setPracticeScope('full');
-      setOrderIdx(0);
-      setMeasureIdx(0);
-      setTickIdx(0);
-      setIsPlaying(false);
-      setWaitingForChord(false);
+      resetCursor(0, 0, 0, true);
     }
-  }, [initialSongId]);
+  }, [initialSongId, resetCursor]);
 
   useEffect(() => {
     if (initialKeyboardMode) {
@@ -222,17 +262,30 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
   useEffect(() => {
     return () => {
+      clearScheduledUiTimers();
+      acousticAudio.dampAllStrings();
       micSessionRef.current?.stop();
     };
-  }, []);
+  }, [clearScheduledUiTimers]);
 
-  const triggerPluckVisual = useCallback((sIdx: number) => {
+  const triggerPluckBatch = useCallback((stringIndices: number[]) => {
+    if (stringIndices.length === 0) return;
+    const now = performance.now();
     setPlucked((prev) => {
       const next = [...prev];
-      next[sIdx] = performance.now();
+      stringIndices.forEach((idx) => {
+        if (idx >= 0 && idx < 6) next[idx] = now;
+      });
       return next;
     });
   }, []);
+
+  const triggerPluckVisual = useCallback(
+    (sIdx: number) => {
+      triggerPluckBatch([sIdx]);
+    },
+    [triggerPluckBatch]
+  );
 
   const flashFeedback = useCallback((type: 'perfect' | 'good' | 'rest', label: string) => {
     const id = performance.now();
@@ -253,9 +306,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       window.setTimeout(() => setPadPressed(false), 110);
 
       const currEvent = patternEvents[activeEventIdx] ?? patternEvents[0];
-      const sustainSec = Math.min(2.4, Math.max(0.9, ((currEvent?.ticks ?? 2) * tickMs) / 1000 * 2.1));
+      const sustainSec = 3.4;
 
       if (!currentChord) {
+        acousticAudio.dampAllStrings();
         if (isPlaying) {
           setCombo(0);
           flashFeedback('rest', t(UI_TEXT.practice.noChordHint, lang));
@@ -286,11 +340,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         );
         if (actual >= 0) triggerPluckVisual(actual);
       } else if (currEvent?.action === 'X' && !forcedDirection) {
-        acousticAudio.strumChuck(triggerPluckVisual, 0.58);
+        acousticAudio.strumChuck(undefined, 0.58);
+        triggerPluckBatch([2, 3, 4, 5]);
       } else {
         const dir: 'D' | 'U' =
           forcedDirection ?? (currEvent && currEvent.action === 'U' ? 'U' : 'D');
-        acousticAudio.strumChord(currentChord, song.capo, dir, 0.8, triggerPluckVisual, sustainSec);
+        const struck = acousticAudio.strumChord(currentChord, song.capo, dir, 0.82, undefined, sustainSec);
+        triggerPluckBatch(struck);
       }
 
       if (!isPlaying) return;
@@ -319,7 +375,6 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     [
       patternEvents,
       activeEventIdx,
-      tickMs,
       currentChord,
       song.capo,
       song.style,
@@ -329,6 +384,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       safeTickIdx,
       patternTotalTicks,
       localPatternTick,
+      triggerPluckBatch,
       triggerPluckVisual,
       flashFeedback,
       lang,
@@ -425,159 +481,283 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     }
   };
 
-  // === TRUE VARIABLE-DURATION & MULTI-METER SEQUENCER (4/4, 6/8, 3/4) ===
-  useEffect(() => {
-    if (!isPlaying || waitingForChord) return;
-
-    const barTicks = song.timeSignature === '4/4' ? 8 : 6;
-    const barTick = safeTickIdx % barTicks;
-
-    // Accurate musical metronome accent per time signature
-    if (metronomeOn) {
-      if (song.timeSignature === '6/8') {
-        if (barTick === 0) acousticAudio.playMetronomeClick(true);
-        else if (barTick === 3) acousticAudio.playMetronomeClick(false);
-      } else {
-        // 4/4 (0, 2, 4, 6) and 3/4 (0, 2, 4)
-        if (barTick % 2 === 0) {
-          acousticAudio.playMetronomeClick(barTick === 0);
-        }
-      }
-    }
-
-    // Trigger strum/pluck ONLY on the exact start tick of a musical note event (silent on N.C.)
-    const startingEvent = patternEvents.find((ev) => ev.startTick === localPatternTick);
-    if (guideAudioOn && currentChord && startingEvent && startingEvent.action !== '-') {
-      // Scale note ring/sustain to match its musical note value (♪ crisp vs ♩. / 𝅗𝅥 lush!)
-      const sustainSec = Math.min(
-        2.6,
-        Math.max(0.75, ((startingEvent.ticks * tickMs) / 1000) * 2.15)
-      );
-      if (startingEvent.action === 'D' || startingEvent.action === 'U') {
-        acousticAudio.strumChord(
-          currentChord,
-          song.capo,
-          startingEvent.action,
-          startingEvent.accent ? 0.78 : 0.56,
-          triggerPluckVisual,
-          sustainSec
-        );
-      } else if (startingEvent.action === 'X') {
-        acousticAudio.strumChuck(triggerPluckVisual, startingEvent.accent ? 0.62 : 0.45);
-      } else if (startingEvent.action === 'P' && typeof startingEvent.stringIdx === 'number') {
-        const actual = acousticAudio.pluckChordString(
-          currentChord,
-          startingEvent.stringIdx,
-          song.capo,
-          startingEvent.accent ? 0.8 : 0.6,
-          sustainSec
-        );
-        if (actual >= 0) triggerPluckVisual(actual);
-      }
-    }
-
-    const timer = window.setTimeout(() => {
-      const nextTick = safeTickIdx + 1;
-      if (nextTick >= measureTotalTicks) {
-        const nextMeasureInSec = safeMeasureIdx + 1;
-        setTickIdx(0);
-        if (nextMeasureInSec >= activeSection.measures.length) {
-          setMeasureIdx(0);
-          if (practiceScope === 'full') {
-            const nextOrder = orderIdx + 1;
-            if (nextOrder >= song.fullSongOrder.length) {
-              if (loopFullSong) {
-                setOrderIdx(0);
-              } else {
-                // Full song finished cleanly after Outro!
-                setIsPlaying(false);
-                setOrderIdx(0);
-                setWaitingForChord(false);
-                setSongCompleted(true);
-                return;
-              }
-            } else {
-              setOrderIdx(nextOrder);
-              if (waitMode) {
-                const nextSec = song.sections.find((s) => s.id === song.fullSongOrder[nextOrder]);
-                if (nextSec?.measures[0]?.chordId !== 'N.C.') setWaitingForChord(true);
-              }
-            }
-          } else if (waitMode && activeSection.measures[0]?.chordId !== 'N.C.') {
-            setWaitingForChord(true);
-          }
-        } else {
-          setMeasureIdx(nextMeasureInSec);
-          if (waitMode && activeSection.measures[nextMeasureInSec]?.chordId !== 'N.C.') {
-            setWaitingForChord(true);
-          }
-        }
-      } else {
-        setTickIdx(nextTick);
-      }
-    }, tickMs);
-
-    return () => window.clearTimeout(timer);
-  }, [
-    isPlaying,
-    waitingForChord,
-    safeTickIdx,
-    localPatternTick,
-    measureTotalTicks,
-    safeMeasureIdx,
-    activeSection,
-    practiceScope,
-    orderIdx,
-    loopFullSong,
-    tickMs,
+  const liveRef = useRef({
     song,
-    patternEvents,
-    currentChord,
+    practiceScope,
+    tickMs,
     guideAudioOn,
     metronomeOn,
+    loopFullSong,
     waitMode,
-    triggerPluckVisual,
-  ]);
+  });
+  liveRef.current = {
+    song,
+    practiceScope,
+    tickMs,
+    guideAudioOn,
+    metronomeOn,
+    loopFullSong,
+    waitMode,
+  };
+
+  // === SAMPLE-ACCURATE WEB AUDIO LOOKAHEAD SEQUENCER (4/4, 6/8, 3/4) ===
+  useEffect(() => {
+    if (!isPlaying || waitingForChord) {
+      clearScheduledUiTimers();
+      cursorRef.current = { ...visualCursorRef.current };
+      if (!isPlaying) acousticAudio.dampAllStrings();
+      return;
+    }
+
+    acousticAudio.resume();
+    const LOOKAHEAD_SEC = 0.12;
+    const SCHEDULER_INTERVAL_MS = 25;
+    nextAudioTimeRef.current = acousticAudio.getCurrentTime() + 0.035;
+    let stoppedByWaitOrEnd = false;
+
+    const scheduleNextTicks = () => {
+      if (stoppedByWaitOrEnd) return;
+      const nowAudio = acousticAudio.getCurrentTime();
+
+      // Recover safely if browser throttled background timers
+      if (nextAudioTimeRef.current < nowAudio - 0.1) {
+        nextAudioTimeRef.current = nowAudio + 0.02;
+      }
+
+      while (nextAudioTimeRef.current < nowAudio + LOOKAHEAD_SEC) {
+        const cfg = liveRef.current;
+        const curSong = cfg.song;
+        const curOrder =
+          cfg.practiceScope === 'full'
+            ? cursorRef.current.orderIdx % curSong.fullSongOrder.length
+            : 0;
+        const curSectionId: SongSectionId =
+          cfg.practiceScope === 'full'
+            ? curSong.fullSongOrder[curOrder]
+            : cfg.practiceScope;
+        const curSection =
+          curSong.sections.find((s) => s.id === curSectionId) ?? curSong.sections[0];
+        const curMeasureIdx = cursorRef.current.measureIdx % curSection.measures.length;
+        const curMeasure = curSection.measures[curMeasureIdx];
+        const isCurNC = curMeasure.chordId === 'N.C.';
+        const curChord = isCurNC ? null : CHORDS[curMeasure.chordId] ?? CHORDS.G;
+
+        const curPattern = curSection.patternOverride ?? curSong.pattern;
+        const { events: curEvents, totalTicks: curPatternTotal } = expandPattern(curPattern);
+        const curMeasureTicks =
+          curSong.timeSignature === '6/8'
+            ? Math.max(1, Math.round(curMeasure.beats))
+            : Math.max(2, Math.round(curMeasure.beats * 2));
+        const curTick = cursorRef.current.tickIdx % curMeasureTicks;
+        const curLocalPatternTick = curTick % curPatternTotal;
+
+        const barTicks = curSong.timeSignature === '4/4' ? 8 : 6;
+        const barTick = curTick % barTicks;
+        const playAt = nextAudioTimeRef.current;
+        const visualDelayMs = Math.max(0, Math.round((playAt - nowAudio) * 1000));
+
+        // Cleanly mute strings at chord boundaries so muted bass strings don't bleed into open triads
+        if (curTick === 0) {
+          if (isCurNC) {
+            acousticAudio.dampAllStrings(playAt);
+          } else if (curChord) {
+            acousticAudio.dampMismatchedStrings(curChord, playAt);
+          }
+        }
+
+        // Hardware-timed metronome click
+        if (cfg.metronomeOn) {
+          if (curSong.timeSignature === '6/8') {
+            if (barTick === 0) acousticAudio.playMetronomeClick(true, playAt);
+            else if (barTick === 3) acousticAudio.playMetronomeClick(false, playAt);
+          } else if (barTick % 2 === 0) {
+            acousticAudio.playMetronomeClick(barTick === 0, playAt);
+          }
+        }
+
+        // Hardware-timed acoustic guitar strum / pluck / chuck
+        let visualStrings: number[] = [];
+        const startingEvent = curEvents.find((ev) => ev.startTick === curLocalPatternTick);
+        if (cfg.guideAudioOn && curChord && startingEvent && startingEvent.action !== '-') {
+          if (startingEvent.action === 'D' || startingEvent.action === 'U') {
+            visualStrings = acousticAudio.strumChord(
+              curChord,
+              curSong.capo,
+              startingEvent.action,
+              startingEvent.accent ? 0.8 : 0.6,
+              undefined,
+              3.4,
+              playAt
+            );
+          } else if (startingEvent.action === 'X') {
+            acousticAudio.strumChuck(undefined, startingEvent.accent ? 0.62 : 0.45, playAt);
+            visualStrings = [2, 3, 4, 5];
+          } else if (startingEvent.action === 'P' && typeof startingEvent.stringIdx === 'number') {
+            const actual = acousticAudio.pluckChordString(
+              curChord,
+              startingEvent.stringIdx,
+              curSong.capo,
+              startingEvent.accent ? 0.82 : 0.64,
+              3.4,
+              playAt
+            );
+            if (actual >= 0) visualStrings = [actual];
+          }
+        }
+
+        // Batch UI highlight + 3D string shake at matching wall-clock offset
+        const snapOrder = curOrder;
+        const snapMeasure = curMeasureIdx;
+        const snapTick = curTick;
+        const timerId = window.setTimeout(() => {
+          uiTimersRef.current.delete(timerId);
+          visualCursorRef.current = {
+            orderIdx: snapOrder,
+            measureIdx: snapMeasure,
+            tickIdx: snapTick,
+          };
+          setOrderIdx(snapOrder);
+          setMeasureIdx(snapMeasure);
+          setTickIdx(snapTick);
+          if (visualStrings.length > 0) {
+            triggerPluckBatch(visualStrings);
+          }
+        }, visualDelayMs);
+        uiTimersRef.current.add(timerId);
+
+        // Advance audio clock & cursor
+        nextAudioTimeRef.current += cfg.tickMs / 1000;
+
+        const nextTick = curTick + 1;
+        if (nextTick < curMeasureTicks) {
+          cursorRef.current = {
+            orderIdx: curOrder,
+            measureIdx: curMeasureIdx,
+            tickIdx: nextTick,
+          };
+        } else {
+          const nextMeasureInSec = curMeasureIdx + 1;
+          if (nextMeasureInSec < curSection.measures.length) {
+            cursorRef.current = {
+              orderIdx: curOrder,
+              measureIdx: nextMeasureInSec,
+              tickIdx: 0,
+            };
+            if (cfg.waitMode && curSection.measures[nextMeasureInSec]?.chordId !== 'N.C.') {
+              stoppedByWaitOrEnd = true;
+              const waitTimer = window.setTimeout(() => {
+                uiTimersRef.current.delete(waitTimer);
+                visualCursorRef.current = {
+                  orderIdx: curOrder,
+                  measureIdx: nextMeasureInSec,
+                  tickIdx: 0,
+                };
+                setMeasureIdx(nextMeasureInSec);
+                setTickIdx(0);
+                setWaitingForChord(true);
+              }, visualDelayMs + Math.round(cfg.tickMs));
+              uiTimersRef.current.add(waitTimer);
+              break;
+            }
+          } else if (cfg.practiceScope === 'full') {
+            const nextOrder = curOrder + 1;
+            if (nextOrder >= curSong.fullSongOrder.length) {
+              if (cfg.loopFullSong) {
+                cursorRef.current = { orderIdx: 0, measureIdx: 0, tickIdx: 0 };
+              } else {
+                stoppedByWaitOrEnd = true;
+                cursorRef.current = { orderIdx: 0, measureIdx: 0, tickIdx: 0 };
+                const endTimer = window.setTimeout(() => {
+                  uiTimersRef.current.delete(endTimer);
+                  visualCursorRef.current = { orderIdx: 0, measureIdx: 0, tickIdx: 0 };
+                  setIsPlaying(false);
+                  setOrderIdx(0);
+                  setMeasureIdx(0);
+                  setTickIdx(0);
+                  setWaitingForChord(false);
+                  setSongCompleted(true);
+                }, visualDelayMs + Math.round(cfg.tickMs));
+                uiTimersRef.current.add(endTimer);
+                break;
+              }
+            } else {
+              cursorRef.current = { orderIdx: nextOrder, measureIdx: 0, tickIdx: 0 };
+              if (cfg.waitMode) {
+                const nextSec = curSong.sections.find(
+                  (s) => s.id === curSong.fullSongOrder[nextOrder]
+                );
+                if (nextSec?.measures[0]?.chordId !== 'N.C.') {
+                  stoppedByWaitOrEnd = true;
+                  const waitSecTimer = window.setTimeout(() => {
+                    uiTimersRef.current.delete(waitSecTimer);
+                    visualCursorRef.current = { orderIdx: nextOrder, measureIdx: 0, tickIdx: 0 };
+                    setOrderIdx(nextOrder);
+                    setMeasureIdx(0);
+                    setTickIdx(0);
+                    setWaitingForChord(true);
+                  }, visualDelayMs + Math.round(cfg.tickMs));
+                  uiTimersRef.current.add(waitSecTimer);
+                  break;
+                }
+              }
+            }
+          } else {
+            cursorRef.current = { orderIdx: 0, measureIdx: 0, tickIdx: 0 };
+            if (cfg.waitMode && curSection.measures[0]?.chordId !== 'N.C.') {
+              stoppedByWaitOrEnd = true;
+              const waitLoopTimer = window.setTimeout(() => {
+                uiTimersRef.current.delete(waitLoopTimer);
+                visualCursorRef.current = { orderIdx: 0, measureIdx: 0, tickIdx: 0 };
+                setMeasureIdx(0);
+                setTickIdx(0);
+                setWaitingForChord(true);
+              }, visualDelayMs + Math.round(cfg.tickMs));
+              uiTimersRef.current.add(waitLoopTimer);
+              break;
+            }
+          }
+        }
+      }
+    };
+
+    scheduleNextTicks();
+    const intervalId = window.setInterval(scheduleNextTicks, SCHEDULER_INTERVAL_MS);
+
+    return () => {
+      window.clearInterval(intervalId);
+      clearScheduledUiTimers();
+      cursorRef.current = { ...visualCursorRef.current };
+    };
+  }, [isPlaying, waitingForChord, schedulerEpoch, clearScheduledUiTimers, triggerPluckBatch]);
 
   const handleSelectSong = (id: string) => {
     setSongId(id);
     setPracticeScope('full');
-    setOrderIdx(0);
-    setMeasureIdx(0);
-    setTickIdx(0);
-    setIsPlaying(false);
-    setSongCompleted(false);
-    setWaitingForChord(false);
+    resetCursor(0, 0, 0, true);
     setCombo(0);
     setHits(0);
     setAttempts(0);
-    lastHitKeyRef.current = '';
   };
 
   const handleSelectScope = (scope: PracticeScope) => {
     setPracticeScope(scope);
-    if (scope === 'full') {
-      setOrderIdx(0);
-    }
-    setMeasureIdx(0);
-    setTickIdx(0);
-    setSongCompleted(false);
-    setWaitingForChord(false);
-    lastHitKeyRef.current = '';
+    resetCursor(0, 0, 0, false);
   };
 
   const handleJumpFullOrder = (idx: number) => {
     setPracticeScope('full');
-    setOrderIdx(idx);
-    setMeasureIdx(0);
-    setTickIdx(0);
-    setSongCompleted(false);
-    setWaitingForChord(false);
-    lastHitKeyRef.current = '';
+    resetCursor(idx, 0, 0, false);
   };
 
   const handlePlayToggle = () => {
     if (!isPlaying) {
+      acousticAudio.resume();
+      cursorRef.current = {
+        orderIdx: practiceScope === 'full' ? orderIdx : 0,
+        measureIdx: safeMeasureIdx,
+        tickIdx: safeTickIdx,
+      };
+      visualCursorRef.current = { ...cursorRef.current };
       setSongCompleted(false);
       if (waitMode && safeTickIdx === 0 && currentChord) {
         setWaitingForChord(true);
@@ -590,16 +770,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   };
 
   const handleRestart = () => {
-    setOrderIdx(0);
-    setMeasureIdx(0);
-    setTickIdx(0);
-    setSongCompleted(false);
-    setWaitingForChord(false);
+    resetCursor(0, 0, 0, !isPlaying);
     setNailedCount(0);
     setCombo(0);
     setHits(0);
     setAttempts(0);
-    lastHitKeyRef.current = '';
   };
 
   const handlePluck3D = (sIdx: number) => {
@@ -973,12 +1148,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   <button
                     key={`${activeSection.id}-${m.chordId}-${idx}`}
                     type="button"
-                    onClick={() => {
-                      setMeasureIdx(idx);
-                      setTickIdx(0);
-                      setSongCompleted(false);
-                      setWaitingForChord(false);
-                    }}
+                    onClick={() => resetCursor(practiceScope === 'full' ? orderIdx : 0, idx, 0, !isPlaying)}
                     className={`relative cursor-pointer overflow-hidden rounded-2xl border px-1.5 py-2.5 text-center transition-all ${
                       isCurrent
                         ? 'scale-[1.03] border-[var(--accent)] bg-[var(--accent)] text-white shadow-md'
