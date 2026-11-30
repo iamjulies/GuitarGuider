@@ -218,6 +218,21 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Cầu nối cực mượt giữa G và Em! Chỉ cần đặt ngón trỏ (1) vào ngăn 2 dây 6, giữ nguyên ngón 3 & 4 ở dưới.',
     },
   },
+  'G/D': {
+    id: 'G/D',
+    name: 'G/D',
+    fullName: { en: 'G over D Bass (Open Triad)', vi: 'Sol bass Rê (G/D Mở)' },
+    difficulty: 'beginner',
+    frets: [-1, -1, 0, 0, 0, 3],
+    fingers: [0, 0, 0, 0, 0, 3],
+    pitchClasses: [2, 7, 11], // D, G, B
+    rootPc: 2,
+    vibeTag: { en: 'Open Folk · "stranger"', vi: 'Folk mộc · "stranger"' },
+    tip: {
+      en: 'Easy 1-finger open voicing (x-x-0-0-0-3): mute the low E & A strings so open D, G & B bloom cleanly in the Chorus of "stranger".',
+      vi: 'Thế bấm cực dễ chỉ 1 ngón (x-x-0-0-0-3): tránh hai dây trầm E-A và gảy 4 dây dưới để mở điệp khúc bài "stranger" cực sáng!',
+    },
+  },
   'D/F#': {
     id: 'D/F#',
     name: 'D/F#',
@@ -687,6 +702,7 @@ export const CHORD_ORDER = [
   'F#m',
   'Gm',
   'G/F#',
+  'G/D',
   'D/F#',
   'Fm',
   'Cm',
