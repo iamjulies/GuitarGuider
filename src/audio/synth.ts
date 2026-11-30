@@ -1,0 +1,196 @@
+import { ChordDefinition } from '../types/guitar';
+import { midiToFreq, STANDARD_TUNING_FREQS, STANDARD_TUNING_MIDI } from '../data/chords';
+
+class AcousticAudioEngine {
+  private ctx: AudioContext | null = null;
+  private masterGain: GainNode | null = null;
+  private bodyFilter: BiquadFilterNode | null = null;
+
+  private ensureContext(): AudioContext {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      this.ctx = new AudioCtx();
+
+      // Warm acoustic guitar body resonance filter chain
+      this.bodyFilter = this.ctx.createBiquadFilter();
+      this.bodyFilter.type = 'peaking';
+      this.bodyFilter.frequency.value = 185;
+      this.bodyFilter.Q.value = 1.2;
+      this.bodyFilter.gain.value = 3.2;
+
+      const trebleSoft = this.ctx.createBiquadFilter();
+      trebleSoft.type = 'lowpass';
+      trebleSoft.frequency.value = 4600;
+      trebleSoft.Q.value = 0.6;
+
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.value = 0.72;
+
+      this.bodyFilter.connect(trebleSoft);
+      trebleSoft.connect(this.masterGain);
+      this.masterGain.connect(this.ctx.destination);
+    }
+
+    if (this.ctx.state === 'suspended') {
+      void this.ctx.resume();
+    }
+
+    return this.ctx;
+  }
+
+  /**
+   * Karplus-Strong plucked acoustic string synthesis.
+   * Produces a remarkably organic steel-string acoustic guitar timbre directly in Web Audio.
+   */
+  public playGuitarNote(freq: number, delaySec = 0, velocity = 0.75, durationSec = 2.1): void {
+    const ctx = this.ensureContext();
+    if (!this.bodyFilter) return;
+
+    const sampleRate = ctx.sampleRate;
+    const totalSamples = Math.floor(sampleRate * durationSec);
+    const buffer = ctx.createBuffer(1, totalSamples, sampleRate);
+    const output = buffer.getChannelData(0);
+
+    const period = Math.max(2, Math.round(sampleRate / freq));
+    const ring = new Float32Array(period);
+
+    // Warm shaped noise excitation (pick softness)
+    let prevNoise = 0;
+    for (let i = 0; i < period; i++) {
+      const white = Math.random() * 2 - 1;
+      // Low-pass the initial pluck slightly for warm acoustic tone
+      prevNoise = 0.55 * white + 0.45 * prevNoise;
+      ring[i] = prevNoise * velocity;
+    }
+
+    // Frequency-dependent decay so bass strings sustain longer than high strings
+    const damping = freq < 160 ? 0.9968 : freq < 280 ? 0.9955 : 0.9935;
+    let ptr = 0;
+
+    for (let i = 0; i < totalSamples; i++) {
+      const nextPtr = (ptr + 1) % period;
+      const sample = ring[ptr];
+      output[i] = sample;
+      // Classic Karplus-Strong averaging filter
+      ring[ptr] = 0.5 * (ring[ptr] + ring[nextPtr]) * damping;
+      ptr = nextPtr;
+    }
+
+    // Smooth micro-fade out at the very tail to guarantee zero click
+    const fadeLen = Math.min(2048, totalSamples);
+    for (let i = 0; i < fadeLen; i++) {
+      output[totalSamples - 1 - i] *= i / fadeLen;
+    }
+
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+
+    const noteGain = ctx.createGain();
+    const startAt = ctx.currentTime + delaySec;
+    noteGain.gain.setValueAtTime(0.001, startAt);
+    noteGain.gain.linearRampToValueAtTime(0.55, startAt + 0.004);
+    noteGain.gain.exponentialRampToValueAtTime(0.0008, startAt + durationSec);
+
+    source.connect(noteGain);
+    noteGain.connect(this.bodyFilter);
+    source.start(startAt);
+    source.stop(startAt + durationSec + 0.02);
+  }
+
+  public playReferenceString(stringIdx: number): void {
+    const freq = STANDARD_TUNING_FREQS[stringIdx];
+    if (!freq) return;
+    this.playGuitarNote(freq, 0, 0.85, 2.8);
+  }
+
+  public getBassStringIndex(chord: ChordDefinition): number {
+    for (let i = 0; i < 6; i++) {
+      if (chord.frets[i] >= 0) return i;
+    }
+    return 0;
+  }
+
+  public pluckChordString(
+    chord: ChordDefinition,
+    requestedStringIdx: number,
+    capo = 0,
+    velocity = 0.72
+  ): number {
+    let actualIdx = requestedStringIdx;
+    // If bass note requested (0) and string 6 is muted, pick chord's actual lowest bass string
+    if (requestedStringIdx === 0 && chord.frets[0] < 0) {
+      actualIdx = this.getBassStringIndex(chord);
+    }
+    const fret = chord.frets[actualIdx];
+    if (fret < 0) return -1;
+
+    const midi = STANDARD_TUNING_MIDI[actualIdx] + capo + fret;
+    this.playGuitarNote(midiToFreq(midi), 0, velocity, 2.2);
+    return actualIdx;
+  }
+
+  public strumChord(
+    chord: ChordDefinition,
+    capo = 0,
+    direction: 'D' | 'U' = 'D',
+    velocity = 0.7,
+    onStringPluck?: (stringIdx: number) => void
+  ): void {
+    const order = direction === 'D' ? [0, 1, 2, 3, 4, 5] : [5, 4, 3, 2, 1, 0];
+    let step = 0;
+    const spreadSec = direction === 'D' ? 0.022 : 0.017;
+
+    order.forEach((sIdx) => {
+      const fret = chord.frets[sIdx];
+      if (fret < 0) return;
+      const midi = STANDARD_TUNING_MIDI[sIdx] + capo + fret;
+      const delay = step * spreadSec;
+      const vel = direction === 'U' ? velocity * 0.82 : velocity;
+      this.playGuitarNote(midiToFreq(midi), delay, vel, 1.9);
+      if (onStringPluck) {
+        window.setTimeout(() => onStringPluck(sIdx), Math.round(delay * 1000));
+      }
+      step++;
+    });
+  }
+
+  public arpeggiateChord(
+    chord: ChordDefinition,
+    capo = 0,
+    onStringPluck?: (stringIdx: number) => void
+  ): void {
+    let step = 0;
+    const gapSec = 0.14;
+    chord.frets.forEach((fret, sIdx) => {
+      if (fret < 0) return;
+      const midi = STANDARD_TUNING_MIDI[sIdx] + capo + fret;
+      const delay = step * gapSec;
+      this.playGuitarNote(midiToFreq(midi), delay, 0.78, 2.1);
+      if (onStringPluck) {
+        window.setTimeout(() => onStringPluck(sIdx), Math.round(delay * 1000));
+      }
+      step++;
+    });
+  }
+
+  public playMetronomeClick(accent = false): void {
+    const ctx = this.ensureContext();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(accent ? 1280 : 880, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(accent ? 540 : 420, ctx.currentTime + 0.035);
+
+    gain.gain.setValueAtTime(accent ? 0.22 : 0.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime + 0.05);
+  }
+}
+
+export const acousticAudio = new AcousticAudioEngine();

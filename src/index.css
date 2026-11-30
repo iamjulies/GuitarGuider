@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  /* Acoustic Light Theme — Sunlit Cedar & Paper */
+  --bg-primary: #f7f3eb;
+  --bg-secondary: #efe8dc;
+  --bg-elevated: #fffdf9;
+  --bg-glass: rgba(255, 253, 249, 0.78);
+  --border-subtle: rgba(68, 46, 28, 0.12);
+  --border-strong: rgba(68, 46, 28, 0.24);
+  --text-primary: #211913;
+  --text-secondary: #5c4d40;
+  --text-muted: #8a7969;
+  --accent: #c26525;
+  --accent-soft: rgba(194, 101, 37, 0.12);
+  --accent-glow: rgba(194, 101, 37, 0.28);
+  --success: #1f8a5b;
+  --warning: #c77b16;
+  --danger: #c63f3f;
+}
+
+.dark {
+  /* Indie Studio Dark Theme — Warm Vinyl & Tube Amp */
+  --bg-primary: #0f0d0c;
+  --bg-secondary: #181412;
+  --bg-elevated: #201b18;
+  --bg-glass: rgba(26, 22, 19, 0.8);
+  --border-subtle: rgba(245, 229, 206, 0.1);
+  --border-strong: rgba(245, 229, 206, 0.22);
+  --text-primary: #f6efe6;
+  --text-secondary: #b9aa99;
+  --text-muted: #7f7062;
+  --accent: #e5994b;
+  --accent-soft: rgba(229, 153, 75, 0.14);
+  --accent-glow: rgba(229, 153, 75, 0.32);
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+}
+
+html,
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden;
+}
+
+.studio-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 32px -16px rgba(0, 0, 0, 0.18);
+}
+
+.dark .studio-card {
+  box-shadow: 0 14px 40px -16px rgba(0, 0, 0, 0.65);
+}
+
+.studio-glass {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
