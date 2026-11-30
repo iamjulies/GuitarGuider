@@ -18,7 +18,14 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { CameraPreset, Language, SongSectionId, StrumBeat, ThemeMode } from '../../types/guitar';
+import {
+  CameraPreset,
+  ChordDefinition,
+  Language,
+  SongSectionId,
+  StrumBeat,
+  ThemeMode,
+} from '../../types/guitar';
 import { SONGS } from '../../data/songs';
 import { CHORDS, transposeChordName } from '../../data/chords';
 import { UI_TEXT, t } from '../../i18n/translations';
@@ -74,6 +81,70 @@ function expandPattern(pattern: StrumBeat[]): { events: ExpandedPatternEvent[]; 
   return result;
 }
 
+function getChordPositionStats(chord: ChordDefinition): { meanFret: number; minFret: number } {
+  let sum = 0;
+  let count = 0;
+  let min = Infinity;
+  for (let i = 0; i < 6; i++) {
+    const f = chord.frets[i];
+    if (f > 0) {
+      sum += f;
+      count++;
+      if (f < min) min = f;
+    }
+  }
+  return {
+    meanFret: count > 0 ? sum / count : 0,
+    minFret: count > 0 ? min : 0,
+  };
+}
+
+/**
+ * Returns 0 for close/in-position changes (e.g. C ↔ Am7, G → G6 → G7, G ↔ Em),
+ * or 0.38–0.88 squeak intensity when shifting fret positions or crossing barres.
+ */
+function computeFretShiftIntensity(prev: ChordDefinition, cur: ChordDefinition): number {
+  if (prev.id === cur.id) return 0;
+
+  const p = getChordPositionStats(prev);
+  const c = getChordPositionStats(cur);
+  const meanJump = Math.abs(p.meanFret - c.meanFret);
+  const baseJump = Math.abs(p.minFret - c.minFret);
+
+  let woundTravel = 0;
+  let maxSingleJump = 0;
+  for (let i = 0; i < 4; i++) {
+    const pf = prev.frets[i];
+    const cf = cur.frets[i];
+    if (pf > 0 && cf > 0) {
+      const diff = Math.abs(pf - cf);
+      woundTravel += diff;
+      if (diff > maxSingleJump) maxSingleJump = diff;
+    }
+  }
+
+  const hasBarreSwap =
+    Boolean(prev.barre) !== Boolean(cur.barre) ||
+    Boolean(prev.barre && cur.barre && prev.barre.fret !== cur.barre.fret);
+
+  if (!hasBarreSwap && meanJump < 1.0 && baseJump <= 1 && maxSingleJump < 2) {
+    return 0;
+  }
+
+  if (!hasBarreSwap && woundTravel === 0 && meanJump < 1.15 && baseJump <= 1) {
+    return 0;
+  }
+
+  const score =
+    meanJump * 0.24 +
+    baseJump * 0.14 +
+    Math.min(6, woundTravel) * 0.065 +
+    (hasBarreSwap ? 0.28 : 0);
+
+  if (score < 0.34) return 0;
+  return Math.min(0.88, Math.max(0.38, Number(score.toFixed(2))));
+}
+
 export const PracticeView: React.FC<PracticeViewProps> = ({
   lang,
   theme,
@@ -120,6 +191,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const uiTimersRef = useRef<Set<number>>(new Set());
   const cursorRef = useRef({ orderIdx: 0, measureIdx: 0, tickIdx: 0 });
   const visualCursorRef = useRef({ orderIdx: 0, measureIdx: 0, tickIdx: 0 });
+  const prevPlayedChordRef = useRef<ChordDefinition | null>(null);
+  const naturalSongEndRef = useRef(false);
   const nextAudioTimeRef = useRef(0);
   const [schedulerEpoch, setSchedulerEpoch] = useState(0);
 
@@ -245,6 +318,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     (nextOrder: number, nextMeasure: number, nextTick: number, stopPlayback = false) => {
       clearScheduledUiTimers();
       acousticAudio.dampAllStrings();
+      prevPlayedChordRef.current = null;
+      naturalSongEndRef.current = false;
       cursorRef.current = {
         orderIdx: nextOrder,
         measureIdx: nextMeasure,
@@ -293,6 +368,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     return () => {
       clearScheduledUiTimers();
       acousticAudio.dampAllStrings();
+      prevPlayedChordRef.current = null;
+      naturalSongEndRef.current = false;
       micSessionRef.current?.stop();
     };
   }, [clearScheduledUiTimers]);
@@ -534,7 +611,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     if (!isPlaying || waitingForChord) {
       clearScheduledUiTimers();
       cursorRef.current = { ...visualCursorRef.current };
-      if (!isPlaying) acousticAudio.dampAllStrings();
+      prevPlayedChordRef.current = null;
+      if (!isPlaying) {
+        if (naturalSongEndRef.current) {
+          naturalSongEndRef.current = false;
+        } else {
+          acousticAudio.dampAllStrings();
+        }
+      }
       return;
     }
 
@@ -585,9 +669,35 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         const playAt = nextAudioTimeRef.current;
         const visualDelayMs = Math.max(0, Math.round((playAt - nowAudio) * 1000));
 
-        // Cleanly mute mismatched strings on chord entry; let prior chord decay naturally across N.C. rests
-        if (curTick === 0 && !isCurNC && curChord) {
-          acousticAudio.dampMismatchedStrings(curChord, playAt);
+        const prevChord = prevPlayedChordRef.current;
+
+        // Cleanly mute mismatched strings on chord entry; trigger natural fret-shift or N.C. release squeak
+        if (curTick === 0) {
+          if (!isCurNC && curChord) {
+            acousticAudio.dampMismatchedStrings(curChord, playAt);
+            if (cfg.guideAudioOn && prevChord && prevChord.id !== curChord.id) {
+              const squeakLevel = computeFretShiftIntensity(prevChord, curChord);
+              if (squeakLevel > 0) {
+                acousticAudio.playFretSqueak(
+                  squeakLevel,
+                  Math.max(nowAudio, playAt - 0.045),
+                  'shift'
+                );
+              }
+            }
+            prevPlayedChordRef.current = curChord;
+          } else if (isCurNC) {
+            if (cfg.guideAudioOn && prevChord) {
+              acousticAudio.playFretSqueak(
+                0.42,
+                Math.max(nowAudio, playAt - 0.03),
+                'release'
+              );
+            }
+            prevPlayedChordRef.current = null;
+          }
+        } else if (!isCurNC && curChord && !prevPlayedChordRef.current) {
+          prevPlayedChordRef.current = curChord;
         }
 
         // Hardware-timed metronome click
@@ -692,9 +802,18 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               } else {
                 stoppedByWaitOrEnd = true;
                 cursorRef.current = { orderIdx: 0, measureIdx: 0, tickIdx: 0 };
+                if (cfg.guideAudioOn && (curChord || prevChord)) {
+                  acousticAudio.playFretSqueak(
+                    0.65,
+                    playAt + (cfg.tickMs / 1000) * 0.7,
+                    'release'
+                  );
+                }
                 const endTimer = window.setTimeout(() => {
                   uiTimersRef.current.delete(endTimer);
                   visualCursorRef.current = { orderIdx: 0, measureIdx: 0, tickIdx: 0 };
+                  naturalSongEndRef.current = true;
+                  prevPlayedChordRef.current = null;
                   setIsPlaying(false);
                   setOrderIdx(0);
                   setMeasureIdx(0);
@@ -777,6 +896,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const handlePlayToggle = () => {
     if (!isPlaying) {
       acousticAudio.resume();
+      naturalSongEndRef.current = false;
+      prevPlayedChordRef.current = null;
       cursorRef.current = {
         orderIdx: practiceScope === 'full' ? orderIdx : 0,
         measureIdx: safeMeasureIdx,
@@ -789,6 +910,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       }
       setIsPlaying(true);
     } else {
+      naturalSongEndRef.current = false;
+      prevPlayedChordRef.current = null;
       setIsPlaying(false);
       setWaitingForChord(false);
     }

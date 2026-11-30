@@ -450,6 +450,114 @@ class AcousticAudioEngine {
   }
 
   /**
+   * Subtle acoustic fret squeak / string slide noise ("tiếng miết dây") routed
+   * through the body EQ and room Convolver for realistic hand shifts and phrase releases.
+   */
+  public playFretSqueak(
+    intensity = 0.6,
+    atTimeSec?: number,
+    variant: 'shift' | 'release' = 'shift'
+  ): void {
+    const ctx = this.ensureContext();
+    if (!this.bodyInput) return;
+
+    const when = atTimeSec !== undefined ? Math.max(ctx.currentTime, atTimeSec) : ctx.currentTime;
+    const clampedIntensity = Math.min(1, Math.max(0.1, intensity));
+    const isRelease = variant === 'release';
+
+    const durationSec = isRelease
+      ? 0.095 + Math.random() * 0.015
+      : 0.062 + Math.random() * 0.022;
+    const totalSamples = Math.max(1, Math.floor(ctx.sampleRate * durationSec));
+    const buffer = ctx.createBuffer(1, totalSamples, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+
+    // Ridge texture (~95–135 Hz ripple from wound phosphor-bronze string ribs)
+    const ridgeFreqHz = isRelease ? 82 + Math.random() * 20 : 108 + Math.random() * 32;
+    const doubleTap = !isRelease && Math.random() < 0.45;
+    let prevNoise = 0;
+
+    for (let i = 0; i < totalSamples; i++) {
+      const t = i / ctx.sampleRate;
+      const u = i / totalSamples;
+      const ridge = 0.55 + 0.45 * Math.sin(2 * Math.PI * ridgeFreqHz * t);
+
+      let env: number;
+      if (isRelease) {
+        const attack = Math.min(1, u / 0.16);
+        const decay = Math.exp(-Math.max(0, u - 0.16) * 4.4);
+        env = attack * decay;
+      } else if (doubleTap) {
+        // Quick two-syllable finger rub ("kit-kit")
+        const p1 = Math.exp(-Math.pow((u - 0.24) / 0.13, 2));
+        const p2 = 0.72 * Math.exp(-Math.pow((u - 0.68) / 0.16, 2));
+        env = p1 + p2;
+      } else {
+        const attack = Math.min(1, u / 0.12);
+        const decay = Math.exp(-Math.max(0, u - 0.12) * 5.2);
+        env = attack * decay;
+      }
+
+      // Slight high-emphasis differentiator highlights wire winding crispness
+      const white = Math.random() * 2 - 1;
+      const bright = white - 0.35 * prevNoise;
+      prevNoise = white;
+      data[i] = bright * ridge * env;
+    }
+
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+
+    // Route through a gentle fret-hand pan & master envelope into dreadnought body EQ
+    const outGain = ctx.createGain();
+    const peakGain = (isRelease ? 0.24 : 0.30) * clampedIntensity;
+    outGain.gain.setValueAtTime(0.0005, when);
+    outGain.gain.linearRampToValueAtTime(peakGain, when + 0.005);
+    outGain.gain.exponentialRampToValueAtTime(0.0005, when + durationSec);
+
+    if (typeof ctx.createStereoPanner === 'function') {
+      const panner = ctx.createStereoPanner();
+      panner.pan.value = -0.14;
+      outGain.connect(panner);
+      panner.connect(this.bodyInput);
+    } else {
+      outGain.connect(this.bodyInput);
+    }
+
+    // 3 narrow wound-string squeak bands (1.9 kHz – 3.8 kHz) with subtle frequency sweep
+    const squeakBands = isRelease
+      ? [
+          { startHz: 2350, endHz: 1920, q: 8.5, weight: 0.9 },
+          { startHz: 3050, endHz: 2480, q: 11.5, weight: 0.7 },
+          { startHz: 3650, endHz: 2950, q: 9.0, weight: 0.45 },
+        ]
+      : [
+          { startHz: 2050, endHz: 2480, q: 8.0, weight: 0.85 },
+          { startHz: 2780, endHz: 3320, q: 12.0, weight: 1.0 },
+          { startHz: 3580, endHz: 3180, q: 9.5, weight: 0.55 },
+        ];
+
+    const jitter = 0.94 + Math.random() * 0.12;
+    for (const band of squeakBands) {
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.Q.value = band.q;
+      bp.frequency.setValueAtTime(band.startHz * jitter, when);
+      bp.frequency.exponentialRampToValueAtTime(band.endHz * jitter, when + durationSec);
+
+      const bandGain = ctx.createGain();
+      bandGain.gain.value = band.weight;
+
+      src.connect(bp);
+      bp.connect(bandGain);
+      bandGain.connect(outGain);
+    }
+
+    src.start(when);
+    src.stop(when + durationSec + 0.015);
+  }
+
+  /**
    * Subtle wooden rim knock metronome so it supports timing without overshadowing acoustic guitar.
    */
   public playMetronomeClick(accent = false, atTimeSec?: number): void {
