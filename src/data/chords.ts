@@ -765,6 +765,21 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Cầu nối bass đi xuống kinh điển D → D/C# → Bm! Dùng ngón 3 hoặc 4 bấm nốt C# ở ngăn 4 dây 5, vẫn giữ các nốt dây dưới của D vang sáng.',
     },
   },
+  'G/B': {
+    id: 'G/B',
+    name: 'G/B',
+    fullName: { en: 'G over B Bass (Walk-down)', vi: 'Sol bass Si (Nối bass C → G/B)' },
+    difficulty: 'beginner',
+    frets: [-1, 2, 0, 0, 3, 3],
+    fingers: [0, 1, 0, 0, 3, 4],
+    pitchClasses: [11, 7, 2], // B, G, D
+    rootPc: 11,
+    vibeTag: { en: 'Ascending/Descending Bass · "the cure"', vi: 'Chạy bass C → G/B · "the cure"' },
+    tip: {
+      en: 'Exact indie-rock G/B (x-2-0-0-3-3): press string 5 fret 2 with your index finger while anchoring fingers 3 & 4 on fret 3 — transitions cleanly out of C or into Dm!',
+      vi: 'Thế G/B chuẩn acoustic (x-2-0-0-3-3): chỉ cần đặt ngón trỏ (1) ở ngăn 2 dây 5 và giữ ngón 3 & 4 ở ngăn 3 dưới — nối cực mượt sau hợp âm C!',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -773,6 +788,7 @@ export const CHORD_ORDER = [
   'Gmaj7',
   'G6',
   'G7',
+  'G/B',
   'C',
   'C6',
   'Cmaj7',
