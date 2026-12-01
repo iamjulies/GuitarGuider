@@ -780,6 +780,22 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Thế G/B chuẩn acoustic (x-2-0-0-3-3): chỉ cần đặt ngón trỏ (1) ở ngăn 2 dây 5 và giữ ngón 3 & 4 ở ngăn 3 dưới — nối cực mượt sau hợp âm C!',
     },
   },
+  'F#': {
+    id: 'F#',
+    name: 'F#',
+    fullName: { en: 'F# Major (E-Shape Barre)', vi: 'Fa# Trưởng (Thế chặn F#)' },
+    difficulty: 'intermediate',
+    frets: [2, 4, 4, 3, 2, 2],
+    fingers: [1, 3, 4, 2, 1, 1],
+    barre: { fret: 2, fromString: 6, toString: 1 },
+    pitchClasses: [6, 10, 1], // F#, A#, C#
+    rootPc: 6,
+    vibeTag: { en: 'Chromatic Turn · "less"', vi: 'Đảo màu · Olivia "less"' },
+    tip: {
+      en: 'Literally your F barre chord moved up 1 fret to fret 2! Used as a dramatic chromatic passing chord in "less" (G → F# → Am → D).',
+      vi: 'Chính là thế F chặn trượt lên đúng 1 ngăn (ngăn 2)! Tạo điểm chuyển màu bán cung rất hay trong vòng G → F# → Am → D của "less".',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -806,6 +822,7 @@ export const CHORD_ORDER = [
   'Dmaj7',
   'D/C#',
   'F',
+  'F#',
   'Fmaj7',
   'Fmaj7#11/C',
   'Cadd9',
