@@ -212,6 +212,54 @@ const STRUM_SNOOZE_4_4: StrumBeat[] = [
   { action: 'D', ticks: 1, label: '&' },
 ];
 
+// UG ("F2F" · 90 BPM Pop-Punk Open Rock Chorus/Bridge Drive): 1(↓>) &(↓) 2(↓>) &(↑) · 3(↓>) &(↑) 4(↓>) &(↑)
+const STRUM_F2F_ROCK_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 1, accent: true, label: '1' },
+  { action: 'D', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, accent: true, label: '2' },
+  { action: 'U', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, accent: true, label: '3' },
+  { action: 'U', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, accent: true, label: '4' },
+  { action: 'U', ticks: 1, label: '&' },
+];
+
+// F2F Verse Tight Palm-Mute / Chuck Groove: 1(↓>) &(×) 2(↓) &(×) · 3(↓>) &(×) 4(↓) &(↑)
+const STRUM_F2F_VERSE_MUTE_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 1, accent: true, label: '1' },
+  { action: 'X', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, label: '2' },
+  { action: 'X', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, accent: true, label: '3' },
+  { action: 'X', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, label: '4' },
+  { action: 'U', ticks: 1, label: '&' },
+];
+
+// F2F Pre-Chorus Rising All-Downstroke Tension: 1(↓>) & 2 & 3(↓>) & 4 &(↓>)
+const STRUM_F2F_PRECHORUS_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 1, accent: true, label: '1' },
+  { action: 'D', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, label: '2' },
+  { action: 'D', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, accent: true, label: '3' },
+  { action: 'D', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, label: '4' },
+  { action: 'D', ticks: 1, accent: true, label: '&' },
+];
+
+// F2F Intro & Reprise Clean Sparkle Arpeggio (strings D-G-B-e-B-G-B-e on D, Em, Bm, G)
+const STRUM_F2F_INTRO_ARP_4_4: StrumBeat[] = [
+  { action: 'P', stringIdx: 2, ticks: 1, accent: true, label: 'D' },
+  { action: 'P', stringIdx: 3, ticks: 1, label: 'G' },
+  { action: 'P', stringIdx: 4, ticks: 1, label: 'B' },
+  { action: 'P', stringIdx: 5, ticks: 1, accent: true, label: 'e' },
+  { action: 'P', stringIdx: 4, ticks: 1, label: 'B' },
+  { action: 'P', stringIdx: 3, ticks: 1, label: 'G' },
+  { action: 'P', stringIdx: 4, ticks: 1, label: 'B' },
+  { action: 'P', stringIdx: 5, ticks: 1, label: 'e' },
+];
+
 // UG ("begged" · 94 BPM Main Pattern): 1(↓) &(↑) 2(-) &(↑) · 3(↓) &(↑) 4(-) &(↑)
 const STRUM_BEGGED_MAIN_4_4: StrumBeat[] = [
   { action: 'D', ticks: 1, accent: true, label: '1' },
@@ -8102,6 +8150,264 @@ export const SONGS: SongDefinition[] = [
       'chorus-2',
       'bridge',
       'chorus-3',
+      'outro',
+    ],
+  },
+  {
+    id: 'sza-f2f',
+    title: 'F2F',
+    artist: 'SZA',
+    album: 'SOS',
+    year: 2022,
+    vibeColor: '#f97316',
+    difficulty: 2,
+    originalKey: 'D Major',
+    shapeKey: 'D Major (No Capo · Rock Contrast)',
+    capo: 0,
+    timeSignature: '4/4',
+    bpm: 90,
+    style: 'strumming',
+    patternName: {
+      en: 'Open Pop-Punk Rock Drive (1↓> &↓ 2↓> &↑ · 3↓> &↑ 4↓> &↑)',
+      vi: 'Quạt Rock Thoáng & Dồn (1↓> &↓ 2↓> &↑ · 3↓> &↑ 4↓> &↑)',
+    },
+    pattern: STRUM_F2F_ROCK_4_4,
+    chordsUsed: ['D', 'Em', 'Bm', 'G', 'F#', 'A'],
+    description: {
+      en: 'High-energy 90 BPM pop-punk anthem pairing sparkling Intro arpeggios, tight palm-muted Verse chucks (D - Em - Bm - G), rising F# → G downstrokes, and wide-open fast rock Chorus strums (D - A - Em - G).',
+      vi: 'Bản pop-punk bùng nổ nhất SOS ở 90 BPM: đối lập rõ rệt giữa rải sáng ở Intro, quạt chặt palm-mute gọn ở Verse (D - Em - Bm - G), dồn downstroke ở Pre-Chorus (F# → G) và bung quạt rock thoáng dồn ở Chorus (D - A - Em - G).',
+    },
+    artistNote: {
+      en: 'Do NOT strum evenly like a ballad! Contrast the dynamics across every section: keep Verses tight and percussive with palm-muted "×" chucks on "&", switch to gritty all-downstroke tension in the Pre-Chorus (F# → G), then throw the right hand wide open with full, driving rock strums across the 2-beat Chorus changes (D → A → Em → G). Stop cleanly on N.C. at 2:50 for the synth siren tail.',
+      vi: 'TUYỆT ĐỐI không quạt đều đều như ballad! Phải tách rõ độ tương phản: Verse phải chặt gọn bằng các cú bịt dây/palm-mute (×) sắc nảy ở phách "&"; Pre-Chorus (F# → G) đánh toàn bộ phách xuống (downstroke) nén lực; tới Chorus bung hết cổ tay quạt rock thoáng & dồn qua chuỗi đổi hợp âm nhanh mỗi 2 phách (D → A → Em → G). Ngừng hẳn ở 2:50 (N.C.) cho đoạn synth siren kết bài.',
+    },
+    sections: [
+      {
+        id: 'intro',
+        label: { en: 'Intro', vi: 'Intro (Mở đầu)' },
+        styleNote: {
+          en: 'Clean music-box sparkle arpeggio (D → Em → Bm → G) before drums enter',
+          vi: 'Rải sạch sáng như hộp nhạc (D → Em → Bm → G) trước khi trống vào',
+        },
+        patternOverride: STRUM_F2F_INTRO_ARP_4_4,
+        patternNameOverride: {
+          en: 'Clean Sparkle Arpeggio (D - G - B - e - B - G - B - e)',
+          vi: 'Rải Sạch Hộp Nhạc (D - G - B - e - B - G - B - e)',
+        },
+        measures: [
+          { chordId: 'D', beats: 4, lyricCue: '0:00 Intro · Clean sparkle riff (D)' },
+          { chordId: 'Em', beats: 4, lyricCue: '0:02 Em' },
+          { chordId: 'Bm', beats: 4, lyricCue: '0:05 Bm' },
+          { chordId: 'G', beats: 4, lyricCue: '0:08 G' },
+        ],
+      },
+      {
+        id: 'verse-1',
+        label: { en: 'Verse 1', vi: 'Verse 1 (Lời 1)' },
+        styleNote: {
+          en: 'Tight palm-mute / muted chuck ("×") on every "&" — punchy and compact, NOT open ballad strums!',
+          vi: 'Quạt chặt gọn + bịt dây/palm-mute (×) dứt khoát ở mỗi phách "&" — giữ năng lượng nén, KHÔNG quạt bung như ballad!',
+        },
+        patternOverride: STRUM_F2F_VERSE_MUTE_4_4,
+        patternNameOverride: {
+          en: 'Tight Palm-Mute Chuck (1↓> &× 2↓ &× · 3↓> &× 4↓ &↑)',
+          vi: 'Quạt Chặt Palm-Mute (1↓> &× 2↓ &× · 3↓> &× 4↓ &↑)',
+        },
+        measures: [
+          { chordId: 'D', beats: 4, lyricCue: '0:10 Verse 1 · I been thinkin\' \'bout you, haven\'t got much sleep' },
+          { chordId: 'Em', beats: 4, lyricCue: '0:13 Worried that you already done replaced me' },
+          { chordId: 'Bm', beats: 4, lyricCue: '0:16 Worried I done took it too far and you too hurt to...' },
+          { chordId: 'G', beats: 4, lyricCue: '0:18 hear me' },
+          { chordId: 'D', beats: 4, lyricCue: '0:21 Smokin\' on a Backwood \'cause I miss my ex' },
+          { chordId: 'Em', beats: 4, lyricCue: '0:24 Now I\'m ovulatin\' and I need rough sex' },
+          { chordId: 'Bm', beats: 4, lyricCue: '0:26 Knowin\' you gon\' block me tomorrow, can you still come and...' },
+          { chordId: 'G', beats: 4, lyricCue: '0:29 get me?' },
+        ],
+      },
+      {
+        id: 'pre-chorus-1',
+        label: { en: 'Pre-Chorus 1', vi: 'Pre-Chorus 1 (Tiền điệp khúc 1)' },
+        styleNote: {
+          en: 'All-downstroke rock eighth-notes (F# → G) gradually opening palm-mute to launch Chorus 1',
+          vi: 'Đánh 100% phách xuống (downstroke) trên F# → G, nhả dần lực bịt dây để bật nổ vào Chorus 1',
+        },
+        patternOverride: STRUM_F2F_PRECHORUS_4_4,
+        patternNameOverride: {
+          en: 'Rising All-Downstroke Tension (1↓> &↓ 2↓ &↓ 3↓> &↓ 4↓ &↓>)',
+          vi: 'Dồn Lực Downstroke Lên Cao Trào (1↓> &↓ 2↓ &↓ 3↓> &↓ 4↓ &↓>)',
+        },
+        measures: [
+          { chordId: 'F#', beats: 4, lyricCue: '0:32 Pre-Chorus 1 · Missin\' my daddy when the nights get cold' },
+          { chordId: 'G', beats: 4, lyricCue: '0:34 Wishin\' I didn\'t wanna sell my soul' },
+          { chordId: 'F#', beats: 4, lyricCue: '0:37 Wishin\' that it wasn\'t so hard, man, I\'m on my...' },
+          { chordId: 'G', beats: 4, lyricCue: '0:40 knees' },
+        ],
+      },
+      {
+        id: 'chorus-1',
+        label: { en: 'Chorus 1', vi: 'Chorus 1 (Điệp khúc 1)' },
+        styleNote: {
+          en: 'Release palm-mute completely! Wide-open, fast rock driving strums across 2-beat chord hits (D → A → Em → G)',
+          vi: 'Thả bung hoàn toàn lòng bàn tay! Quạt rock thoáng & dồn hết cỡ qua từng cú đổi hợp âm 2 phách (D → A → Em → G)',
+        },
+        measures: [
+          { chordId: 'D', beats: 2, lyricCue: '0:42 Chorus 1 · Get a rise out of' },
+          { chordId: 'A', beats: 2, lyricCue: '0:44 watchin\' you fall' },
+          { chordId: 'Em', beats: 2, lyricCue: '0:45 Get a kick out of' },
+          { chordId: 'G', beats: 2, lyricCue: '0:46 missin\' your call' },
+          { chordId: 'D', beats: 2, lyricCue: '0:48 I hate me enough for the' },
+          { chordId: 'A', beats: 2, lyricCue: '0:49 two of us' },
+          { chordId: 'Em', beats: 2, lyricCue: '0:50 Hate that I can\'t let go of you enough,' },
+          { chordId: 'G', beats: 2, lyricCue: '0:52 ...' },
+          { chordId: 'D', beats: 2, lyricCue: '0:53 that\'s why / I' },
+          { chordId: 'A', beats: 2, lyricCue: '0:54 fuck him \'cause I' },
+          { chordId: 'Em', beats: 2, lyricCue: '0:56 miss you' },
+          { chordId: 'G', beats: 2, lyricCue: '0:57 I fuck him \'cause I really' },
+          { chordId: 'D', beats: 2, lyricCue: '0:58 miss you' },
+          { chordId: 'A', beats: 2, lyricCue: '1:00 I fuck him \'cause I' },
+          { chordId: 'Em', beats: 2, lyricCue: '1:01 miss' },
+          { chordId: 'G', beats: 2, lyricCue: '1:02 you' },
+        ],
+      },
+      {
+        id: 'interlude',
+        label: { en: 'Post-Chorus Instrumental', vi: 'Đoạn Nhạc Giữa (Ooh...)' },
+        styleNote: {
+          en: 'Let open rock strums ride out the "Ooh" vocal hooks (D → Em → Bm → G) before pulling back for Verse 2',
+          vi: 'Quạt thoáng giữ đà cao trào qua đoạn ngân "Ooh" (D → Em → Bm → G) trước khi thu gọn lại vào Verse 2',
+        },
+        measures: [
+          { chordId: 'D', beats: 4, lyricCue: '1:04 Instrumental · Ooh-ooh-ooh (D)' },
+          { chordId: 'Em', beats: 4, lyricCue: '1:06 Ooh-ooh-ooh (Em)' },
+          { chordId: 'Bm', beats: 4, lyricCue: '1:09 Ooh-ooh-ooh (Bm)' },
+          { chordId: 'G', beats: 4, lyricCue: '1:12 Ooh-ooh-ooh (G)' },
+        ],
+      },
+      {
+        id: 'verse-2',
+        label: { en: 'Verse 2', vi: 'Verse 2 (Lời 2)' },
+        styleNote: {
+          en: 'Drop back immediately to tight palm-mute / chuck ("×") groove to contrast cleanly with the next Chorus!',
+          vi: 'Thu tay về ngay lập tức với nhịp quạt chặt palm-mute (×) để tạo lại độ tương phản cực mạnh trước điệp khúc 2!',
+        },
+        patternOverride: STRUM_F2F_VERSE_MUTE_4_4,
+        patternNameOverride: {
+          en: 'Tight Palm-Mute Chuck (1↓> &× 2↓ &× · 3↓> &× 4↓ &↑)',
+          vi: 'Quạt Chặt Palm-Mute (1↓> &× 2↓ &× · 3↓> &× 4↓ &↑)',
+        },
+        measures: [
+          { chordId: 'D', beats: 4, lyricCue: '1:14 Verse 2 · I just had to get my rocks off' },
+          { chordId: 'Em', beats: 4, lyricCue: '1:17 You got no loyalty, you push me \'til I pop off' },
+          { chordId: 'Bm', beats: 4, lyricCue: '1:20 I beg for empathy, you gave me nothing' },
+          { chordId: 'G', beats: 4, lyricCue: '1:22 So hard without you (So hard without you)' },
+          { chordId: 'D', beats: 4, lyricCue: '1:25 I feel it coming, you gon\' find another one' },
+          { chordId: 'Em', beats: 4, lyricCue: '1:28 To keep you calm and tuck you in at night, I wonder' },
+          { chordId: 'Bm', beats: 4, lyricCue: '1:30 Will you call me? Will you hang me out to...' },
+          { chordId: 'G', beats: 4, lyricCue: '1:33 dry?' },
+        ],
+      },
+      {
+        id: 'pre-chorus-2',
+        label: { en: 'Pre-Chorus 2', vi: 'Pre-Chorus 2 (Tiền điệp khúc 2)' },
+        styleNote: {
+          en: 'All-downstroke punk eighth-note build (F# → G) crashing into Chorus 2',
+          vi: 'Đánh 100% phách xuống dồn lực (F# → G) hất thẳng vào Chorus 2',
+        },
+        patternOverride: STRUM_F2F_PRECHORUS_4_4,
+        patternNameOverride: {
+          en: 'Rising All-Downstroke Tension (1↓> &↓ 2↓ &↓ 3↓> &↓ 4↓ &↓>)',
+          vi: 'Dồn Lực Downstroke Lên Cao Trào (1↓> &↓ 2↓ &↓ 3↓> &↓ 4↓ &↓>)',
+        },
+        measures: [
+          { chordId: 'F#', beats: 4, lyricCue: '1:36 Pre-Chorus 2 · Missin\' my daddy when the nights get cold' },
+          { chordId: 'G', beats: 4, lyricCue: '1:38 Wishin\' I didn\'t wanna sell my soul' },
+          { chordId: 'F#', beats: 4, lyricCue: '1:41 Wishin\' that it wasn\'t so hard, man, I\'m on my...' },
+          { chordId: 'G', beats: 4, lyricCue: '1:44 knees' },
+        ],
+      },
+      {
+        id: 'chorus-2',
+        label: { en: 'Chorus 2', vi: 'Chorus 2 (Điệp khúc 2)' },
+        styleNote: {
+          en: 'Explosive open rock strumming — lean hard into beats 1, 2, 3, 4 on every rapid change',
+          vi: 'Quạt rock bung hết lực — nhấn dồn phách 1, 2, 3, 4 qua từng vòng chuyển nhanh 2 phách',
+        },
+        measures: [
+          { chordId: 'D', beats: 2, lyricCue: '1:46 Chorus 2 · Get a rise out of' },
+          { chordId: 'A', beats: 2, lyricCue: '1:48 watchin\' you fall' },
+          { chordId: 'Em', beats: 2, lyricCue: '1:49 Get a kick out of' },
+          { chordId: 'G', beats: 2, lyricCue: '1:50 missin\' your call' },
+          { chordId: 'D', beats: 2, lyricCue: '1:52 I hate me enough for the' },
+          { chordId: 'A', beats: 2, lyricCue: '1:53 two of us' },
+          { chordId: 'Em', beats: 2, lyricCue: '1:54 Hate that I can\'t let go of you enough,' },
+          { chordId: 'G', beats: 2, lyricCue: '1:56 ...' },
+          { chordId: 'D', beats: 2, lyricCue: '1:57 that\'s why / I' },
+          { chordId: 'A', beats: 2, lyricCue: '1:58 fuck him \'cause I' },
+          { chordId: 'Em', beats: 2, lyricCue: '2:00 miss you' },
+          { chordId: 'G', beats: 2, lyricCue: '2:01 I fuck him \'cause I really' },
+          { chordId: 'D', beats: 2, lyricCue: '2:02 miss you' },
+          { chordId: 'A', beats: 2, lyricCue: '2:04 I fuck him \'cause I' },
+          { chordId: 'Em', beats: 2, lyricCue: '2:05 miss' },
+          { chordId: 'G', beats: 2, lyricCue: '2:06 you' },
+        ],
+      },
+      {
+        id: 'bridge',
+        label: { en: 'Bridge & Rock Climax', vi: 'Bridge & Cao Trào Kết' },
+        styleNote: {
+          en: 'Biggest anthemic wall-of-sound! Drive 2-beat D-A-Em-G changes then 4-beat D-Em-Bm-G climax shouts',
+          vi: 'Đỉnh cao trào mạnh mẽ nhất bài! Quạt dồn 2 phách D-A-Em-G rồi mở trọn 4 phách cho vòng D-Em-Bm-G gào cao trào',
+        },
+        measures: [
+          { chordId: 'D', beats: 2, lyricCue: '2:08 Bridge · I\'m lookin\'' },
+          { chordId: 'A', beats: 2, lyricCue: '2:09 for comfort,' },
+          { chordId: 'Em', beats: 2, lyricCue: '2:10 I knew all' },
+          { chordId: 'G', beats: 2, lyricCue: '2:12 along' },
+          { chordId: 'D', beats: 2, lyricCue: '2:13 I knew that' },
+          { chordId: 'A', beats: 2, lyricCue: '2:14 you loved her,' },
+          { chordId: 'Em', beats: 2, lyricCue: '2:16 since we' },
+          { chordId: 'G', beats: 2, lyricCue: '2:17 droppin\' bombs' },
+          { chordId: 'D', beats: 4, lyricCue: '2:18 I fuck him \'cause I miss' },
+          { chordId: 'Em', beats: 4, lyricCue: '2:21 you / I fuck him \'cause I really miss' },
+          { chordId: 'Bm', beats: 4, lyricCue: '2:24 you / I fuck him to forget' },
+          { chordId: 'G', beats: 4, lyricCue: '2:26 you' },
+          { chordId: 'D', beats: 4, lyricCue: '2:29 I fuck him \'cause I miss' },
+          { chordId: 'Em', beats: 4, lyricCue: '2:32 you / I fuck him \'cause I miss you' },
+          { chordId: 'Bm', beats: 4, lyricCue: '2:34 I try to run, but I don\'t block \'em' },
+          { chordId: 'G', beats: 4, lyricCue: '2:37 Fuck \'em, but I don\'t cuff \'em / I fuck \'em \'cause I miss...' },
+        ],
+      },
+      {
+        id: 'outro',
+        label: { en: 'Outro Reprise', vi: 'Outro (Rải Kết Bài)' },
+        styleNote: {
+          en: 'Switch cleanly back to sparkling arpeggio (D → Em → Bm → G), then stop (N.C.) for the synth siren fade',
+          vi: 'Trở về rải sạch hộp nhạc (D → Em → Bm → G) rồi dừng hẳn (N.C.) nhường tiếng synth ngân tắt cuối bài',
+        },
+        patternOverride: STRUM_F2F_INTRO_ARP_4_4,
+        patternNameOverride: {
+          en: 'Clean Sparkle Arpeggio Reprise (D - G - B - e)',
+          vi: 'Rải Sạch Hộp Nhạc Kết Bài (D - G - B - e)',
+        },
+        measures: [
+          { chordId: 'D', beats: 4, lyricCue: '2:40 Outro · ...you (Clean guitar reprise · D)' },
+          { chordId: 'Em', beats: 4, lyricCue: '2:42 Em' },
+          { chordId: 'Bm', beats: 4, lyricCue: '2:45 Bm' },
+          { chordId: 'G', beats: 4, lyricCue: '2:48 G' },
+          { chordId: 'N.C.', beats: 8, lyricCue: '2:50 Acoustic out · eerie synth siren fade out' },
+        ],
+      },
+    ],
+    fullSongOrder: [
+      'intro',
+      'verse-1',
+      'pre-chorus-1',
+      'chorus-1',
+      'interlude',
+      'verse-2',
+      'pre-chorus-2',
+      'chorus-2',
+      'bridge',
       'outro',
     ],
   },
