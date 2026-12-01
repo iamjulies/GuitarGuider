@@ -690,6 +690,66 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Giữ nguyên thế Am quen thuộc và đặt thêm ngón út (4) vào ngăn 3 dây 6 (3-0-2-2-1-0)! Nối cực mượt câu chạy bass Am → Am/G → D/F#.',
     },
   },
+  Asus2: {
+    id: 'Asus2',
+    name: 'Asus2',
+    fullName: { en: 'A Suspended 2 (2-Finger Open)', vi: 'La Sus 2 (Thế mở 2 ngón)' },
+    difficulty: 'beginner',
+    frets: [-1, 0, 2, 2, 0, 0],
+    fingers: [0, 0, 1, 2, 0, 0],
+    pitchClasses: [9, 4, 11], // A, E, B
+    rootPc: 9,
+    vibeTag: { en: 'Airy · Olivia "drop dead"', vi: 'Thoáng vang · Olivia "drop dead"' },
+    tip: {
+      en: 'Exact open voicing (x-0-2-2-0-0): just lift your ring finger (3) off string 2 from an A chord so the open B string sparkles cleanly!',
+      vi: 'Thế mở cực thoáng (x-0-2-2-0-0): từ thế A trưởng chỉ cần nhấc ngón 3 ở dây 2 lên để dây B buông ngân sáng!',
+    },
+  },
+  Dsus2: {
+    id: 'Dsus2',
+    name: 'Dsus2',
+    fullName: { en: 'D Suspended 2 (Open Shimmer)', vi: 'Rê Sus 2 (Thế mở 2 ngón)' },
+    difficulty: 'beginner',
+    frets: [-1, -1, 0, 2, 3, 0],
+    fingers: [0, 0, 0, 1, 3, 0],
+    pitchClasses: [2, 9, 4], // D, A, E
+    rootPc: 2,
+    vibeTag: { en: 'Bright · "drop dead" Chorus', vi: 'Sáng rộng · Điệp khúc "drop dead"' },
+    tip: {
+      en: 'Exact tab voicing (x-x-0-2-3-0): lift middle finger (2) off high E from D major so string 1 rings open before dropping into Dmaj7sus2.',
+      vi: 'Đúng thế bấm x-x-0-2-3-0: từ thế D chỉ cần nhấc ngón giữa ở dây 1 lên, chuẩn bị trượt về Dmaj7sus2 cực mượt.',
+    },
+  },
+  Dmaj7sus2: {
+    id: 'Dmaj7sus2',
+    name: 'Dmaj7sus2',
+    fullName: { en: 'D Major 7 Sus 2 (2-Finger Open)', vi: 'Rê Trưởng 7 Sus 2 (2 ngón)' },
+    difficulty: 'beginner',
+    frets: [-1, -1, 0, 2, 2, 0],
+    fingers: [0, 0, 0, 1, 2, 0],
+    pitchClasses: [2, 9, 1, 4], // D, A, C#, E
+    rootPc: 2,
+    vibeTag: { en: 'Nostalgic Lift · "drop dead"', vi: 'Mơ màng · Olivia "drop dead"' },
+    tip: {
+      en: 'Exact voicing (x-x-0-2-2-0): slide the B-string note down 1 fret from Dsus2 (fret 3 → fret 2) while leaving string 1 wide open!',
+      vi: 'Đúng thế bấm x-x-0-2-2-0: từ Dsus2 chỉ cần kéo nốt dây 2 từ ngăn 3 lùi về ngăn 2, vẫn thả buông dây 1!',
+    },
+  },
+  Esus4: {
+    id: 'Esus4',
+    name: 'Esus4',
+    fullName: { en: 'E Suspended 4 (Turnaround)', vi: 'Mi Sus 4 (Chuyển tiếp E)' },
+    difficulty: 'beginner',
+    frets: [0, 2, 2, 2, 0, 0],
+    fingers: [0, 2, 3, 4, 0, 0],
+    pitchClasses: [4, 11, 9], // E, B, A
+    rootPc: 4,
+    vibeTag: { en: 'Pull-off Hook · "drop dead"', vi: 'Tạo đà · "drop dead" / Pop Rock' },
+    tip: {
+      en: 'Exact voicing (0-2-2-2-0-0): drop your pinky (4) onto fret 2 string 3 while holding E major — sounds bright at the tail of every E bar.',
+      vi: 'Đúng thế bấm 0-2-2-2-0-0: giữ nguyên thế E trưởng rồi nhấn thêm ngón út vào ngăn 2 dây 3 ở nửa cuối ô nhịp!',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -705,8 +765,11 @@ export const CHORD_ORDER = [
   'Am7',
   'Am7b5',
   'A',
+  'Asus2',
   'Amaj7',
   'D',
+  'Dsus2',
+  'Dmaj7sus2',
   'D5',
   'D7',
   'Dmaj7',
@@ -716,6 +779,7 @@ export const CHORD_ORDER = [
   'Cadd9',
   'Em7',
   'E',
+  'Esus4',
   'E7',
   'B',
   'Bdim',
