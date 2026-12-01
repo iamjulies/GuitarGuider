@@ -171,6 +171,16 @@ const STRUM_CURE_ROCK_4_4: StrumBeat[] = [
   { action: 'U', ticks: 1, label: '&' },
 ];
 
+// UG ("No More Hiding" · 162 BPM Syncopated Neo-Soul Flutter): 1(↓) &(↑) 2(↓) &(↑>) · 3&(↑) · 4&(↑)
+const STRUM_SZA_NO_MORE_HIDING_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 1, accent: true, label: '1' },
+  { action: 'U', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, label: '2' },
+  { action: 'U', ticks: 2, accent: true, label: '&' },
+  { action: 'U', ticks: 2, label: '3&' },
+  { action: 'U', ticks: 1, label: '4&' },
+];
+
 // UG ("begged" · 94 BPM Main Pattern): 1(↓) &(↑) 2(-) &(↑) · 3(↓) &(↑) 4(-) &(↑)
 const STRUM_BEGGED_MAIN_4_4: StrumBeat[] = [
   { action: 'D', ticks: 1, accent: true, label: '1' },
@@ -6976,6 +6986,219 @@ export const SONGS: SongDefinition[] = [
       'chorus-2',
       'interlude',
       'chorus-3',
+    ],
+  },
+
+  // =========================================================================
+  // 31. SZA — No More Hiding (2:43 · Bb Major · Capo 3 (G/Em Shapes) · 4/4 · 162 BPM)
+  // =========================================================================
+  {
+    id: 'sza-no-more-hiding',
+    title: 'No More Hiding',
+    artist: 'SZA',
+    album: 'SOS Deluxe: LANA',
+    year: 2024,
+    vibeColor: '#059669',
+    difficulty: 2,
+    originalKey: 'Bb Major',
+    shapeKey: 'G Major / E Minor (Capo 3)',
+    capo: 3,
+    timeSignature: '4/4',
+    bpm: 162,
+    style: 'strumming',
+    patternName: {
+      en: 'Syncopated Maj7 Flutter · 162 BPM (↓ ↑ ↓ ↑ · ↑ · ↑)',
+      vi: 'Quạt đảo phách Maj7 nhẹ bổng · 162 BPM (↓ ↑ ↓ ↑ · ↑ · ↑)',
+    },
+    pattern: STRUM_SZA_NO_MORE_HIDING_4_4,
+    chordsUsed: ['Emaj7', 'Cmaj7', 'Dmaj7', 'Am7', 'D', 'Am'],
+    description: {
+      en: 'Original Key: Bb Major (Capo 3 · 4/4 · 162 BPM). Dreamy 9-part 2:43 LANA highlight flowing effortlessly through glowing open Maj7 voicings (Emaj7, Cmaj7, Dmaj7) with syncopated Neo-Soul acoustic bounce.',
+      vi: 'Tông gốc Si Giáng Trưởng (Capo 3 · 4/4 · 162 BPM). Bản hit nhẹ bổng 9 phần dài 2:43 từ album LANA với chuỗi hợp âm màu 7 trưởng lấp lánh (Emaj7, Cmaj7, Dmaj7) trên điệu đảo phách R&B-Folk.',
+    },
+    artistNote: {
+      en: 'Keep your strumming wrist feathery and emphasize the syncopated upstrokes on beats 2& and 3&. Notice how Emaj7 → Cmaj7 → Dmaj7 floats almost completely on open strings once Capo 3 is clamped!',
+      vi: 'Thả cổ tay phải thật nhẹ nhàng và nhấn khẽ các móc hất lên ở phách 2& và 3&. Khi kẹp Capo 3, vòng Emaj7 → Cmaj7 → Dmaj7 dùng các dây buông vang cực sáng!',
+    },
+    sections: [
+      {
+        id: 'intro',
+        label: { en: 'Intro', vi: 'Intro' },
+        styleNote: {
+          en: '0:00–0:05 · Crisp 4-bar flute & harp loop Emaj7 → Cmaj7 → Dmaj7',
+          vi: '0:00–0:05 · Vòng sáo & đàn hạc mở đầu Emaj7 → Cmaj7 → Dmaj7',
+        },
+        measures: [
+          { chordId: 'Emaj7', beats: 4, lyricCue: '0:00 Intro Emaj7' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '0:01 Cmaj7' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '0:02 Dmaj7 (2 bars)' },
+        ],
+      },
+      {
+        id: 'verse-1',
+        label: { en: 'Verse 1', vi: 'Verse 1' },
+        styleNote: {
+          en: '0:05–0:29 · Airy Emaj7 → Cmaj7 → Dmaj7 opening ("I wanna feel sun on my skin")',
+          vi: '0:05–0:29 · Verse 1 bay bổng qua vòng Emaj7 → Cmaj7 → Dmaj7',
+        },
+        measures: [
+          { chordId: 'Emaj7', beats: 4, lyricCue: '0:05 No more hiding' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '0:07 Cmaj7' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '0:08 I wanna feel sun on my skin' },
+          { chordId: 'Emaj7', beats: 4, lyricCue: '0:11 Even if it burns or' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '0:13 blinds me' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '0:14 I wanna be purified within' },
+          { chordId: 'Emaj7', beats: 4, lyricCue: '0:17 No more hiding' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '0:19 Cmaj7' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '0:20 I wanna be in love for real though' },
+          { chordId: 'Cmaj7', beats: 8, lyricCue: "0:23 Don't care what it costs me" },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: "0:26 I'll trade anything to feel now" },
+        ],
+      },
+      {
+        id: 'chorus-1',
+        label: { en: 'Chorus 1', vi: 'Chorus 1' },
+        styleNote: {
+          en: '0:29–0:41 · Rhythmic Chorus bounce Cmaj7 → Am7 → D → Cmaj7 → Dmaj7 → Cmaj7',
+          vi: '0:29–0:41 · Điệp khúc dồn nhịp Cmaj7 → Am7 → D → Cmaj7 → Dmaj7 → Cmaj7',
+        },
+        measures: [
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '0:29 Searching for real,' },
+          { chordId: 'Am7', beats: 4, lyricCue: '0:31 trying for real' },
+          { chordId: 'D', beats: 4, lyricCue: '0:32 Familying for real,' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '0:34 lost in the real' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '0:35 Hurting for real, chasing a real' },
+          { chordId: 'Cmaj7', beats: 8, lyricCue: '0:38 Anything real' },
+        ],
+      },
+      {
+        id: 'post-chorus',
+        label: { en: 'Post-Chorus 1', vi: 'Post-Chorus 1' },
+        styleNote: {
+          en: '0:41–1:05 · Warm vocal hook "Don\'t gotta say it \'cause I already know"',
+          vi: '0:41–1:05 · Câu hook "Don\'t gotta say it \'cause I already know" cực dính',
+        },
+        measures: [
+          { chordId: 'Cmaj7', beats: 8, lyricCue: "0:41 Don't gotta say it" },
+          { chordId: 'Dmaj7', beats: 4, lyricCue: "0:44 'cause I already know," },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '0:45 mm' },
+          { chordId: 'Cmaj7', beats: 8, lyricCue: "0:47 Don't gotta say it 'cause I already" },
+          { chordId: 'Am7', beats: 8, lyricCue: '0:50 know' },
+          { chordId: 'Cmaj7', beats: 8, lyricCue: '0:53 Everything I love, I gotta let go' },
+          { chordId: 'Am7', beats: 8, lyricCue: '0:56 Gotta break it if you want it to grow' },
+          { chordId: 'Cmaj7', beats: 8, lyricCue: '0:59 Had to build everything twice over' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: "1:02 Don't tell me 'cause I know" },
+        ],
+      },
+      {
+        id: 'bridge',
+        label: { en: 'Bridge', vi: 'Bridge' },
+        styleNote: {
+          en: '1:05–1:11 · Floating 4-bar exhale ("Let go / Let go") into Verse 2',
+          vi: '1:05–1:11 · Đoạn lắng ngắn Cmaj7 → Dmaj7 ("Let go / Let go") chuyển vào Verse 2',
+        },
+        measures: [
+          { chordId: 'Cmaj7', beats: 8, lyricCue: '1:05 Let go...' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '1:08 Let go...' },
+        ],
+      },
+      {
+        id: 'verse-2',
+        label: { en: 'Verse 2', vi: 'Verse 2' },
+        styleNote: {
+          en: '1:11–1:34 · Tight rapid-fire vocal verse switching Cmaj7 ↔ Dmaj7 ↔ Am',
+          vi: '1:11–1:34 · Verse 2 đổi nhịp lắt léo trên bộ ba Cmaj7 ↔ Dmaj7 ↔ Am',
+        },
+        measures: [
+          { chordId: 'Cmaj7', beats: 8, lyricCue: '1:11 No more hiding' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '1:14 I wanna be real me, ugly' },
+          { chordId: 'Cmaj7', beats: 8, lyricCue: '1:17 No more fake me fighting' },
+          { chordId: 'Dmaj7', beats: 4, lyricCue: "1:19 I wanna know what's under-" },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '1:21 -neath, oh' },
+          { chordId: 'Am', beats: 8, lyricCue: "1:22 Mask off... Talkin' face off" },
+          { chordId: 'Cmaj7', beats: 8, lyricCue: "1:25 Cut myself open to see what I'm made of" },
+          { chordId: 'Am', beats: 8, lyricCue: "1:28 I guess I'm guilty of giving out fake love" },
+          { chordId: 'Cmaj7', beats: 8, lyricCue: "1:31 I'm so fake, f...k" },
+        ],
+      },
+      {
+        id: 'chorus-2',
+        label: { en: 'Chorus 2', vi: 'Chorus 2' },
+        styleNote: {
+          en: '1:34–1:46 · Elevated Chorus 2 color substituting Emaj7 warmth',
+          vi: '1:34–1:46 · Điệp khúc 2 mở rộng thêm hợp âm Emaj7 sáng ấm',
+        },
+        measures: [
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '1:34 Crashing for real, trying for' },
+          { chordId: 'Am', beats: 4, lyricCue: '1:36 real' },
+          { chordId: 'Emaj7', beats: 8, lyricCue: '1:37 Earning for real, hurting for real' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '1:40 Passion for real,' },
+          { chordId: 'Dmaj7', beats: 4, lyricCue: '1:42 risky for real' },
+          { chordId: 'Emaj7', beats: 8, lyricCue: '1:43 Anything real' },
+        ],
+      },
+      {
+        id: 'chorus-3',
+        label: { en: 'Post-Chorus 2', vi: 'Post-Chorus 2' },
+        styleNote: {
+          en: '1:46–2:13 · Full Emaj7 → Cmaj7 → Dmaj7 turnaround build leading to Outro',
+          vi: '1:46–2:13 · Post-Chorus 2 dày hòa thanh dẫn sang đoạn Outro',
+        },
+        measures: [
+          { chordId: 'Emaj7', beats: 4, lyricCue: "1:46 (Don't gotta say it)" },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: "1:48 Don't gotta say it" },
+          { chordId: 'Dmaj7', beats: 4, lyricCue: "1:49 'cause I already know," },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '1:51 mm' },
+          { chordId: 'Emaj7', beats: 4, lyricCue: '1:52 Emaj7' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: "1:54 Don't gotta say it" },
+          { chordId: 'Dmaj7', beats: 4, lyricCue: "1:55 'cause I already know," },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '1:57 mm' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '1:58 Everything I love,' },
+          { chordId: 'Emaj7', beats: 4, lyricCue: '2:01 I gotta let' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '2:02 go (Let go)' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '2:04 Gotta break it if you want it to grow (Let go)' },
+          { chordId: 'Dmaj7', beats: 4, lyricCue: '2:07 Had to bury everything' },
+          { chordId: 'Emaj7', beats: 4, lyricCue: '2:08 twice over' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: "2:10 Don't ask me" },
+          { chordId: 'Dmaj7', beats: 4, lyricCue: "2:11 'cause I know" },
+        ],
+      },
+      {
+        id: 'outro',
+        label: { en: 'Outro', vi: 'Outro' },
+        styleNote: {
+          en: '2:13–2:42 · Hypnotic "Let go" refrain dissolving into bright harp/flute loops (Emaj7 → Cmaj7 → Dmaj7)',
+          vi: '2:13–2:42 · Câu lặp "Let go" hòa cùng vòng sáo & đàn hạc tan dần cuối bài',
+        },
+        measures: [
+          { chordId: 'Emaj7', beats: 4, lyricCue: '2:13 Let go' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '2:14 (Let go)' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '2:16 (You just gotta let go) Let go, oh' },
+          { chordId: 'Emaj7', beats: 4, lyricCue: '2:19 Let go' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '2:20 (Let go)' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '2:22 Go and let go (Let go)' },
+          { chordId: 'Emaj7', beats: 4, lyricCue: '2:25 Flute loop 1 · Emaj7' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '2:26 Cmaj7' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '2:28 Dmaj7' },
+          { chordId: 'Emaj7', beats: 4, lyricCue: '2:31 Flute loop 2 · Emaj7' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '2:32 Cmaj7' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '2:34 Dmaj7' },
+          { chordId: 'Emaj7', beats: 4, lyricCue: '2:37 Gentle outro echo · Emaj7' },
+          { chordId: 'Cmaj7', beats: 4, lyricCue: '2:38 Cmaj7' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '2:40 Dmaj7 (soft flute fade)' },
+        ],
+      },
+    ],
+    fullSongOrder: [
+      'intro',
+      'verse-1',
+      'chorus-1',
+      'post-chorus',
+      'bridge',
+      'verse-2',
+      'chorus-2',
+      'chorus-3',
+      'outro',
     ],
   },
 ];

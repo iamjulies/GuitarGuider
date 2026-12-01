@@ -796,6 +796,21 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Chính là thế F chặn trượt lên đúng 1 ngăn (ngăn 2)! Tạo điểm chuyển màu bán cung rất hay trong vòng G → F# → Am → D của "less".',
     },
   },
+  Emaj7: {
+    id: 'Emaj7',
+    name: 'Emaj7',
+    fullName: { en: 'E Major 7 (Airy Open)', vi: 'Mi Trưởng 7 (Thế mở thoáng)' },
+    difficulty: 'easy',
+    frets: [0, 2, 1, 1, 0, 0],
+    fingers: [0, 3, 1, 2, 0, 0],
+    pitchClasses: [4, 8, 11, 3], // E, G#, B, D#
+    rootPc: 4,
+    vibeTag: { en: 'Dreamy Neo-Soul · "No More Hiding"', vi: 'Mơ màng · SZA "No More Hiding"' },
+    tip: {
+      en: 'Open lush voicing (0-2-1-1-0-0): hold strings 4 & 3 at fret 1 with fingers 1 & 2, finger 3 at string 5 fret 2 — lets open strings glow cleanly.',
+      vi: 'Thế mở cực mượt (0-2-1-1-0-0): bấm dây 4 & 3 ở ngăn 1 bằng ngón 1 & 2, ngón 3 ở dây 5 ngăn 2 rồi quạt nhẹ cả 6 dây.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -828,6 +843,7 @@ export const CHORD_ORDER = [
   'Cadd9',
   'Em7',
   'E',
+  'Emaj7',
   'Esus4',
   'E7',
   'B',
