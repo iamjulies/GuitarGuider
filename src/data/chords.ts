@@ -750,6 +750,21 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Đúng thế bấm 0-2-2-2-0-0: giữ nguyên thế E trưởng rồi nhấn thêm ngón út vào ngăn 2 dây 3 ở nửa cuối ô nhịp!',
     },
   },
+  'D/C#': {
+    id: 'D/C#',
+    name: 'D/C#',
+    fullName: { en: 'D over C# Bass (Walk-down)', vi: 'Rê bass Đô# (Chuyển bass mượt)' },
+    difficulty: 'intermediate',
+    frets: [-1, 4, 0, 2, 3, 2],
+    fingers: [0, 3, 0, 1, 2, 1],
+    pitchClasses: [1, 2, 6, 9], // C#, D, F#, A
+    rootPc: 1,
+    vibeTag: { en: 'Smooth Descent · "honeybee"', vi: 'Đi bass lùi · "honeybee"' },
+    tip: {
+      en: 'Classic D → D/C# → Bm descending bassline! Place finger 3 or pinky on string 5 fret 4 (C#) while keeping the D chord sparkling below.',
+      vi: 'Cầu nối bass đi xuống kinh điển D → D/C# → Bm! Dùng ngón 3 hoặc 4 bấm nốt C# ở ngăn 4 dây 5, vẫn giữ các nốt dây dưới của D vang sáng.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -773,6 +788,7 @@ export const CHORD_ORDER = [
   'D5',
   'D7',
   'Dmaj7',
+  'D/C#',
   'F',
   'Fmaj7',
   'Fmaj7#11/C',
