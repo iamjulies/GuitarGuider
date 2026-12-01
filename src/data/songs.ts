@@ -666,6 +666,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'bridge',
         label: { en: 'Bridge', vi: 'Bridge' },
+        intensity: 1.14,
         styleNote: {
           en: '2:08–2:48 · Full 48-beat climax! UG Bridge pattern ↓ · ↓ ↓ · ↓ · ↓ ↓',
           vi: '2:08–2:48 · Đủ 48 phách cao trào! Điệu Bridge UG: ↓ · ↓ ↓ · ↓ · ↓ ↓',
@@ -697,6 +698,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'chorus-3',
         label: { en: 'Chorus 3', vi: 'Chorus 3' },
+        intensity: 0.74,
         styleNote: {
           en: '2:48–3:15 · Soft intimate drop, note Bm7 (2) → D (1) → C (3) finale run',
           vi: '2:48–3:15 · Hạ nhỏ lắng đọng, lướt Bm7 (2) → D (1) → C (3) rồi vào Outro',
@@ -1158,6 +1160,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'bridge',
         label: { en: 'Bridge', vi: 'Bridge' },
+        intensity: 1.12,
         styleNote: {
           en: '2:38–2:57 · UG Bridge: [C(3) → Em(3) → Am(6) → Fmaj7(12)] ×2',
           vi: '2:38–2:57 · Đúng Bridge UG: [C(3) → Em(3) → Am(6) → Fmaj7(12)] ×2',
@@ -1284,6 +1287,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'chorus-1',
         label: { en: 'Chorus 1', vi: 'Chorus 1' },
+        intensity: 0.78,
         styleNote: {
           en: '0:05–0:51 · N.C. pickup → [Cadd9 → E7 → Am → Dm7 → G] ×2 + Verse 1 breath',
           vi: '0:05–0:51 · Vào giọng N.C. → [Cadd9 → E7 → Am → Dm7 → G] ×2 rồi nghỉ vào Verse 1',
@@ -1335,6 +1339,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'chorus-2',
         label: { en: 'Chorus 2', vi: 'Chorus 2' },
+        intensity: 0.82,
         styleNote: {
           en: '1:44–2:14 · Main Chorus Pattern · Cadd9 → E7 → Am → Dm7 → G resolving onto C',
           vi: '1:44–2:14 · Quạt Chorus 12/8 · Cadd9 → E7 → Am → Dm7 → G rồi kết mở trên C',
@@ -1352,6 +1357,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'interlude',
         label: { en: 'Instrumental Break', vi: 'Đoạn chuyển Rock (Break)' },
+        intensity: 0.90,
         styleNote: {
           en: '2:14–2:58 · 6/8 Rock Pattern (>↓ ↓ ↓ >↓ ↓ ↓) · Clean electric build into full distortion',
           vi: '2:14–2:58 · Chuyển nhịp 6/8 Rock (>↓ ↓ ↓ >↓ ↓ ↓) · Guitar điện tăng tốc đẩy cao trào',
@@ -1382,6 +1388,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'verse-2',
         label: { en: 'Verse 2', vi: 'Verse 2' },
+        intensity: 1.08,
         styleNote: {
           en: '2:58–3:47 · Heavy 6/8 Rock · [C→E7→Am→F→Fm] ×2 then [C→E7→Am→F] ×2',
           vi: '2:58–3:47 · Quạt Rock 6/8 dồn lực · [C→E7→Am→F→Fm] ×2 rồi [C→E7→Am→F] ×2',
@@ -1415,6 +1422,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'bridge',
         label: { en: 'Bridge', vi: 'Bridge' },
+        intensity: 1.14,
         styleNote: {
           en: '3:47–4:15 · Double chord pace (1 chord/bar) · [C → E7 → Am → F] ×5',
           vi: '3:47–4:15 · Tăng tốc đổi hợp âm mỗi ô 6/8 · [C → E7 → Am → F] ×5',
@@ -1450,6 +1458,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'outro',
         label: { en: 'Outro', vi: 'Outro' },
+        intensity: 1.18,
         styleNote: {
           en: '4:15–4:54 · [C→E7→Am→F] ×5 roar + final C→E7→Am→F→Fm→C fuzz wall cutoff',
           vi: '4:15–4:54 · Cao trào bùng nổ [C→E7→Am→F] ×5 rồi chốt C→E7→Am→F→Fm→C ngắt gắt',
@@ -1639,6 +1648,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'bridge',
         label: { en: 'Bridge', vi: 'Bridge' },
+        intensity: 1.12,
         styleNote: {
           en: '2:14–2:45 · Urgent alternating G→B7 & Em→B7 climax + Em→C "You\'re alive" & 2:43 silent cut',
           vi: '2:14–2:45 · Cao trào dồn dập G→B7 & Em→B7, vỡ òa Em→C "You\'re alive" rồi ngắt lặng N.C.',
@@ -1671,6 +1681,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'chorus-3',
         label: { en: 'Final Chorus', vi: 'Điệp khúc cuối' },
+        intensity: 0.68,
         styleNote: {
           en: '2:45–3:30 · Hushed spacious ending resolving Cm → G ("And so am I") + studio room tail',
           vi: '2:45–3:30 · Hạ giọng nhẹ nhàng, chốt tròn Cm → G ("And so am I") rồi tắt dần',
@@ -2271,6 +2282,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'chorus-3',
         label: { en: 'Chorus 3', vi: 'Chorus 3' },
+        intensity: 0.76,
         styleNote: {
           en: '2:44–3:11 · Quiet pluck return: G(2)→Em(2)→C(4) ×2 then G→Em→C→G hooks',
           vi: '2:44–3:11 · Rút về rải nhẹ: G(2)→Em(2)→C(4) ×2 rồi sang điệp khúc kết',
@@ -5891,6 +5903,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'interlude',
         label: { en: 'Pre-Verse', vi: 'Pre-Verse' },
+        intensity: 0.96,
         styleNote: {
           en: '1:17–1:25 · Wordless "ohhhhh" hook riding 1 full Intro cycle before Verse 2',
           vi: '1:17–1:25 · Câu ngân "ohhhhh" chuyển mượt sang Verse 2',
@@ -6260,6 +6273,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'interlude',
         label: { en: 'Instrumental', vi: 'Instrumental' },
+        intensity: 0.98,
         styleNote: {
           en: '2:52–3:00 · Soaring G → C → G → C instrumental riff ("Oh yeah I swore")',
           vi: '2:52–3:00 · Đoạn dạo G → C → G → C rộn ràng sau câu I swore',
@@ -6509,6 +6523,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'interlude',
         label: { en: 'Instrumental', vi: 'Hòa tấu (Instrumental)' },
+        intensity: 1.08,
         styleNote: {
           en: '2:16–2:46 · 16-bar orchestral strings climax cycling D/C#→Bm and G→G/F# progressions',
           vi: '2:16–2:46 · Đoạn hòa tấu dàn dây 16 ô nhịp cao trào trước khi lắng xuống Bridge',
@@ -6539,6 +6554,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'bridge',
         label: { en: 'Bridge', vi: 'Bridge' },
+        intensity: 0.68,
         styleNote: {
           en: '2:46–3:07 · Stripped-back intimate piano breakdown ending with 1-bar N.C. breath before Finale',
           vi: '2:46–3:07 · Rút gọn còn piano & giọng hát thì thầm, kết bằng khoảng lặng N.C. trước điệp khúc cuối',
@@ -6567,6 +6583,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'chorus-3',
         label: { en: 'Final Chorus & Outro', vi: 'Final Chorus & Outro' },
+        intensity: 0.78,
         styleNote: {
           en: '3:07–3:45 · Tender finale blooming slowly then fading across long closing A arpeggio',
           vi: '3:07–3:45 · Điệp khúc cuối dâng cảm xúc rồi ngân tan dần trên hợp âm A cuối bài',
@@ -6771,6 +6788,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'interlude',
         label: { en: 'Refrain 2', vi: 'Refrain 2' },
+        intensity: 0.98,
         styleNote: {
           en: '3:06–3:23 · Extended "I\'m unraveled" build ending on F as Bridge enters',
           vi: '3:06–3:23 · Đoạn lặp "I\'m unraveled" mở rộng kết trên hợp âm F dẫn sang Bridge',
@@ -7039,6 +7057,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'chorus-3',
         label: { en: 'Final Chorus & Outro', vi: 'Final Chorus & Outro' },
+        intensity: 0.68,
         styleNote: {
           en: '2:38–3:13 · Fragile rubato tag ending on G → F# → Am → D → D7 resolving gently to G',
           vi: '2:38–3:13 · Kết bài chậm rãi sâu lắng qua G → F# → Am → D → D7 rồi thả êm về G',
@@ -7644,6 +7663,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'post-chorus',
         label: { en: 'Post-Chorus 1', vi: 'Post-Chorus 1' },
+        intensity: 0.94,
         styleNote: {
           en: '1:11–1:20 · Float across 2-bar C#maj7 then resolve gently via D#m7 → G#7',
           vi: '1:11–1:20 · Ngân êm 2 ô C#maj7 rồi kết vòng mượt bằng D#m7 → G#7',
@@ -7706,6 +7726,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'chorus-3',
         label: { en: 'Post-Chorus 2', vi: 'Post-Chorus 2' },
+        intensity: 0.92,
         styleNote: {
           en: '2:13–2:22 · Sets up the extended cosmic synth Outro',
           vi: '2:13–2:22 · Dẫn mượt sang đoạn Outro dài không gian cuối bài',
@@ -8211,6 +8232,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'verse-1',
         label: { en: 'Verse 1', vi: 'Verse 1 (Lời 1)' },
+        intensity: 0.78,
         styleNote: {
           en: 'Tight palm-mute / muted chuck ("×") on every "&" — punchy and compact, NOT open ballad strums!',
           vi: 'Quạt chặt gọn + bịt dây/palm-mute (×) dứt khoát ở mỗi phách "&" — giữ năng lượng nén, KHÔNG quạt bung như ballad!',
@@ -8279,6 +8301,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'interlude',
         label: { en: 'Post-Chorus Instrumental', vi: 'Đoạn Nhạc Giữa (Ooh...)' },
+        intensity: 1.04,
         styleNote: {
           en: 'Let open rock strums ride out the "Ooh" vocal hooks (D → Em → Bm → G) before pulling back for Verse 2',
           vi: 'Quạt thoáng giữ đà cao trào qua đoạn ngân "Ooh" (D → Em → Bm → G) trước khi thu gọn lại vào Verse 2',
@@ -8293,6 +8316,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'verse-2',
         label: { en: 'Verse 2', vi: 'Verse 2 (Lời 2)' },
+        intensity: 0.78,
         styleNote: {
           en: 'Drop back immediately to tight palm-mute / chuck ("×") groove to contrast cleanly with the next Chorus!',
           vi: 'Thu tay về ngay lập tức với nhịp quạt chặt palm-mute (×) để tạo lại độ tương phản cực mạnh trước điệp khúc 2!',
@@ -8361,6 +8385,7 @@ export const SONGS: SongDefinition[] = [
       {
         id: 'bridge',
         label: { en: 'Bridge & Rock Climax', vi: 'Bridge & Cao Trào Kết' },
+        intensity: 1.14,
         styleNote: {
           en: 'Biggest anthemic wall-of-sound! Drive 2-beat D-A-Em-G changes then 4-beat D-Em-Bm-G climax shouts',
           vi: 'Đỉnh cao trào mạnh mẽ nhất bài! Quạt dồn 2 phách D-A-Em-G rồi mở trọn 4 phách cho vòng D-Em-Bm-G gào cao trào',
