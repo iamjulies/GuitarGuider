@@ -59,7 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="rounded-full border border-[var(--border)] bg-[var(--bg-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold leading-none text-[var(--text-muted)]"
                 title="Build version"
               >
-                build45
+                build46
               </span>
             </div>
             <div className="hidden whitespace-nowrap text-[11px] font-medium text-[var(--text-muted)] lg:block">
