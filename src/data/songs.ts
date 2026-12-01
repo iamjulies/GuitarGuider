@@ -152,6 +152,13 @@ const STRUM_DROP_DEAD_MUTED_4_4: StrumBeat[] = [
   { action: 'D', ticks: 1, label: '&' },
 ];
 
+// UG ("stupid song (acoustic)" · Verse 1 / Chorus 1 Sparse 3-3-2 Pulse): 1(↓>) · 2&(↓) · 4(↓)
+const STRUM_STUPID_SPARSE_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 3, accent: true, label: '1' },
+  { action: 'D', ticks: 3, label: '2&' },
+  { action: 'D', ticks: 2, accent: true, label: '4' },
+];
+
 // UG ("begged" · 94 BPM Main Pattern): 1(↓) &(↑) 2(-) &(↑) · 3(↓) &(↑) 4(-) &(↑)
 const STRUM_BEGGED_MAIN_4_4: StrumBeat[] = [
   { action: 'D', ticks: 1, accent: true, label: '1' },
@@ -5974,6 +5981,239 @@ export const SONGS: SongDefinition[] = [
       'pre-chorus',
       'chorus-3',
       'outro',
+    ],
+  },
+
+  // =========================================================================
+  // 27. Olivia Rodrigo — stupid song (acoustic) (3:40 · G Major · No Capo · 4/4 · 128 BPM)
+  // =========================================================================
+  {
+    id: 'olivia-stupid-song',
+    title: 'stupid song (acoustic)',
+    artist: 'Olivia Rodrigo',
+    year: 2024,
+    vibeColor: '#0284c7',
+    difficulty: 1,
+    originalKey: 'G Major',
+    shapeKey: 'G Major (No Capo)',
+    capo: 0,
+    timeSignature: '4/4',
+    bpm: 128,
+    style: 'strumming',
+    patternName: {
+      en: 'Driving 8th Downstrokes · 128 BPM (↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓)',
+      vi: 'Quạt 8 nốt móc đơn xuống đều · 128 BPM (↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓)',
+    },
+    pattern: STRUM_DRIVERS_MAIN_4_4,
+    chordsUsed: ['G', 'C', 'D', 'Em', 'Am'],
+    description: {
+      en: 'Original Key: G Major (No Capo · 4/4 · 128 BPM). Complete 9-part 3:40 arrangement built around 5 beginner open chords (G, C, D, Em, Am): 3-3-2 sparse pulse in Verse 1 & Chorus 1 before all-downstroke 8th-note drive from Verse 2 onward.',
+      vi: 'Tông gốc Sol Trưởng (Không Capo · 4/4 · 128 BPM). Bản acoustic 9 phần dài 3:40 chỉ dùng 5 hợp âm mở cơ bản (G, C, D, Em, Am): giữ nhịp 3-3-2 gọn gàng ở Verse 1 & Chorus 1 rồi quạt đều 8 nốt móc đơn xuống từ Verse 2.',
+    },
+    artistNote: {
+      en: 'Notice the dramatic Verse 1/Chorus 1 sparse feel (1 ↓ · 2& ↓ · 4 ↓) versus the relentless driving 8th-note downstrokes kicking in after the N.C. Chorus 1 break!',
+      vi: 'Điểm đặc sắc nhất của bài là sự tương phản giữa nhịp 3-3-2 thưa gọn đầu bài với chuỗi quạt 8 nốt móc đơn dồn dập sau cú ngắt N.C. cuối điệp khúc 1!',
+    },
+    sections: [
+      {
+        id: 'intro',
+        label: { en: 'Intro', vi: 'Intro' },
+        styleNote: {
+          en: '0:00–0:15 · Sparse 3-3-2 pulse (G → C ×2, 2 bars per chord)',
+          vi: '0:00–0:15 · Giữ nhịp 3-3-2 êm ái mở đầu (G → C ×2, 2 ô nhịp mỗi hợp âm)',
+        },
+        patternOverride: STRUM_STUPID_SPARSE_4_4,
+        patternNameOverride: {
+          en: 'Sparse 3-3-2 Pulse (1↓ · 2&↓ · 4↓)',
+          vi: 'Nhịp 3-3-2 thưa thoáng (1↓ · 2&↓ · 4↓)',
+        },
+        measures: [
+          { chordId: 'G', beats: 8, lyricCue: '0:00 Intro G (2 bars)' },
+          { chordId: 'C', beats: 8, lyricCue: '0:03 Intro C (2 bars)' },
+          { chordId: 'G', beats: 8, lyricCue: '0:07 Intro G (2 bars)' },
+          { chordId: 'C', beats: 8, lyricCue: '0:11 Intro C → Verse 1 enters' },
+        ],
+      },
+      {
+        id: 'verse-1',
+        label: { en: 'Verse 1', vi: 'Verse 1' },
+        styleNote: {
+          en: '0:15–0:45 · Sparse 3-3-2 pulse (~127–128 BPM) · G(8) → C(8) → G(8) → C(4) → D(4) ×2',
+          vi: '0:15–0:45 · Quạt 3-3-2 giữ khoảng thở cho giọng hát · G(8) → C(8) → G(8) → C(4) → D(4) ×2',
+        },
+        patternOverride: STRUM_STUPID_SPARSE_4_4,
+        patternNameOverride: {
+          en: 'Sparse 3-3-2 Pulse (1↓ · 2&↓ · 4↓)',
+          vi: 'Nhịp 3-3-2 thưa thoáng (1↓ · 2&↓ · 4↓)',
+        },
+        measures: [
+          { chordId: 'G', beats: 8, lyricCue: "0:15 New York City's never looked so blue" },
+          { chordId: 'C', beats: 8, lyricCue: '0:18 My friends are smoking blunts in the bathroom' },
+          { chordId: 'G', beats: 8, lyricCue: '0:22 They say that honest love is a cage that...' },
+          { chordId: 'C', beats: 4, lyricCue: '0:26 ...makes you' },
+          { chordId: 'D', beats: 4, lyricCue: '0:28 feel free' },
+          { chordId: 'G', beats: 8, lyricCue: '0:30 And all the girls at this party are so cool' },
+          { chordId: 'C', beats: 8, lyricCue: "0:33 That's never been a thing that I could do" },
+          { chordId: 'G', beats: 8, lyricCue: "0:37 But I can't help but imagine what you say when you" },
+          { chordId: 'C', beats: 4, lyricCue: '0:41 speak of' },
+          { chordId: 'D', beats: 4, lyricCue: '0:43 me' },
+        ],
+      },
+      {
+        id: 'chorus-1',
+        label: { en: 'Chorus 1', vi: 'Chorus 1' },
+        styleNote: {
+          en: '0:45–1:18 · Enjambed 2-bar chords Em → C → Am → D → G → C → Am → D → N.C. stop → G drive!',
+          vi: '0:45–1:18 · Giữ 2 ô nhịp mỗi hợp âm, ngắt N.C. cuối điệp khúc rồi vào G quạt 8 móc đơn!',
+        },
+        patternOverride: STRUM_STUPID_SPARSE_4_4,
+        patternNameOverride: {
+          en: 'Sparse 3-3-2 Chorus Pulse (1↓ · 2&↓ · 4↓)',
+          vi: 'Nhịp 3-3-2 điệp khúc (1↓ · 2&↓ · 4↓)',
+        },
+        measures: [
+          { chordId: 'Em', beats: 8, lyricCue: "0:45 You're a spark in the dark and my clothes all caught" },
+          { chordId: 'C', beats: 8, lyricCue: '0:48 aflame / You should feel how I feel when somebody says your' },
+          { chordId: 'Am', beats: 8, lyricCue: "0:52 name / I'm a car speeding down the boulevard without a" },
+          { chordId: 'D', beats: 8, lyricCue: '0:56 brake / And I want you more than any stupid song could ever' },
+          { chordId: 'G', beats: 8, lyricCue: "1:00 say / I'm a heart made of wax and I'm melting in the" },
+          { chordId: 'C', beats: 8, lyricCue: "1:03 sun / I'm a thread on your shirt that is coming" },
+          { chordId: 'Am', beats: 8, lyricCue: '1:07 undone / I feel right, I feel wrong, I feel totally in-' },
+          { chordId: 'D', beats: 4, lyricCue: '1:11 -sane / And I want you more than' },
+          { chordId: 'N.C.', beats: 4, lyricCue: '1:13 N.C.! any stupid song could ever...' },
+          { chordId: 'G', beats: 8, lyricCue: '1:15 ...say (8th-note driving strums kick in!)' },
+        ],
+      },
+      {
+        id: 'verse-2',
+        label: { en: 'Verse 2', vi: 'Verse 2' },
+        styleNote: {
+          en: '1:18–1:48 · Steady 8th-note downstrokes (G → C ×4)',
+          vi: '1:18–1:48 · Chuyển hẳn sang quạt đều 8 nốt móc đơn xuống (G → C ×4)',
+        },
+        measures: [
+          { chordId: 'G', beats: 8, lyricCue: '1:18 Walking through the park with my head high' },
+          { chordId: 'C', beats: 8, lyricCue: '1:22 Past all the college girls and the drunk guys' },
+          { chordId: 'G', beats: 8, lyricCue: "1:26 And if there is a god, he's the bond that's between us" },
+          { chordId: 'C', beats: 8, lyricCue: '1:30 two' },
+          { chordId: 'G', beats: 8, lyricCue: '1:33 Seven nights alone and a skipped meal' },
+          { chordId: 'C', beats: 8, lyricCue: "1:37 I'm sleeping in my dress and my high heels" },
+          { chordId: 'G', beats: 8, lyricCue: "1:41 And I'm too shy to say what I see when I dream of" },
+          { chordId: 'C', beats: 8, lyricCue: '1:45 you (When I dream of you)' },
+        ],
+      },
+      {
+        id: 'chorus-2',
+        label: { en: 'Chorus 2', vi: 'Chorus 2' },
+        styleNote: {
+          en: '1:48–2:22 · Full 8th-note drive through Chorus 2, ending on rapid G → C → G → C turnaround',
+          vi: '1:48–2:22 · Quạt mạnh cả Chorus 2 rồi nối bằng câu G → C → G → C sang Bridge',
+        },
+        measures: [
+          { chordId: 'Em', beats: 8, lyricCue: "1:48 You're a spark in the dark and my clothes all caught" },
+          { chordId: 'C', beats: 8, lyricCue: '1:52 aflame / You should feel how I feel when somebody says your' },
+          { chordId: 'Am', beats: 8, lyricCue: "1:56 name / I'm a car speeding down the boulevard without a" },
+          { chordId: 'D', beats: 8, lyricCue: '2:00 brake / And I want you more than any stupid song could ever' },
+          { chordId: 'G', beats: 8, lyricCue: "2:03 say / I'm a heart made of wax and I'm melting in the" },
+          { chordId: 'C', beats: 8, lyricCue: "2:07 sun / I'm a thread on your shirt that is coming" },
+          { chordId: 'Am', beats: 8, lyricCue: '2:11 undone / I feel right, I feel wrong, I feel totally in-' },
+          { chordId: 'D', beats: 4, lyricCue: '2:15 -sane / And I want you more than' },
+          { chordId: 'N.C.', beats: 4, lyricCue: '2:16 N.C.! any stupid song could ever...' },
+          { chordId: 'G', beats: 2, lyricCue: '2:18 ...say (G)' },
+          { chordId: 'C', beats: 2, lyricCue: '2:19 C' },
+          { chordId: 'G', beats: 2, lyricCue: '2:20 G' },
+          { chordId: 'C', beats: 2, lyricCue: '2:21 C → Bridge' },
+        ],
+      },
+      {
+        id: 'bridge',
+        label: { en: 'Bridge', vi: 'Bridge' },
+        styleNote: {
+          en: '2:22–2:52 · Rising intensity across C → G/D → C → Am → D ("hand on my heart, I swore")',
+          vi: '2:22–2:52 · Cao trào Bridge qua C → G/D → C → Am → D',
+        },
+        measures: [
+          { chordId: 'C', beats: 4, lyricCue: '2:22 Every night like the one before' },
+          { chordId: 'C', beats: 4, lyricCue: '2:24 Dream of you from like 1 to 4' },
+          { chordId: 'C', beats: 4, lyricCue: '2:26 Positively and truly sure' },
+          { chordId: 'G', beats: 2, lyricCue: "2:28 Nobody's wanted" },
+          { chordId: 'D', beats: 2, lyricCue: '2:29 somebody more' },
+          { chordId: 'C', beats: 4, lyricCue: "2:30 It's a thing that I can't ignore" },
+          { chordId: 'C', beats: 4, lyricCue: "2:31 Tell your friends that you're mine, I'm yours" },
+          { chordId: 'C', beats: 8, lyricCue: '2:33 With a hand on my heart, I swore...' },
+          { chordId: 'G', beats: 4, lyricCue: "2:37 Nobody's wanted" },
+          { chordId: 'D', beats: 4, lyricCue: '2:39 somebody more' },
+          { chordId: 'Am', beats: 4, lyricCue: "2:41 It's a thing that I can't ignore" },
+          { chordId: 'Am', beats: 4, lyricCue: "2:43 Tell your friends that you're mine, I'm yours" },
+          { chordId: 'C', beats: 8, lyricCue: '2:45 With a hand on my heart, I swore' },
+          { chordId: 'D', beats: 8, lyricCue: '2:48 I swore... Oh yeah, I swore!' },
+        ],
+      },
+      {
+        id: 'interlude',
+        label: { en: 'Instrumental', vi: 'Instrumental' },
+        styleNote: {
+          en: '2:52–3:00 · Soaring G → C → G → C instrumental riff ("Oh yeah I swore")',
+          vi: '2:52–3:00 · Đoạn dạo G → C → G → C rộn ràng sau câu I swore',
+        },
+        measures: [
+          { chordId: 'G', beats: 2, lyricCue: '2:52 Oh yeah, I swore...' },
+          { chordId: 'C', beats: 2, lyricCue: '2:53 C' },
+          { chordId: 'G', beats: 2, lyricCue: '2:54 G' },
+          { chordId: 'C', beats: 2, lyricCue: '2:55 C' },
+          { chordId: 'G', beats: 2, lyricCue: '2:56 G' },
+          { chordId: 'C', beats: 2, lyricCue: '2:57 C' },
+          { chordId: 'G', beats: 2, lyricCue: '2:58 G' },
+          { chordId: 'C', beats: 2, lyricCue: '2:59 C' },
+        ],
+      },
+      {
+        id: 'pre-chorus',
+        label: { en: 'Break / Pre-Chorus', vi: 'Đoạn chuyển / Pre-Chorus' },
+        styleNote: {
+          en: '3:00–3:07 · "Ohhh!" instrumental lift leading to Final Chorus (UG tab adds optional "I\'m going crazy / mad" lyric here)',
+          vi: '3:00–3:07 · Đoạn ngân "Ohhh!" dồn lực vào Final Chorus (tab gốc có thể hát thêm câu I\'m going crazy)',
+        },
+        measures: [
+          { chordId: 'G', beats: 2, lyricCue: '3:00 Ohhh... (G)' },
+          { chordId: 'C', beats: 2, lyricCue: '3:00 C' },
+          { chordId: 'G', beats: 2, lyricCue: '3:01 G' },
+          { chordId: 'C', beats: 2, lyricCue: '3:02 C' },
+          { chordId: 'G', beats: 2, lyricCue: '3:03 G' },
+          { chordId: 'C', beats: 2, lyricCue: '3:04 C' },
+          { chordId: 'D', beats: 4, lyricCue: '3:05 D → Final Chorus!' },
+        ],
+      },
+      {
+        id: 'chorus-3',
+        label: { en: 'Final Chorus', vi: 'Final Chorus' },
+        styleNote: {
+          en: '3:07–3:40 · Full climatic Finale! Flows straight through "could ever say" onto warm final G ring',
+          vi: '3:07–3:40 · Điệp khúc cuối bùng nổ trọn vẹn, ngân nhẹ về hợp âm G kết bài',
+        },
+        measures: [
+          { chordId: 'Em', beats: 8, lyricCue: "3:07 You're a spark in the dark and my clothes all caught" },
+          { chordId: 'C', beats: 8, lyricCue: '3:11 aflame / You should feel how I feel when somebody says your' },
+          { chordId: 'Am', beats: 8, lyricCue: "3:15 name / I'm a car speeding down the boulevard without a" },
+          { chordId: 'D', beats: 8, lyricCue: '3:18 brake / And I want you more than any stupid song could ever' },
+          { chordId: 'G', beats: 8, lyricCue: "3:22 say / I'm a heart made of wax and I'm melting in the" },
+          { chordId: 'C', beats: 8, lyricCue: "3:26 sun / I'm a thread on your shirt that is coming" },
+          { chordId: 'Am', beats: 8, lyricCue: '3:30 undone / I feel right, I feel wrong, I feel totally in-' },
+          { chordId: 'D', beats: 8, lyricCue: '3:33 -sane / And I want you more than any stupid song could ever' },
+          { chordId: 'G', beats: 6, lyricCue: '3:37 ...say (warm final G ring & fade)' },
+        ],
+      },
+    ],
+    fullSongOrder: [
+      'intro',
+      'verse-1',
+      'chorus-1',
+      'verse-2',
+      'chorus-2',
+      'bridge',
+      'interlude',
+      'pre-chorus',
+      'chorus-3',
     ],
   },
 ];
