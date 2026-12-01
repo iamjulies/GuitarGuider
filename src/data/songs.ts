@@ -188,6 +188,18 @@ const STRUM_DRIVE_4_4: StrumBeat[] = [
   { action: 'D', ticks: 2, label: '4' },
 ];
 
+// UG ("Kill Bill" · 89 BPM Swung R&B Shuffle): 1(↓>) &(↓) 2(↓) &(↑) · 3(↓>) &(↓) 4(↓) &(↑)
+const STRUM_KILL_BILL_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 1, accent: true, label: '1' },
+  { action: 'D', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, label: '2' },
+  { action: 'U', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, accent: true, label: '3' },
+  { action: 'D', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, label: '4' },
+  { action: 'U', ticks: 1, label: '&' },
+];
+
 // UG ("begged" · 94 BPM Main Pattern): 1(↓) &(↑) 2(-) &(↑) · 3(↓) &(↑) 4(-) &(↑)
 const STRUM_BEGGED_MAIN_4_4: StrumBeat[] = [
   { action: 'D', ticks: 1, accent: true, label: '1' },
@@ -7679,6 +7691,195 @@ export const SONGS: SongDefinition[] = [
       'chorus-2',
       'chorus-3',
       'outro',
+    ],
+  },
+  {
+    id: 'sza-kill-bill',
+    title: 'Kill Bill',
+    artist: 'SZA',
+    album: 'SOS',
+    year: 2022,
+    vibeColor: '#ef4444',
+    difficulty: 1,
+    originalKey: 'Ab Major',
+    shapeKey: 'G Major / A Minor (Capo 1)',
+    capo: 1,
+    timeSignature: '4/4',
+    bpm: 89,
+    style: 'strumming',
+    patternName: {
+      en: 'Swung R&B Shuffle (1 & 2 & · 3 & 4 &)',
+      vi: 'Rải nhịp R&B Lơi (1 & 2 & · 3 & 4 &)',
+    },
+    pattern: STRUM_KILL_BILL_4_4,
+    chordsUsed: ['Am', 'D', 'G', 'E'],
+    description: {
+      en: 'Laid-back 89 BPM R&B shuffle loop over Am - D - G - E (Capo 1, sounding Bbm - Eb - Ab - F) with crisp N.C. vocal breaks before the final chorus and outro.',
+      vi: 'Vòng hòa âm R&B nhịp lơi 89 BPM trên Am - D - G - E (Capo 1, vang Bbm - Eb - Ab - F) với hai đoạn ngắt N.C. điểm nhấn trước điệp khúc cuối và outro.',
+    },
+    artistNote: {
+      en: 'Keep the 4-bar Am - D - G - E pocket steady at 89 BPM (one bar per chord). Drop completely to N.C. on bar 8 of the Bridge ("I\'ll kill your ex tonight") and the final line ("Rather be in hell than alone") before letting the last Am chord ring out.',
+      vi: 'Giữ chắc vòng 4 ô nhịp Am - D - G - E ở tốc độ 89 BPM (mỗi hợp âm đúng 1 ô nhịp 4 phách). Ngắt hẳn tiếng đàn ở ô thứ 8 phần Bridge và câu chốt trước khi để hợp âm Am cuối ngân nhẹ dần.',
+    },
+    sections: [
+      {
+        id: 'intro',
+        label: { en: 'Intro', vi: 'Intro (Mở đầu)' },
+        styleNote: {
+          en: '4-bar instrumental pocket on Rhodes & bass',
+          vi: '4 ô nhịp mở đầu đệm lơi theo Rhodes & bass',
+        },
+        measures: [
+          { chordId: 'Am', beats: 4, lyricCue: '0:00 Intro · Am groove (Rhodes & bass)' },
+          { chordId: 'D', beats: 4, lyricCue: '0:02 D' },
+          { chordId: 'G', beats: 4, lyricCue: '0:05 G' },
+          { chordId: 'E', beats: 4, lyricCue: '0:08 E (Pickup: "I\'m still a fan even though...")' },
+        ],
+      },
+      {
+        id: 'verse-1',
+        label: { en: 'Verse 1', vi: 'Verse 1 (Lời 1)' },
+        styleNote: {
+          en: 'Keep pocket relaxed with soft eighth-note swing',
+          vi: 'Quạt nhẹ tay giữ nhịp lơi đều cho giọng hát',
+        },
+        measures: [
+          { chordId: 'Am', beats: 4, lyricCue: '0:10 Verse 1 · ...was salty, hate to see you with some other broad' },
+          { chordId: 'D', beats: 4, lyricCue: '0:13 Know you happy, hate to see you happy if I\'m not the one driving' },
+          { chordId: 'G', beats: 4, lyricCue: '0:16 I\'m so mature, I\'m so mature, I\'m so mature' },
+          { chordId: 'E', beats: 4, lyricCue: '0:18 I got me a therapist to tell me there\'s other men' },
+        ],
+      },
+      {
+        id: 'pre-chorus-1',
+        label: { en: 'Pre-Chorus 1', vi: 'Pre-Chorus 1 (Tiền điệp khúc 1)' },
+        styleNote: {
+          en: 'Hold smooth chord changes leading into Chorus 1',
+          vi: 'Chuyển hợp âm mượt dẫn vào điệp khúc',
+        },
+        measures: [
+          { chordId: 'Am', beats: 4, lyricCue: '0:21 Pre-Chorus · I don\'t want none, I just want you' },
+          { chordId: 'D', beats: 4, lyricCue: '0:24 If I can\'t have you, no one should' },
+          { chordId: 'G', beats: 4, lyricCue: '0:26 I might...' },
+          { chordId: 'E', beats: 4, lyricCue: '0:29 I might kill my ex' },
+        ],
+      },
+      {
+        id: 'chorus-1',
+        label: { en: 'Chorus 1', vi: 'Chorus 1 (Điệp khúc 1)' },
+        styleNote: {
+          en: 'Full groove: lean into beats 1 and 3 on every bar',
+          vi: 'Vào đầy nhịp: nhấn rõ phách 1 và 3 mỗi ô nhịp',
+        },
+        measures: [
+          { chordId: 'Am', beats: 4, lyricCue: '0:32 Chorus 1 · I might kill my ex' },
+          { chordId: 'D', beats: 4, lyricCue: '0:35 Not the best idea' },
+          { chordId: 'G', beats: 4, lyricCue: '0:37 His new girlfriend\'s next' },
+          { chordId: 'E', beats: 4, lyricCue: '0:40 How\'d I get here?' },
+          { chordId: 'Am', beats: 4, lyricCue: '0:43 I might kill my ex' },
+          { chordId: 'D', beats: 4, lyricCue: '0:45 I still love him, though' },
+          { chordId: 'G', beats: 4, lyricCue: '0:48 Rather be in jail' },
+          { chordId: 'E', beats: 4, lyricCue: '0:51 Than alone' },
+        ],
+      },
+      {
+        id: 'verse-2',
+        label: { en: 'Verse 2', vi: 'Verse 2 (Lời 2)' },
+        styleNote: {
+          en: 'Double-cycle Verse 2 with conversational storytelling',
+          vi: 'Verse 2 lặp hai vòng giữ tiết tấu ổn định',
+        },
+        measures: [
+          { chordId: 'Am', beats: 4, lyricCue: '0:53 Verse 2 · I get the sense that it\'s a lost cause' },
+          { chordId: 'D', beats: 4, lyricCue: '0:56 I get the sense that you might really love her' },
+          { chordId: 'G', beats: 4, lyricCue: '0:59 This text ain\'t evidence, I tried to ration with you' },
+          { chordId: 'E', beats: 4, lyricCue: '1:02 No murders or crimes of passion, but damn, you was out of reach' },
+          { chordId: 'Am', beats: 4, lyricCue: '1:04 You was at the farmer\'s market with your perfect peach' },
+          { chordId: 'D', beats: 4, lyricCue: '1:07 Now I\'m in the basement, planning home invasion' },
+          { chordId: 'G', beats: 4, lyricCue: '1:10 Now you laying face-down, got me singing over a beat' },
+          { chordId: 'E', beats: 4, lyricCue: '1:12 I\'m so mature, I\'m so mature, I\'m so mature' },
+        ],
+      },
+      {
+        id: 'pre-chorus-2',
+        label: { en: 'Pre-Chorus 2', vi: 'Pre-Chorus 2 (Tiền điệp khúc 2)' },
+        styleNote: {
+          en: 'Tighten strumming dynamics before Chorus 2',
+          vi: 'Siết gọn lực tay trước khi bùng vào Chorus 2',
+        },
+        measures: [
+          { chordId: 'Am', beats: 4, lyricCue: '1:15 Pre-Chorus 2 · I got me a therapist to tell me there\'s other men' },
+          { chordId: 'D', beats: 4, lyricCue: '1:18 I don\'t want none, I just want you' },
+          { chordId: 'G', beats: 4, lyricCue: '1:20 If I can\'t have you, no one will' },
+          { chordId: 'E', beats: 4, lyricCue: '1:23 I might...' },
+        ],
+      },
+      {
+        id: 'chorus-2',
+        label: { en: 'Chorus 2', vi: 'Chorus 2 (Điệp khúc 2)' },
+        styleNote: {
+          en: 'Carry full hook energy through the 8-bar chorus',
+          vi: 'Giữ năng lượng đều qua cả 8 ô điệp khúc',
+        },
+        measures: [
+          { chordId: 'Am', beats: 4, lyricCue: '1:26 Chorus 2 · I might kill my ex' },
+          { chordId: 'D', beats: 4, lyricCue: '1:28 Not the best idea' },
+          { chordId: 'G', beats: 4, lyricCue: '1:31 His new girlfriend\'s next' },
+          { chordId: 'E', beats: 4, lyricCue: '1:34 How\'d I get here?' },
+          { chordId: 'Am', beats: 4, lyricCue: '1:37 I might kill my ex' },
+          { chordId: 'D', beats: 4, lyricCue: '1:39 I still love him, though' },
+          { chordId: 'G', beats: 4, lyricCue: '1:42 Rather be in jail' },
+          { chordId: 'E', beats: 4, lyricCue: '1:45 Than alone' },
+        ],
+      },
+      {
+        id: 'bridge',
+        label: { en: 'Bridge', vi: 'Bridge (Đoạn chuyển)' },
+        styleNote: {
+          en: 'Stop completely on bar 8 (N.C.) for the spoken line',
+          vi: 'Ngắt hoàn toàn ở ô thứ 8 (N.C.) cho câu nói điểm nhấn',
+        },
+        measures: [
+          { chordId: 'Am', beats: 4, lyricCue: '1:47 Bridge · I did it all for love (love)' },
+          { chordId: 'D', beats: 4, lyricCue: '1:50 I did it all on no drugs (drugs)' },
+          { chordId: 'G', beats: 4, lyricCue: '1:53 I did all of this sober' },
+          { chordId: 'E', beats: 4, lyricCue: '1:55 Don\'t you know I did it all for us? (Oh)' },
+          { chordId: 'Am', beats: 4, lyricCue: '1:58 I did it all for love (love)' },
+          { chordId: 'D', beats: 4, lyricCue: '2:01 I did it all on no drugs (drugs)' },
+          { chordId: 'G', beats: 4, lyricCue: '2:04 I did all of this sober' },
+          { chordId: 'N.C.', beats: 4, lyricCue: '2:06 Don\'t you know I did it all for us? (I\'ll kill your ex tonight)' },
+        ],
+      },
+      {
+        id: 'chorus-3',
+        label: { en: 'Final Chorus & Outro', vi: 'Điệp khúc cuối & Outro' },
+        styleNote: {
+          en: 'Drop out on "Rather be in hell than alone" (N.C.), then let Am fade out',
+          vi: 'Ngắt tiếng ở câu "Rather be in hell than alone" (N.C.), rồi rải nhẹ Am fade out',
+        },
+        measures: [
+          { chordId: 'Am', beats: 4, lyricCue: '2:09 Final Chorus · Oh, I just killed my ex (my ex)' },
+          { chordId: 'D', beats: 4, lyricCue: '2:12 Not the best idea (idea)' },
+          { chordId: 'G', beats: 4, lyricCue: '2:14 Killed his girlfriend next' },
+          { chordId: 'E', beats: 4, lyricCue: '2:17 How\'d I get here?' },
+          { chordId: 'Am', beats: 4, lyricCue: '2:20 I just killed my ex' },
+          { chordId: 'D', beats: 4, lyricCue: '2:22 I still love him, though' },
+          { chordId: 'G', beats: 4, lyricCue: '2:25 Rather be in hell...' },
+          { chordId: 'N.C.', beats: 4, lyricCue: '2:28 Rather be in hell than alone' },
+          { chordId: 'Am', beats: 6, lyricCue: '2:31 Soft Rhodes outro fade' },
+        ],
+      },
+    ],
+    fullSongOrder: [
+      'intro',
+      'verse-1',
+      'pre-chorus-1',
+      'chorus-1',
+      'verse-2',
+      'pre-chorus-2',
+      'chorus-2',
+      'bridge',
+      'chorus-3',
     ],
   },
 ];
