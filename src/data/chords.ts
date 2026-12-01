@@ -811,6 +811,69 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Thế mở cực mượt (0-2-1-1-0-0): bấm dây 4 & 3 ở ngăn 1 bằng ngón 1 & 2, ngón 3 ở dây 5 ngăn 2 rồi quạt nhẹ cả 6 dây.',
     },
   },
+  'C#maj7sus2': {
+    id: 'C#maj7sus2',
+    name: 'C#maj7sus2',
+    fullName: { en: 'C# Major 7 Sus 2 (4th-Fret Neo-Soul)', vi: 'Đô# Trưởng 7 Sus 2 (Chặn ngăn 4)' },
+    difficulty: 'intermediate',
+    frets: [-1, 4, 6, 5, 4, 4],
+    fingers: [0, 1, 3, 2, 1, 1],
+    barre: { fret: 4, fromString: 5, toString: 1 },
+    pitchClasses: [1, 8, 0, 3], // C#, G#, C, D#
+    rootPc: 1,
+    vibeTag: { en: 'Cosmic Shimmer · SZA "Saturn"', vi: 'Lấp lánh Neo-Soul · SZA "Saturn"' },
+    tip: {
+      en: 'Exact 4th-fret shape (x-4-6-5-4-4): barre fret 4 across strings 5–1 with index (1) and fret strings 4 & 3 with fingers 3 & 2 — pairs effortlessly out of C#maj7!',
+      vi: 'Thế chặn ngăn 4 chuẩn tab (x-4-6-5-4-4): ngón trỏ chặn ngăn 4 (dây 5–1), ngón 3 & 2 bấm dây 4 ngăn 6 & dây 3 ngăn 5 — nối cực mượt từ C#maj7!',
+    },
+  },
+  'D#m7': {
+    id: 'D#m7',
+    name: 'D#m7',
+    fullName: { en: 'D# Minor 7 (Compact 4-String)', vi: 'Rê# Thứ 7 (Thế gọn 4 dây)' },
+    difficulty: 'easy',
+    frets: [-1, -1, 1, 3, 2, 2],
+    fingers: [0, 0, 1, 4, 2, 3],
+    pitchClasses: [3, 6, 10, 1], // D#, F#, A#, C#
+    rootPc: 3,
+    vibeTag: { en: 'Smooth R&B · SZA "Saturn"', vi: 'Êm ái R&B · SZA "Saturn"' },
+    tip: {
+      en: 'Exact UG voicing (x-x-1-3-2-2): finger 1 on string 4 fret 1, finger 4 on string 3 fret 3, fingers 2 & 3 on fret 2 — avoid strumming the top two low strings.',
+      vi: 'Thế 4 dây gọn chuẩn tab (x-x-1-3-2-2): ngón 1 ở dây 4 ngăn 1, ngón út ở dây 3 ngăn 3, ngón 2 & 3 ở ngăn 2 — tránh quạt 2 dây trầm trên cùng.',
+    },
+  },
+  'A#m7': {
+    id: 'A#m7',
+    name: 'A#m7',
+    fullName: { en: 'A# Minor 7 (1st-Fret Barre)', vi: 'La# Thứ 7 (Chặn ngăn 1)' },
+    difficulty: 'intermediate',
+    frets: [-1, 1, 3, 1, 2, 1],
+    fingers: [0, 1, 3, 1, 2, 1],
+    barre: { fret: 1, fromString: 5, toString: 1 },
+    pitchClasses: [10, 1, 5, 8], // A#, C#, F, G#
+    rootPc: 10,
+    vibeTag: { en: 'Warm R&B Bridge · "Saturn"', vi: 'Chuyển hợp âm R&B · "Saturn"' },
+    tip: {
+      en: 'Exact A-minor 7th barre shifted up 1 fret (x-1-3-1-2-1): identical grip to Bm7 moved down 1 fret to fret 1!',
+      vi: 'Chính là thế Bm7 lùi về ngăn 1 (x-1-3-1-2-1)! Giữ nguyên khuôn ngón quen thuộc và tì nhẹ cạnh ngón trỏ ở ngăn 1.',
+    },
+  },
+  'G#7': {
+    id: 'G#7',
+    name: 'G#7',
+    fullName: { en: 'G# Dominant 7 (4th-Fret Barre)', vi: 'Sol# 7 (Chặn ngăn 4)' },
+    difficulty: 'intermediate',
+    frets: [4, 6, 4, 5, 4, 4],
+    fingers: [1, 3, 1, 2, 1, 1],
+    barre: { fret: 4, fromString: 6, toString: 1 },
+    pitchClasses: [8, 0, 3, 6], // G#, C, D#, F#
+    rootPc: 8,
+    vibeTag: { en: 'Soul Turnaround · SZA "Saturn"', vi: 'Tạo đà Neo-Soul · SZA "Saturn"' },
+    tip: {
+      en: 'Fret-4 E7 barre shape (4-6-4-5-4-4): keeps your index anchored right at fret 4 alongside C#maj7 and C#maj7sus2!',
+      vi: 'Thế E7 dịch lên ngăn 4 (4-6-4-5-4-4): tận dụng ngay vị trí ngón trỏ ngăn 4 cùng cụm với C#maj7 và C#maj7sus2!',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -826,6 +889,7 @@ export const CHORD_ORDER = [
   'Am',
   'Am7',
   'Am7b5',
+  'A#m7',
   'A',
   'Asus2',
   'Amaj7',
@@ -836,6 +900,7 @@ export const CHORD_ORDER = [
   'D7',
   'Dmaj7',
   'D/C#',
+  'D#m7',
   'F',
   'F#',
   'Fmaj7',
@@ -845,6 +910,7 @@ export const CHORD_ORDER = [
   'E',
   'Emaj7',
   'Esus4',
+  'G#7',
   'E7',
   'B',
   'Bdim',
@@ -853,6 +919,7 @@ export const CHORD_ORDER = [
   'G#m',
   'F#maj7',
   'C#maj7',
+  'C#maj7sus2',
   'Dm',
   'Dm7',
   'Bm',
