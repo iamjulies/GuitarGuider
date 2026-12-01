@@ -26,6 +26,7 @@ import {
   ChordDefinition,
   Language,
   SongDefinition,
+  SongSection,
   SongSectionId,
   StrumBeat,
   ThemeMode,
@@ -88,6 +89,61 @@ function expandPattern(pattern: StrumBeat[]): { events: ExpandedPatternEvent[]; 
   const result = { events, totalTicks: Math.max(1, cursor) };
   expandedPatternCache.set(pattern, result);
   return result;
+}
+
+const clampVelocity = (v: number): number => Math.min(0.95, Math.max(0.25, v));
+
+/**
+ * Returns the section dynamics multiplier (~0.52..1.14) from explicit `section.intensity`
+ * or defaults derived from section role, smoothly fading out across the final outro measures.
+ */
+function getSectionIntensity(
+  section: SongSection,
+  measureIdx: number,
+  totalMeasures: number
+): number {
+  if (typeof section.intensity === 'number' && Number.isFinite(section.intensity)) {
+    return Math.min(1.3, Math.max(0.3, section.intensity));
+  }
+
+  const id = section.id;
+  if (id === 'intro' || id === 'interlude') return 0.72;
+  if (id.startsWith('pre-chorus')) return 0.92;
+  if (id.startsWith('verse')) return 0.82;
+  if (id === 'chorus-3') return 1.14;
+  if (id.startsWith('chorus') || id === 'post-chorus') return 1.08;
+  if (id === 'bridge') return 1.04;
+  if (id === 'outro') {
+    if (totalMeasures <= 1) return 0.62;
+    const fadeWindow = Math.min(4, totalMeasures);
+    const fadeStart = Math.max(0, totalMeasures - fadeWindow);
+    if (measureIdx < fadeStart) return 0.70;
+    const progress = fadeWindow <= 1 ? 1 : (measureIdx - fadeStart) / (fadeWindow - 1);
+    return 0.70 - progress * 0.18;
+  }
+  return 0.88;
+}
+
+function getSectionDynamicsMeta(intensity: number): {
+  label: { en: string; vi: string };
+  badgeClass: string;
+} {
+  if (intensity < 0.76) {
+    return {
+      label: { en: 'Soft', vi: 'Nhẹ êm' },
+      badgeClass: 'border-sky-500/35 bg-sky-500/12 text-sky-500',
+    };
+  }
+  if (intensity < 0.96) {
+    return {
+      label: { en: 'Medium', vi: 'Vừa phải' },
+      badgeClass: 'border-emerald-500/35 bg-emerald-500/12 text-emerald-500',
+    };
+  }
+  return {
+    label: { en: 'Strong', vi: 'Mạnh' },
+    badgeClass: 'border-amber-500/40 bg-amber-500/15 text-amber-500',
+  };
 }
 
 function getChordPositionStats(chord: ChordDefinition): { meanFret: number; minFret: number } {
@@ -403,6 +459,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const currentMeasure = activeSection.measures[safeMeasureIdx];
   const isNoChord = currentMeasure.chordId === 'N.C.';
   const currentChord = isNoChord ? null : CHORDS[currentMeasure.chordId] ?? CHORDS.G;
+  const sectionIntensity = useMemo(
+    () => getSectionIntensity(activeSection, safeMeasureIdx, activeSection.measures.length),
+    [activeSection, safeMeasureIdx]
+  );
+  const dynamicsMeta = useMemo(
+    () => getSectionDynamicsMeta(sectionIntensity),
+    [sectionIntensity]
+  );
 
   // Real duration of current chord in eighth-note ticks!
   // 6/8 stores eighth-note counts directly (e.g. 3, 6, 12); 4/4 & 3/4 store quarter-note beats (e.g. 1, 2, 3, 4, 6, 8 -> *2 ticks)
@@ -606,7 +670,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           currentChord,
           forcedStringIdx,
           song.capo,
-          0.8,
+          clampVelocity(0.8 * sectionIntensity),
           sustainSec
         );
         if (actual >= 0) triggerPluckVisual(actual);
@@ -619,17 +683,24 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           currentChord,
           targetString,
           song.capo,
-          0.82,
+          clampVelocity(0.82 * sectionIntensity),
           sustainSec
         );
         if (actual >= 0) triggerPluckVisual(actual);
       } else if (currEvent?.action === 'X' && !forcedDirection) {
-        acousticAudio.strumChuck(undefined, 0.58);
+        acousticAudio.strumChuck(undefined, clampVelocity(0.58 * sectionIntensity));
         triggerPluckBatch([2, 3, 4, 5]);
       } else {
         const dir: 'D' | 'U' =
           forcedDirection ?? (currEvent && currEvent.action === 'U' ? 'U' : 'D');
-        const struck = acousticAudio.strumChord(currentChord, song.capo, dir, 0.82, undefined, sustainSec);
+        const struck = acousticAudio.strumChord(
+          currentChord,
+          song.capo,
+          dir,
+          clampVelocity(0.82 * sectionIntensity),
+          undefined,
+          sustainSec
+        );
         triggerPluckBatch(struck);
       }
 
@@ -662,6 +733,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       currentChord,
       song.capo,
       song.style,
+      sectionIntensity,
       isPlaying,
       orderIdx,
       safeMeasureIdx,
@@ -888,29 +960,38 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           }
         }
 
-        // Hardware-timed acoustic guitar strum / pluck / chuck
+        // Hardware-timed acoustic guitar strum / pluck / chuck scaled by section dynamics
         let visualStrings: number[] = [];
         const startingEvent = curEvents.find((ev) => ev.startTick === curLocalPatternTick);
         if (cfg.guideAudioOn && curChord && startingEvent && startingEvent.action !== '-') {
+          const curIntensity = getSectionIntensity(
+            curSection,
+            curMeasureIdx,
+            curSection.measures.length
+          );
           if (startingEvent.action === 'D' || startingEvent.action === 'U') {
             visualStrings = acousticAudio.strumChord(
               curChord,
               curSong.capo,
               startingEvent.action,
-              startingEvent.accent ? 0.8 : 0.6,
+              clampVelocity((startingEvent.accent ? 0.8 : 0.6) * curIntensity),
               undefined,
               3.4,
               playAt
             );
           } else if (startingEvent.action === 'X') {
-            acousticAudio.strumChuck(undefined, startingEvent.accent ? 0.62 : 0.45, playAt);
+            acousticAudio.strumChuck(
+              undefined,
+              clampVelocity((startingEvent.accent ? 0.62 : 0.45) * curIntensity),
+              playAt
+            );
             visualStrings = [2, 3, 4, 5];
           } else if (startingEvent.action === 'P' && typeof startingEvent.stringIdx === 'number') {
             const actual = acousticAudio.pluckChordString(
               curChord,
               startingEvent.stringIdx,
               curSong.capo,
-              startingEvent.accent ? 0.82 : 0.64,
+              clampVelocity((startingEvent.accent ? 0.82 : 0.64) * curIntensity),
               3.4,
               playAt
             );
@@ -1594,12 +1675,23 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             )}
 
             {/* Active Section Chord Measures WITH REAL BEAT DURATIONS */}
-            <div className="mt-4 flex items-center justify-between text-xs">
-              <span className="font-semibold text-[var(--text-primary)]">
-                {t(UI_TEXT.practice.sectionOf, lang)}:{' '}
-                <span className="text-[var(--accent)]">{t(activeSection.label, lang)}</span>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="flex flex-wrap items-center gap-1.5 font-semibold text-[var(--text-primary)]">
+                <span>
+                  {t(UI_TEXT.practice.sectionOf, lang)}:{' '}
+                  <span className="text-[var(--accent)]">{t(activeSection.label, lang)}</span>
+                </span>
+                {!isNoChord && (
+                  <span
+                    data-testid="section-dynamics-badge"
+                    title={`${Math.round(sectionIntensity * 100)}%`}
+                    className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold leading-none ${dynamicsMeta.badgeClass}`}
+                  >
+                    {t(dynamicsMeta.label, lang)}
+                  </span>
+                )}
                 {practiceScope !== 'full' && (
-                  <span className="ml-2 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-500">
+                  <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-500">
                     {t(UI_TEXT.practice.loopSection, lang)}
                   </span>
                 )}

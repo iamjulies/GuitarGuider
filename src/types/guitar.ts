@@ -69,6 +69,8 @@ export interface SongSection {
   id: SongSectionId;
   label: BilingualText;
   styleNote?: BilingualText;
+  /** Optional dynamics velocity multiplier (e.g. 0.72 Intro, 0.82 Verse, 1.08 Chorus); derived from id if omitted */
+  intensity?: number;
   /** Optional rhythm pattern override for sections with different groove/intensity (e.g., sparse Intro vs driving Bridge) */
   patternOverride?: StrumBeat[];
   patternNameOverride?: BilingualText;
