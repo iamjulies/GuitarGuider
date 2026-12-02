@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
@@ -204,6 +204,8 @@ const VibratingString: React.FC<VibratingStringProps> = ({
   );
 };
 
+const WORLD_UP = new THREE.Vector3(0, 1, 0);
+
 const CameraRig: React.FC<{ preset: CameraPreset }> = ({ preset }) => {
   const { camera } = useThree();
   const controlsRef = useRef<OrbitControlsImpl>(null);
@@ -213,10 +215,11 @@ const CameraRig: React.FC<{ preset: CameraPreset }> = ({ preset }) => {
   const presetConfig = useMemo(() => {
     switch (preset) {
       case 'first-person':
-        // Looking down from player's eyes over the neck
+        // Right-handed player POV on the +Z side crouched low toward the fretboard:
+        // keeps headstock & nut on screen LEFT (-X) and spruce body on RIGHT (+X).
         return {
-          pos: new THREE.Vector3(-1.4, 4.4, -3.5),
-          target: new THREE.Vector3(-1.2, 0.0, 0.15),
+          pos: new THREE.Vector3(1.0, 2.2, 6.1),
+          target: new THREE.Vector3(-0.1, 0.05, 0.0),
         };
       case 'front':
         return {
@@ -237,20 +240,36 @@ const CameraRig: React.FC<{ preset: CameraPreset }> = ({ preset }) => {
     }
   }, [preset]);
 
-  if (prevPresetRef.current !== preset) {
-    prevPresetRef.current = preset;
-    animatingRef.current = true;
-  }
+  useEffect(() => {
+    if (prevPresetRef.current !== preset) {
+      prevPresetRef.current = preset;
+      animatingRef.current = true;
+    }
+    camera.up.copy(WORLD_UP);
+    if (controlsRef.current) {
+      controlsRef.current.object.up.copy(WORLD_UP);
+      controlsRef.current.update();
+    }
+  }, [preset, camera]);
 
   useFrame((_, delta) => {
     if (!animatingRef.current) return;
     const speed = Math.min(1, delta * 5.2);
+    camera.up.lerp(WORLD_UP, speed).normalize();
     camera.position.lerp(presetConfig.pos, speed);
     if (controlsRef.current) {
       controlsRef.current.target.lerp(presetConfig.target, speed);
       controlsRef.current.update();
     }
-    if (camera.position.distanceTo(presetConfig.pos) < 0.03) {
+    const targetSettled =
+      !controlsRef.current ||
+      controlsRef.current.target.distanceTo(presetConfig.target) < 0.02;
+    if (camera.position.distanceTo(presetConfig.pos) < 0.03 && targetSettled) {
+      camera.position.copy(presetConfig.pos);
+      if (controlsRef.current) {
+        controlsRef.current.target.copy(presetConfig.target);
+        controlsRef.current.update();
+      }
       animatingRef.current = false;
     }
   });
