@@ -370,6 +370,26 @@ const STRUM_SUPERNATURAL_4_4: StrumBeat[] = [
   { action: 'U', ticks: 1, label: '&' },
 ];
 
+// Ariana Grande "R.E.M" Dreamy Doo-Wop R&B Pocket (4/4): 1(↓>) ·· 2(×) · 3(↓>) &(↑) 4(×)
+const STRUM_REM_GROOVE_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 2, accent: true, label: '1' },
+  { action: 'X', ticks: 2, accent: true, label: '2' },
+  { action: 'D', ticks: 1, accent: true, label: '3' },
+  { action: 'U', ticks: 1, label: '&' },
+  { action: 'X', ticks: 2, accent: true, label: '4' },
+];
+
+// "R.E.M" Ethereal Music-Box Celesta Outro Arpeggio (4/4): D(1>) G(&) B(2) e(&>) · B(3) G(&) e(4>) ·
+const STRUM_REM_CHIMES_4_4: StrumBeat[] = [
+  { action: 'P', stringIdx: 2, ticks: 1, accent: true, label: 'D' },
+  { action: 'P', stringIdx: 3, ticks: 1, label: 'G' },
+  { action: 'P', stringIdx: 4, ticks: 1, label: 'B' },
+  { action: 'P', stringIdx: 5, ticks: 1, accent: true, label: 'e' },
+  { action: 'P', stringIdx: 4, ticks: 1, label: 'B' },
+  { action: 'P', stringIdx: 3, ticks: 1, label: 'G' },
+  { action: 'P', stringIdx: 5, ticks: 2, label: 'e' },
+];
+
 // UG ("begged" · 94 BPM Main Pattern): 1(↓) &(↑) 2(-) &(↑) · 3(↓) &(↑) 4(-) &(↑)
 const STRUM_BEGGED_MAIN_4_4: StrumBeat[] = [
   { action: 'D', ticks: 1, accent: true, label: '1' },
@@ -10668,6 +10688,208 @@ export const SONGS: SongDefinition[] = [
       'chorus-2',
       'bridge',
       'chorus-3',
+      'outro',
+    ],
+  },
+  {
+    id: 'ariana-rem',
+    title: 'R.E.M',
+    artist: 'Ariana Grande',
+    album: 'Sweetener',
+    year: 2018,
+    vibeColor: '#c4b5fd',
+    difficulty: 2,
+    originalKey: 'C Minor',
+    shapeKey: 'C Minor 7 (Movable Barre Slides)',
+    capo: 0,
+    timeSignature: '4/4',
+    bpm: 79,
+    style: 'strumming',
+    patternName: {
+      en: 'Doo-Wop R&B Pocket (1↓> · 2× · 3↓> &↑ 4×)',
+      vi: 'Nhịp R&B Doo-Wop Thả Lỏng (1↓> · 2× · 3↓> &↑ 4×)',
+    },
+    pattern: STRUM_REM_GROOVE_4_4,
+    chordsUsed: ['Cm7', 'Fm7', 'Dbm7', 'Ebm7'],
+    description: {
+      en: 'Lush 79 BPM neo-soul doo-wop dreamscape built on four movable minor-7th shapes (Cm7 · Fm7 · Dbm7 · Ebm7): crisp clap-backbeat verses, signature N.C. "Before you speak, don\'t move" drops, chromatic Cm7 → Dbm7 → Ebm7 → Fm7 slides, and a 33-second music-box chimes outro.',
+      vi: 'Bản R&B/Doo-Wop 79 BPM mơ màng xoay quanh 4 hợp âm thứ 7 (Cm7 · Fm7 · Dbm7 · Ebm7): nhịp búng ngắt gọn ở Verse, điểm ngưng N.C. "Before you speak, don\'t move" đặc trưng, chuỗi trượt màu Cm7 → Dbm7 → Ebm7 → Fm7 và đoạn kết hộp nhạc kéo dài tới 4:06.',
+    },
+    artistNote: {
+      en: 'Use the exact same Am7-barre grip at fret 3 (Cm7) and slide smoothly up 1 fret (Dbm7, fret 4) and 3 frets (Ebm7, fret 6) before grabbing Fm7! Watch every sudden N.C. cutoff right on "Before you speak, don\'t move" and the Verse 3 stop-time bars (2:20 & 2:50).',
+      vi: 'Giữ nguyên thế tay Am7 chặn ở ngăn 3 (Cm7) để trượt mượt lên ngăn 4 (Dbm7) và ngăn 6 (Ebm7)! Nhớ ngắt sạch toàn bộ tiếng đàn sang N.C. ở câu "Before you speak, don\'t move" trong mỗi Điệp khúc và các đoạn ngưng ở Verse 3 (2:20 & 2:50).',
+    },
+    sections: [
+      {
+        id: 'intro',
+        label: { en: 'Intro ("Mhm")', vi: 'Intro (Nhịp Trống & "Mhm")' },
+        intensity: 0.74,
+        styleNote: {
+          en: 'Lock straight into the laid-back 79 BPM backbeat clap over Cm7 before "Last night"',
+          vi: 'Bắt ngay nhịp vỗ tay R&B chậm rãi 79 BPM trên Cm7 trước khi vào câu "Last night"',
+        },
+        measures: [
+          { chordId: 'Cm7', beats: 8, lyricCue: '0:00 Intro · Crisp doo-wop R&B beat & "Mhm" hums (Cm7)' },
+        ],
+      },
+      {
+        id: 'verse-1',
+        label: { en: 'Verse 1', vi: 'Verse 1 (Lời 1)' },
+        intensity: 0.80,
+        styleNote: {
+          en: 'Warm Cm7 ↔ Fm7 pocket with a silky chromatic climb Cm7 → Dbm7 → Ebm7 → Fm7 at 0:33',
+          vi: 'Quạt gọn Cm7 ↔ Fm7, chú ý lướt mượt từng phách Cm7 → Dbm7 → Ebm7 → Fm7 ở 0:33',
+        },
+        measures: [
+          { chordId: 'Cm7', beats: 4, lyricCue: '0:06 Verse 1 · Last night,' },
+          { chordId: 'Fm7', beats: 4, lyricCue: '0:09 boy, I met you' },
+          { chordId: 'Cm7', beats: 4, lyricCue: '0:12 Yeah, when I was a-' },
+          { chordId: 'Dbm7', beats: 4, lyricCue: '0:15 -sleep (sleeeep)' },
+          { chordId: 'Cm7', beats: 8, lyricCue: '0:18 You\'re such a dream to me / Mmm, woah' },
+          { chordId: 'Fm7', beats: 12, lyricCue: '0:24 And it was on a day like this / Yeah, if you can believe / If you can believe' },
+          { chordId: 'Cm7', beats: 1, lyricCue: '0:33 If you can be-' },
+          { chordId: 'Dbm7', beats: 1, lyricCue: '0:34 -lieee-' },
+          { chordId: 'Ebm7', beats: 1, lyricCue: '0:35 -eeee-' },
+          { chordId: 'Fm7', beats: 1, lyricCue: '0:36 -eve' },
+          { chordId: 'Cm7', beats: 4, lyricCue: '0:36 You\'re such a dream to me' },
+        ],
+      },
+      {
+        id: 'chorus-1',
+        label: { en: 'Chorus 1', vi: 'Chorus 1 (Điệp Khúc 1)' },
+        intensity: 1.06,
+        styleNote: {
+          en: 'Mute cleanly for 4 beats N.C. on "Before you speak, don\'t move", then cushion "Wake up" across Cm7 → Fm7 → Ebm7',
+          vi: 'Ngưng N.C. 4 phách ở câu mở đầu rồi quạt êm dày nhịp "Wake up" qua Cm7 → Fm7 → Ebm7',
+        },
+        measures: [
+          { chordId: 'N.C.', beats: 4, lyricCue: '0:39 Chorus 1 · Before you speak, don\'t move (N.C. drop)' },
+          { chordId: 'Cm7', beats: 8, lyricCue: '0:43 \'Cause I don\'t wanna wake up / Wake up, wake up, wake up' },
+          { chordId: 'Fm7', beats: 12, lyricCue: '0:49 Don\'t wanna wake up, oh / Wake up, wake up, wake up / Boy, you\'re such a dream if you can believe, ayy' },
+          { chordId: 'Cm7', beats: 4, lyricCue: '0:58 Boy, you\'re such a dream' },
+          { chordId: 'Ebm7', beats: 4, lyricCue: '1:01 to me' },
+        ],
+      },
+      {
+        id: 'verse-2',
+        label: { en: 'Verse 2', vi: 'Verse 2 (Lời 2)' },
+        intensity: 0.82,
+        styleNote: {
+          en: 'Tight melodic talk-singing pocket gliding through Ebm7 ("not a picture") and Dbm7 ("wedding bells")',
+          vi: 'Giữ nhịp R&B chắc chắn qua đoạn hát nhanh, đổi màu sang Ebm7 (1:34) và Dbm7 (1:46)',
+        },
+        measures: [
+          { chordId: 'Cm7', beats: 8, lyricCue: '1:04 Verse 2 · "Excuse me, uhm, I love you" / conversation, trouble' },
+          { chordId: 'Fm7', beats: 8, lyricCue: '1:10 I watch them other girls / just wanted to hug you' },
+          { chordId: 'Cm7', beats: 8, lyricCue: '1:16 Plus you don\'t know your way around / All your worries, lay \'em down' },
+          { chordId: 'Fm7', beats: 16, lyricCue: '1:22 Is this real, baby? (Bum, bum...) / "I love you" / Who starts a conversation like that?' },
+          { chordId: 'Ebm7', beats: 8, lyricCue: '1:34 But you are not a picture / I\'ll get you out my mind, I try to' },
+          { chordId: 'Cm7', beats: 8, lyricCue: '1:40 But I just want to stand and yell / I will never dare to tell' },
+          { chordId: 'Dbm7', beats: 4, lyricCue: '1:46 Think I heard some wedding bells, shh, keep it to yourself' },
+          { chordId: 'Cm7', beats: 4, lyricCue: '1:49 Is this real? (Is this real?)' },
+        ],
+      },
+      {
+        id: 'chorus-2',
+        label: { en: 'Chorus 2', vi: 'Chorus 2 (Điệp Khúc 2)' },
+        intensity: 1.08,
+        styleNote: {
+          en: 'Sharp 4-beat N.C. drop, full "Wake up" choir swells, and rapid chromatic Cm7 → Dbm7 → Ebm7 → Fm7 slide at 2:08',
+          vi: 'Ngưng 4 phách N.C. sắc nét, mở rộng tiếng đàn rồi trượt hợp âm Cm7 → Dbm7 → Ebm7 → Fm7 ở 2:08',
+        },
+        measures: [
+          { chordId: 'N.C.', beats: 4, lyricCue: '1:52 Chorus 2 · Before you speak, don\'t move (N.C. drop)' },
+          { chordId: 'Cm7', beats: 8, lyricCue: '1:55 \'Cause I don\'t wanna wake up / Wake up, wake up, wake up' },
+          { chordId: 'Fm7', beats: 8, lyricCue: '2:02 Don\'t wanna wake up, oh / Wake up, wake up, wake up' },
+          { chordId: 'Cm7', beats: 1, lyricCue: '2:08 \'Cause you\'re such a' },
+          { chordId: 'Dbm7', beats: 1, lyricCue: '2:08 dream if you can' },
+          { chordId: 'Ebm7', beats: 1, lyricCue: '2:09 beliee-' },
+          { chordId: 'Fm7', beats: 1, lyricCue: '2:10 -eeee-eve' },
+          { chordId: 'Cm7', beats: 4, lyricCue: '2:11 Boy, you\'re such a dream' },
+          { chordId: 'Ebm7', beats: 4, lyricCue: '2:14 to me, mmm boy' },
+        ],
+      },
+      {
+        id: 'verse-3',
+        label: { en: 'Verse 3', vi: 'Verse 3 (Lời 3)' },
+        intensity: 0.84,
+        styleNote: {
+          en: 'Catch both sudden 4-beat N.C. breakdowns at 2:20 ("Before you boy") and 2:50 ("We can leave right now")',
+          vi: 'Bắt chuẩn 2 lần ngắt đàn N.C. bất ngờ trong Lời 3 tại 2:20 và 2:50 trước khi dồn vào Điệp khúc cuối',
+        },
+        measures: [
+          { chordId: 'Cm7', beats: 4, lyricCue: '2:17 Verse 3 · I can buy you anything, but I cannot buy you' },
+          { chordId: 'N.C.', beats: 4, lyricCue: '2:20 Before you boy, guess not, I would never try to (beat drop)' },
+          { chordId: 'Fm7', beats: 8, lyricCue: '2:23 You know I\'m thinking to myself / But when I see you in my dreams, shh, I knew' },
+          { chordId: 'Cm7', beats: 8, lyricCue: '2:29 You know how to treat it, how to eat it / (I know how to keep it)' },
+          { chordId: 'Fm7', beats: 8, lyricCue: '2:35 Let\'s keep things well / (Bum, bum, bum...)' },
+          { chordId: 'Cm7', beats: 8, lyricCue: '2:41 I don\'t just wanna touch you / two single people into a couple' },
+          { chordId: 'Fm7', beats: 4, lyricCue: '2:47 What\'s your next month like? Tell me what ya up to' },
+          { chordId: 'N.C.', beats: 4, lyricCue: '2:50 We can leave right now, boy, you don\'t need a duffle' },
+          { chordId: 'Cm7', beats: 12, lyricCue: '2:53 What about La Perla, let Vicky keep a secret / if I know you\'re gonna keep it, oh' },
+        ],
+      },
+      {
+        id: 'chorus-3',
+        label: { en: 'Final Chorus', vi: 'Điệp Khúc Cuối' },
+        intensity: 1.12,
+        styleNote: {
+          en: 'Crisp N.C. opening ("don\'t move") bursting into stacked vocal harmonies before "Oh, I don\'t wanna"',
+          vi: 'Đoạn điệp khúc cuối bung hết lực hòa âm trước câu kết mượt sang Post-Chorus',
+        },
+        measures: [
+          { chordId: 'N.C.', beats: 4, lyricCue: '3:02 Final Chorus · Before you speak, don\'t move (N.C. drop)' },
+          { chordId: 'Cm7', beats: 8, lyricCue: '3:05 \'Cause I don\'t wanna wake up / Wake up, wake up, wa-wake up' },
+          { chordId: 'Fm7', beats: 8, lyricCue: '3:11 Wake up, wake up, wake up, wa-wake up' },
+          { chordId: 'Cm7', beats: 4, lyricCue: '3:17 Oh, I don\'t wanna' },
+        ],
+      },
+      {
+        id: 'post-chorus',
+        label: { en: 'Post-Chorus ("Does This End?")', vi: 'Post-Chorus ("Does This End?")' },
+        intensity: 1.04,
+        styleNote: {
+          en: 'Soaring final slide Cm7 → Dbm7 → Ebm7 → Fm7 → Cm7 landing on "To me, mmm, boy, to me"',
+          vi: 'Cú trượt cuối cùng Cm7 → Dbm7 → Ebm7 → Fm7 → Cm7 kết trọn ở câu "To me, mmm, boy, to me"',
+        },
+        measures: [
+          { chordId: 'Cm7', beats: 4, lyricCue: '3:21 Post-Chorus · \'Cause you\'re such a dream (Does this end?)' },
+          { chordId: 'Dbm7', beats: 1, lyricCue: '3:24 If you can be-' },
+          { chordId: 'Ebm7', beats: 1, lyricCue: '3:24 -lieee-' },
+          { chordId: 'Fm7', beats: 1, lyricCue: '3:25 -eeee-' },
+          { chordId: 'Cm7', beats: 1, lyricCue: '3:26 -eve, you\'re such a dream' },
+          { chordId: 'Cm7', beats: 8, lyricCue: '3:27 To me, mmm, boy, to me' },
+        ],
+      },
+      {
+        id: 'outro',
+        label: { en: 'Outro (Music-Box Celesta)', vi: 'Outro (Chuông Hộp Nhạc)' },
+        styleNote: {
+          en: 'Switch to delicate music-box bell arpeggios (D-G-B-e-B-G-e) over Cm7 ↔ Fm7, fading into N.C. whispers at 3:51',
+          vi: 'Chuyển sang rải dây nhẹ như tiếng chuông hộp nhạc qua Cm7 ↔ Fm7 rồi nhỏ dần vào khoảng không N.C. từ 3:51',
+        },
+        patternOverride: STRUM_REM_CHIMES_4_4,
+        patternNameOverride: {
+          en: 'Celesta Bell Arpeggio (D-G-B-e-B-G-e)',
+          vi: 'Rải Chuông Hộp Nhạc (D-G-B-e-B-G-e)',
+        },
+        measures: [
+          { chordId: 'Cm7', beats: 8, lyricCue: '3:33 Outro · Music-box celesta bells & hums (Cm7)' },
+          { chordId: 'Fm7', beats: 8, lyricCue: '3:39 Dreamy float (Fm7)' },
+          { chordId: 'Cm7', beats: 8, lyricCue: '3:45 Soft vibraphone shimmer (Cm7)' },
+          { chordId: 'N.C.', beats: 20, lyricCue: '3:51 Celestial bell chimes & fading whispers (to 4:06)' },
+        ],
+      },
+    ],
+    fullSongOrder: [
+      'intro',
+      'verse-1',
+      'chorus-1',
+      'verse-2',
+      'chorus-2',
+      'verse-3',
+      'chorus-3',
+      'post-chorus',
       'outro',
     ],
   },

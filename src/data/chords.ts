@@ -1103,6 +1103,70 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Giữ nguyên 3 ngón 1-2-3 ở hợp âm A (ngăn 2 dây D-G-B) rồi đặt thêm ngón út hoặc ngón cái vào ngăn 3 dây 6, nối cực mượt từ Gmaj7 về Em.',
     },
   },
+  Cm7: {
+    id: 'Cm7',
+    name: 'Cm7',
+    fullName: { en: 'C Minor 7 (Fret 3 Barre)', vi: 'Đô Thứ 7 (Chặn Ngăn 3)' },
+    difficulty: 'intermediate',
+    frets: [-1, 3, 5, 3, 4, 3],
+    fingers: [0, 1, 3, 1, 2, 1],
+    barre: { fret: 3, fromString: 1, toString: 5 },
+    pitchClasses: [0, 3, 7, 10], // C, Eb, G, Bb
+    rootPc: 0,
+    vibeTag: { en: 'Dreamy Neo-Soul · "R.E.M"', vi: 'Êm Ái R&B · "R.E.M"' },
+    tip: {
+      en: 'Am7-shape barre at fret 3 (x-3-5-3-4-3): keeps the same grip as you slide seamlessly up 1 fret to Dbm7 and 3 frets to Ebm7!',
+      vi: 'Thế chặn dáng Am7 ở ngăn 3 (x-3-5-3-4-3): chỉ cần giữ nguyên khuôn tay và trượt tịnh tiến lên ngăn 4 cho Dbm7 và ngăn 6 cho Ebm7.',
+    },
+  },
+  Fm7: {
+    id: 'Fm7',
+    name: 'Fm7',
+    fullName: { en: 'F Minor 7 (Fret 1 Barre)', vi: 'Fa Thứ 7 (Chặn Ngăn 1)' },
+    difficulty: 'intermediate',
+    frets: [1, 3, 1, 1, 1, 1],
+    fingers: [1, 3, 1, 1, 1, 1],
+    barre: { fret: 1, fromString: 0, toString: 5 },
+    pitchClasses: [5, 8, 0, 3], // F, Ab, C, Eb
+    rootPc: 5,
+    vibeTag: { en: 'Warm Subdominant 7th · "R.E.M"', vi: 'Bậc IV Thứ 7 Ấm Áp · "R.E.M"' },
+    tip: {
+      en: 'Em7-shape full barre at fret 1 (1-3-1-1-1-1) — you can also play x-8-10-8-9-8 right after sliding up through Ebm7 at fret 6!',
+      vi: 'Dáng chặn Em7 ở ngăn 1 (1-3-1-1-1-1) chỉ cần thêm ngón 3 ở dây 5 ngăn 3 — hoặc trượt tiếp khuôn ngăn 6 của Ebm7 lên ngăn 8.',
+    },
+  },
+  Dbm7: {
+    id: 'Dbm7',
+    name: 'Dbm7',
+    fullName: { en: 'Db Minor 7 (Fret 4 Slide)', vi: 'Rê Giáng Thứ 7 (Chặn Ngăn 4)' },
+    difficulty: 'intermediate',
+    frets: [-1, 4, 6, 4, 5, 4],
+    fingers: [0, 1, 3, 1, 2, 1],
+    barre: { fret: 4, fromString: 1, toString: 5 },
+    pitchClasses: [1, 4, 8, 11], // Db, E, Ab, B
+    rootPc: 1,
+    vibeTag: { en: 'Chromatic R&B Walk · Cm7 → Dbm7', vi: 'Đi Lên Nửa Cung Mơ Màng · "R.E.M"' },
+    tip: {
+      en: 'Slide your Cm7 shape (x-3-5-3-4-3) up exactly 1 fret to fret 4 (x-4-6-4-5-4) for a silky neo-soul step.',
+      vi: 'Giữ nguyên thế bấm Cm7 và trượt tịnh tiến lên đúng 1 ngăn sang ngăn 4 (x-4-6-4-5-4).',
+    },
+  },
+  Ebm7: {
+    id: 'Ebm7',
+    name: 'Ebm7',
+    fullName: { en: 'Eb Minor 7 (Fret 6 Slide)', vi: 'Mi Giáng Thứ 7 (Chặn Ngăn 6)' },
+    difficulty: 'intermediate',
+    frets: [-1, 6, 8, 6, 7, 6],
+    fingers: [0, 1, 3, 1, 2, 1],
+    barre: { fret: 6, fromString: 1, toString: 5 },
+    pitchClasses: [3, 6, 10, 1], // Eb, Gb, Bb, Db
+    rootPc: 3,
+    vibeTag: { en: 'Ascending Neo-Soul · "R.E.M"', vi: 'Hòa Âm Chuyển Tiếp · "R.E.M"' },
+    tip: {
+      en: 'Slide the Cm7 barre grip cleanly up to fret 6 (x-6-8-6-7-6) — anchors the dreamy Cm7 → Dbm7 → Ebm7 → Fm7 lift!',
+      vi: 'Trượt cùng khuôn tay Cm7 lên ngăn 6 (x-6-8-6-7-6), hoàn thiện chuỗi chạy hợp âm Cm7 → Dbm7 → Ebm7 → Fm7.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -1178,6 +1242,10 @@ export const CHORD_ORDER = [
   'F#m7',
   'A/B',
   'A/G',
+  'Cm7',
+  'Fm7',
+  'Dbm7',
+  'Ebm7',
 ];
 
 const FLAT_ENHARMONICS: Record<string, string> = {
