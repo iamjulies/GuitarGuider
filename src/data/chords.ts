@@ -1058,6 +1058,51 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Thế đảo bass A/C# (x-4-2-2-2-5): ngón trỏ (1) chặn dây D-G-B ở ngăn 2, ngón áp út (3) bấm ngăn 4 dây A và út (4) với tới ngăn 5 dây e (có thể bỏ qua dây 1 nếu tay mới tập).',
     },
   },
+  'F#m7': {
+    id: 'F#m7',
+    name: 'F#m7',
+    fullName: { en: 'F# Minor 7 (Jazz Shell 2-x-2-2-2-x)', vi: 'Fa# Thứ 7 (Dáng Jazz 2-x-2-2-2-x)' },
+    difficulty: 'intermediate',
+    frets: [2, -1, 2, 2, 2, -1],
+    fingers: [1, 0, 2, 3, 4, 0],
+    pitchClasses: [6, 9, 1, 4], // F#, A, C#, E
+    rootPc: 6,
+    vibeTag: { en: 'R&B / Neo-Soul · "God is a woman"', vi: 'R&B Mượt Mà · "God is a woman"' },
+    tip: {
+      en: 'Classic thumb-or-index jazz shell (2-x-2-2-2-x): place index (1) on low E-2 and line fingers 2, 3, 4 on D-2, G-2, B-2, muting A & high e — effortless transition out of Em!',
+      vi: 'Thế R&B không cần chặn (2-x-2-2-2-x): ngón trỏ (1) bấm dây E-2 (hoặc quấn ngón cái), ba ngón 2-3-4 xếp thẳng hàng ở D-2, G-2, B-2 và chạm câm dây A & e.',
+    },
+  },
+  'A/B': {
+    id: 'A/B',
+    name: 'A/B',
+    fullName: { en: 'A Major / B Bass (B11 Sus)', vi: 'La Trưởng bass Si (Dáng A/B)' },
+    difficulty: 'easy',
+    frets: [-1, 2, 2, 2, 2, -1],
+    fingers: [0, 1, 2, 3, 4, 0],
+    pitchClasses: [11, 9, 1, 4], // B, A, C#, E
+    rootPc: 11,
+    vibeTag: { en: 'R&B Hook Accent · "God is a woman"', vi: 'Nhấn Điệp Khúc R&B · "God is a woman"' },
+    tip: {
+      en: 'UG A/B voicing (x-2-2-2-2-x): fret strings A, D, G, B at fret 2 together (with fingers 1-2-3-4 or a flat finger pad) right out of Bm!',
+      vi: 'Đúng thế bấm tab UG (x-2-2-2-2-x): bấm cả 4 dây giữa (5-4-3-2) tại ngăn 2 ngay sau hợp âm Bm để tạo màu R&B hiện đại.',
+    },
+  },
+  'A/G': {
+    id: 'A/G',
+    name: 'A/G',
+    fullName: { en: 'A Major / G Bass (Thumb-Bass)', vi: 'La Trưởng bass Sol (Chạy Bass Gmaj7 → A/G)' },
+    difficulty: 'intermediate',
+    frets: [3, -1, 2, 2, 2, -1],
+    fingers: [4, 0, 1, 2, 3, 0],
+    pitchClasses: [7, 9, 1, 4], // G, A, C#, E
+    rootPc: 7,
+    vibeTag: { en: 'Lush Passing Pedal · Gmaj7 → A/G', vi: 'Nối Bass Mượt Gmaj7 → A/G' },
+    tip: {
+      en: 'Exact UG A/G shell (3-x-2-2-2-x): plant fingers 1-2-3 on D-2, G-2, B-2 like an open A chord and add finger 4 (or thumb) onto low E fret 3 — flows seamlessly out of Gmaj7 into Em.',
+      vi: 'Giữ nguyên 3 ngón 1-2-3 ở hợp âm A (ngăn 2 dây D-G-B) rồi đặt thêm ngón út hoặc ngón cái vào ngăn 3 dây 6, nối cực mượt từ Gmaj7 về Em.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -1130,6 +1175,9 @@ export const CHORD_ORDER = [
   'D#',
   'B/D#',
   'A/C#',
+  'F#m7',
+  'A/B',
+  'A/G',
 ];
 
 const FLAT_ENHARMONICS: Record<string, string> = {
