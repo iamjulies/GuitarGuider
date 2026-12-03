@@ -411,6 +411,15 @@ const STRUM_ES_CHORUS_4_4: StrumBeat[] = [
   { action: 'U', ticks: 1, label: '&' },
 ];
 
+// UG ("pete davidson" · 90 BPM Simple Soul Groove): 1(↓>) · 2(↓) · 3(↓>) · 4(↓) &(↑)
+const STRUM_PETE_DAVIDSON_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 2, accent: true, label: '1' },
+  { action: 'D', ticks: 2, label: '2' },
+  { action: 'D', ticks: 2, accent: true, label: '3' },
+  { action: 'D', ticks: 1, label: '4' },
+  { action: 'U', ticks: 1, label: '&' },
+];
+
 // UG ("begged" · 94 BPM Main Pattern): 1(↓) &(↑) 2(-) &(↑) · 3(↓) &(↑) 4(-) &(↑)
 const STRUM_BEGGED_MAIN_4_4: StrumBeat[] = [
   { action: 'D', ticks: 1, accent: true, label: '1' },
@@ -11133,5 +11142,125 @@ export const SONGS: SongDefinition[] = [
       'chorus-3',
       'outro',
     ],
+  },
+  {
+    id: 'ariana-pete-davidson',
+    title: 'pete davidson',
+    artist: 'Ariana Grande',
+    album: 'Sweetener',
+    year: 2018,
+    vibeColor: '#fb923c',
+    difficulty: 1,
+    originalKey: 'Db Major',
+    shapeKey: 'C Major (Capo 1)',
+    capo: 1,
+    timeSignature: '4/4',
+    bpm: 90,
+    style: 'strumming',
+    patternName: {
+      en: 'Simple Soul Groove (1↓> 2↓ 3↓> 4↓&↑)',
+      vi: 'Quạt Soul Nhẹ Nhàng (1↓> 2↓ 3↓> 4↓&↑)',
+    },
+    pattern: STRUM_PETE_DAVIDSON_4_4,
+    chordsUsed: ['Am', 'C'],
+    description: {
+      en: 'Warm 2-chord neo-soul interlude with Capo 1 at 90 BPM (Am ↔ C): gentle 4-beat bar holds in the Verse opening out into buoyant 2-beat "happy, happy" harmonic shifts in the Chorus and fading Outro.',
+      vi: 'Khúc interlude Neo-Soul 90 BPM ấm áp với Capo 1 chỉ dùng 2 hợp âm dễ nhất (Am ↔ C): ngân êm 4 phách ở Verse rồi đổi nhịp đôi rộn ràng trong Chorus và nhỏ dần ở Outro.',
+    },
+    artistNote: {
+      en: 'Put Capo on the 1st fret and loop just two beginner open shapes: Am and C! Note that Ultimate Guitar prints 120 bpm, but the studio interlude breathes smoothly at 90 BPM (4 beats per chord in the Verse, shifting to crisp 2-beat switches through "I\'ma be happy, happy" in the Chorus and fade-out).',
+      vi: 'Kẹp Capo ngăn 1 và chỉ cần 2 thế bấm mở cơ bản là Am và C! Lưu ý bản tab trên Ultimate Guitar ghi nhầm 120 bpm, nhưng nhịp gốc êm ái của bài là 90 BPM (mỗi hợp âm 4 phách ở Verse rồi chuyển nhanh 2 phách qua điệp khúc "I\'ma be happy, happy").',
+    },
+    sections: [
+      {
+        id: 'intro',
+        label: { en: 'Intro', vi: 'Intro (Mở Đầu)' },
+        intensity: 0.70,
+        styleNote: {
+          en: 'Gentle vocal hums over slow, warm Am → C quarter strums',
+          vi: 'Ngân nhẹ theo giai điệu mở đầu trên hai hợp âm Am → C êm ái',
+        },
+        patternOverride: STRUM_BALLAD_SPARSE_4_4,
+        patternNameOverride: {
+          en: 'Soft Quarter Strums (1↓> 2↓ 3↓> 4↓)',
+          vi: 'Quạt Nhịp Đen Êm (1↓> 2↓ 3↓> 4↓)',
+        },
+        measures: [
+          { chordId: 'Am', beats: 4, lyricCue: '0:00 Intro · Mmm...' },
+          { chordId: 'C', beats: 4, lyricCue: '0:03 yeah, yuh' },
+        ],
+      },
+      {
+        id: 'verse',
+        label: { en: 'Verse', vi: 'Verse (Lời)' },
+        intensity: 0.82,
+        styleNote: {
+          en: 'Relaxed 1-bar holds alternating Am ↔ C with the light upbeat "&" lift on beat 4',
+          vi: 'Giữ mỗi hợp âm tròn 1 ô nhịp Am ↔ C với cú hất nhẹ cuối phách 4',
+        },
+        measures: [
+          { chordId: 'Am', beats: 4, lyricCue: '0:05 Verse · I thought you into my life (whoa),' },
+          { chordId: 'C', beats: 4, lyricCue: '0:08 look at my mind (yeah)' },
+          { chordId: 'Am', beats: 4, lyricCue: '0:11 No better place or a time,' },
+          { chordId: 'C', beats: 4, lyricCue: '0:13 (look) how they align' },
+          { chordId: 'Am', beats: 4, lyricCue: '0:16 Universe must have my back,' },
+          { chordId: 'C', beats: 4, lyricCue: '0:19 fell from the sky into my lap' },
+          { chordId: 'Am', beats: 4, lyricCue: '0:21 And I know you know that you\'re my' },
+          { chordId: 'C', beats: 4, lyricCue: '0:24 soulmate and all that' },
+          { chordId: 'Am', beats: 4, lyricCue: '0:27 I\'m like ooh, ooh,' },
+          { chordId: 'C', beats: 4, lyricCue: '0:29 my whole life got me ready' },
+          { chordId: 'Am', beats: 4, lyricCue: '0:32 for you, ooh,' },
+          { chordId: 'C', beats: 4, lyricCue: '0:35 ooh' },
+        ],
+      },
+      {
+        id: 'chorus',
+        label: { en: 'Chorus', vi: 'Chorus (Điệp Khúc)' },
+        intensity: 1.06,
+        styleNote: {
+          en: 'Switch twice as fast (2 beats per chord) to lift the joyful "happy, happy" hook',
+          vi: 'Chuyển hợp âm nhanh gấp đôi (2 phách/hợp âm) tạo độ nhún vui tươi ở điệp khúc',
+        },
+        measures: [
+          { chordId: 'Am', beats: 2, lyricCue: '0:37 Chorus · Got me' },
+          { chordId: 'C', beats: 2, lyricCue: '0:39 happy, happy' },
+          { chordId: 'Am', beats: 2, lyricCue: '0:40 I\'ma be' },
+          { chordId: 'C', beats: 2, lyricCue: '0:41 happy, happy, yeah' },
+          { chordId: 'Am', beats: 2, lyricCue: '0:43 I\'ma be' },
+          { chordId: 'C', beats: 2, lyricCue: '0:44 happy, happy' },
+          { chordId: 'Am', beats: 2, lyricCue: '0:45 Won\'t get no' },
+          { chordId: 'C', beats: 2, lyricCue: '0:47 crying from me, yeah' },
+          { chordId: 'Am', beats: 2, lyricCue: '0:48 Gonna be' },
+          { chordId: 'C', beats: 2, lyricCue: '0:49 happy, happy' },
+          { chordId: 'Am', beats: 2, lyricCue: '0:51 I\'ma be' },
+          { chordId: 'C', beats: 2, lyricCue: '0:52 happy, happy' },
+          { chordId: 'Am', beats: 2, lyricCue: '0:53 I\'ma be' },
+          { chordId: 'C', beats: 2, lyricCue: '0:55 happy, happy, yeah' },
+          { chordId: 'Am', beats: 2, lyricCue: '0:56 Gonna be' },
+          { chordId: 'C', beats: 2, lyricCue: '0:57 happy, happy' },
+        ],
+      },
+      {
+        id: 'outro',
+        label: { en: 'Outro (Fade Out)', vi: 'Outro (Nhỏ Dần)' },
+        styleNote: {
+          en: 'Keep the gentle 2-beat swing and gradually soften strums as the strings fade out',
+          vi: 'Giữ nhịp chuyển 2 phách nhẹ dần theo tiếng đàn dây nhỏ dần cuối bài',
+        },
+        measures: [
+          { chordId: 'Am', beats: 2, lyricCue: '0:59 Outro · I\'ma be' },
+          { chordId: 'C', beats: 2, lyricCue: '1:00 happy, happy' },
+          { chordId: 'Am', beats: 2, lyricCue: '1:01 I\'ma be' },
+          { chordId: 'C', beats: 2, lyricCue: '1:03 happy, happy, yeah' },
+          { chordId: 'Am', beats: 2, lyricCue: '1:04 Gonna be' },
+          { chordId: 'C', beats: 2, lyricCue: '1:05 happy, happy' },
+          { chordId: 'Am', beats: 2, lyricCue: '1:07 I\'ma be' },
+          { chordId: 'C', beats: 2, lyricCue: '1:08 happy, happy' },
+          { chordId: 'Am', beats: 2, lyricCue: '1:09 I\'ma be' },
+          { chordId: 'C', beats: 6, lyricCue: '1:11 happy, happy (soft fade out to 1:15)' },
+        ],
+      },
+    ],
+    fullSongOrder: ['intro', 'verse', 'chorus', 'outro'],
   },
 ];
