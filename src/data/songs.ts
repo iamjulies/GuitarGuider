@@ -390,6 +390,27 @@ const STRUM_REM_CHIMES_4_4: StrumBeat[] = [
   { action: 'P', stringIdx: 5, ticks: 2, label: 'e' },
 ];
 
+// Ariana Grande "eternal sunshine" Tight Neo-Soul Synth Groove (4/4): 1(↓>) ·· 2&(↑) 3(×) 3&(↑) 4(↓)
+const STRUM_ES_GROOVE_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 3, accent: true, label: '1' },
+  { action: 'U', ticks: 1, label: '2&' },
+  { action: 'X', ticks: 1, accent: true, label: '3' },
+  { action: 'U', ticks: 1, label: '&' },
+  { action: 'D', ticks: 2, label: '4' },
+];
+
+// "eternal sunshine" Bright Electro-R&B Chorus (4/4): 1(↓>) &(↑) 2(×) &(↑) 3(↓>) &(↑) 4(↓) &(↑)
+const STRUM_ES_CHORUS_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 1, accent: true, label: '1' },
+  { action: 'U', ticks: 1, label: '&' },
+  { action: 'X', ticks: 1, accent: true, label: '2' },
+  { action: 'U', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, accent: true, label: '3' },
+  { action: 'U', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, label: '4' },
+  { action: 'U', ticks: 1, label: '&' },
+];
+
 // UG ("begged" · 94 BPM Main Pattern): 1(↓) &(↑) 2(-) &(↑) · 3(↓) &(↑) 4(-) &(↑)
 const STRUM_BEGGED_MAIN_4_4: StrumBeat[] = [
   { action: 'D', ticks: 1, accent: true, label: '1' },
@@ -10890,6 +10911,226 @@ export const SONGS: SongDefinition[] = [
       'verse-3',
       'chorus-3',
       'post-chorus',
+      'outro',
+    ],
+  },
+  {
+    id: 'ariana-eternal-sunshine',
+    title: 'eternal sunshine',
+    artist: 'Ariana Grande',
+    album: 'eternal sunshine',
+    year: 2024,
+    vibeColor: '#f59e0b',
+    difficulty: 1,
+    originalKey: 'A Major',
+    shapeKey: 'Dmaj7 ↔ Amaj7 (No Capo)',
+    capo: 0,
+    timeSignature: '4/4',
+    bpm: 85,
+    style: 'strumming',
+    patternName: {
+      en: 'Electro-R&B Synth Drive (1↓> &↑ 2× &↑ · 3↓> &↑ 4↓ &↑)',
+      vi: 'Quạt Synth-R&B Mượt (1↓> &↑ 2× &↑ · 3↓> &↑ 4↓ &↑)',
+    },
+    pattern: STRUM_ES_CHORUS_4_4,
+    chordsUsed: ['Dmaj7', 'Amaj7'],
+    description: {
+      en: 'Hypnotic 2-chord neo-soul synth-pop title track at 85 BPM (Dmaj7 ↔ Amaj7): opening 4-beat N.C. lo-fi dialogue clip, anticipated Rhodes grooves in Verses, bright dynamic Chorus lifts, hypnotic "Won\'t break, can\'t shake" Bridge & 3-cycle chant Outro.',
+      vi: 'Ca khúc chủ đề Synth-Pop/R&B 85 BPM mê hoặc chỉ với 2 hợp âm màu jazz (Dmaj7 ↔ Amaj7): mở đầu đoạn thoại N.C. 4 phách, Verse quạt ngắt nhịp chắc gọn, Điệp khúc bùng sáng rộn ràng, đoạn Bridge & Outro lặp đắt giá "Won\'t break, can\'t shake" kéo dài tới 3:30.',
+    },
+    artistNote: {
+      en: 'Only two lush major-7th voicings — Dmaj7 (x-x-0-2-2-2) and Amaj7 (x-0-2-1-2-0) — drive the entire song! Keep dynamics crisp: wait 4 beats of N.C. for the opening conversation clip, lock the tight chuck groove on Verses, bloom wide open in the Choruses, and let the final ambient bells ring out softly.',
+      vi: 'Chỉ xoay quanh đúng 2 hợp âm màu jazz ấm áp là Dmaj7 (x-x-0-2-2-2) và Amaj7 (x-0-2-1-2-0)! Hãy tạo độ tương phản lực tay: chừa 4 phách N.C. đoạn thoại mở đầu, quạt ngắt gọn ở Verse, mở sáng cả 6 dây ở Điệp khúc và thả nhẹ tiếng chuông cuối bài.',
+    },
+    sections: [
+      {
+        id: 'intro',
+        label: { en: 'Intro (Dialogue & Synth)', vi: 'Intro (Đoạn Thoại & Synth)' },
+        intensity: 0.68,
+        styleNote: {
+          en: 'Wait 4 beats N.C. for the lo-fi conversation snippet, then gently float over Dmaj7 → Amaj7',
+          vi: 'Chờ 4 phách N.C. qua đoạn thoại mở đầu rồi thả hợp âm nhẹ nhàng Dmaj7 → Amaj7',
+        },
+        patternOverride: STRUM_BALLAD_SPARSE_4_4,
+        patternNameOverride: {
+          en: 'Soft Synth Quarter Swell (1↓> 2↓ 3↓> 4↓)',
+          vi: 'Quạt Nhịp Đen Êm Dịu (1↓> 2↓ 3↓> 4↓)',
+        },
+        measures: [
+          { chordId: 'N.C.', beats: 4, lyricCue: '0:00 Intro · Spoken conversation clip & tape hiss (4 beats)' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '0:03 Soft synth & Rhodes shimmer (Dmaj7)' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '0:08 Warm glow + "Hey! / I, I don\'t care what people"' },
+        ],
+      },
+      {
+        id: 'verse-1',
+        label: { en: 'Verse 1', vi: 'Verse 1 (Lời 1)' },
+        intensity: 0.78,
+        styleNote: {
+          en: 'Tight neo-soul pocket across 8-beat holds of Dmaj7 ↔ Amaj7 (vocals lead slightly ahead of beat 1)',
+          vi: 'Quạt ngắt gọn kiểu Neo-Soul qua từng vòng 8 phách Dmaj7 ↔ Amaj7',
+        },
+        patternOverride: STRUM_ES_GROOVE_4_4,
+        patternNameOverride: {
+          en: 'Neo-Soul Pocket (1↓> ·· 2&↑ 3× 3&↑ 4↓)',
+          vi: 'Quạt Neo-Soul Ngắt Gọn (1↓> ·· 2&↑ 3× 3&↑ 4↓)',
+        },
+        measures: [
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '0:14 Verse 1 · say / We both know I couldn\'t change you / I guess you could' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '0:20 say the same / Can\'t rearrange truth / I\'ve never seen someone' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '0:25 lie like you do / So much, even you start to think it\'s true' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '0:31 Ooh, get me out of this loop, yeah, yeah' },
+        ],
+      },
+      {
+        id: 'pre-chorus-1',
+        label: { en: 'Pre-Chorus 1', vi: 'Pre-Chorus 1 (Tiền Điệp Khúc 1)' },
+        intensity: 0.90,
+        styleNote: {
+          en: 'Open up into driving eighth-note motion building tension through Dmaj7 → Amaj7 before Chorus 1',
+          vi: 'Tăng mật độ quạt đều chuẩn bị bùng nổ vào Điệp khúc 1',
+        },
+        patternOverride: STRUM_ES_GROOVE_4_4,
+        patternNameOverride: {
+          en: 'Neo-Soul Pocket (1↓> ·· 2&↑ 3× 3&↑ 4↓)',
+          vi: 'Quạt Neo-Soul Ngắt Gọn (1↓> ·· 2&↑ 3× 3&↑ 4↓)',
+        },
+        measures: [
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '0:37 Pre-Chorus 1 · So now we play our separate scenes / layin\' on your chest' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '0:42 Now I\'m in my head, wonderin\' how it ends / (I\'ll be the first to say, "I\'m)' },
+        ],
+      },
+      {
+        id: 'chorus-1',
+        label: { en: 'Chorus 1', vi: 'Chorus 1 (Điệp Khúc 1)' },
+        intensity: 1.06,
+        styleNote: {
+          en: 'Full bright eighth-note Chorus bounce accentuating the snare chuck on Beat 2 across "played me like Atari"',
+          vi: 'Quạt móc đơn rộn ràng suốt Điệp khúc 1, nhấn tiếng chập dây ở phách 2',
+        },
+        measures: [
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '0:48 Chorus 1 · sorry" / Now you got me feelin\' sorry / all my demons' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '0:54 all my lies / Yet you played me like Atari' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '0:59 (Now it\'s like I\'m lookin\' in the) mirror / when you\'re in her' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '1:05 (I found a good boy and) he\'s on my side / eternal sunshine, sunshine' },
+        ],
+      },
+      {
+        id: 'verse-2',
+        label: { en: 'Verse 2', vi: 'Verse 2 (Lời 2)' },
+        intensity: 0.80,
+        styleNote: {
+          en: 'Pull back smoothly onto the tight Verse groove ("So I try to wipe my mind")',
+          vi: 'Rút gọn lực tay về lại khuôn quạt ngắt ở Verse 2 ("So I try to wipe my mind")',
+        },
+        patternOverride: STRUM_ES_GROOVE_4_4,
+        patternNameOverride: {
+          en: 'Neo-Soul Pocket (1↓> ·· 2&↑ 3× 3&↑ 4↓)',
+          vi: 'Quạt Neo-Soul Ngắt Gọn (1↓> ·· 2&↑ 3× 3&↑ 4↓)',
+        },
+        measures: [
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '1:11 Verse 2 · So I try to wipe my mind' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '1:16 Just so I feel less insane / Rather feel painless' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '1:22 I\'d rather forget than know, know for sure' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '1:28 What we could\'ve fought through behind this door / close it and move' },
+        ],
+      },
+      {
+        id: 'pre-chorus-2',
+        label: { en: 'Pre-Chorus 2', vi: 'Pre-Chorus 2 (Tiền Điệp Khúc 2)' },
+        intensity: 0.92,
+        styleNote: {
+          en: 'Build smoothly onto the echoed "how it ends, ends, ends" vocal lift',
+          vi: 'Dâng đều cảm xúc qua đoạn lặp "how it ends, ends, ends" vào Điệp khúc 2',
+        },
+        patternOverride: STRUM_ES_GROOVE_4_4,
+        patternNameOverride: {
+          en: 'Neo-Soul Pocket (1↓> ·· 2&↑ 3× 3&↑ 4↓)',
+          vi: 'Quạt Neo-Soul Ngắt Gọn (1↓> ·· 2&↑ 3× 3&↑ 4↓)',
+        },
+        measures: [
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '1:33 Pre-Chorus 2 · So now we play our separate scenes / layin\' on your chest' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '1:39 Now I\'m in my head, wonderin\' how it ends, ends, ends' },
+        ],
+      },
+      {
+        id: 'chorus-2',
+        label: { en: 'Chorus 2', vi: 'Chorus 2 (Điệp Khúc 2)' },
+        intensity: 1.08,
+        styleNote: {
+          en: 'Warm, confident Chorus strums carrying cleanly into the atmospheric Bridge chant',
+          vi: 'Quạt chắc nhịp đầy đặn qua Điệp khúc 2 nối thẳng sang đoạn Bridge',
+        },
+        measures: [
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '1:44 Chorus 2 · sorry" / Now you got me feelin\' sorry / all my demons' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '1:50 all my lies / Yet you played me like Atari' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '1:56 (Now it\'s like I\'m lookin\' in the) mirror / when you\'re in her' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '2:01 (I found a good boy and) he\'s on my side / eternal sunshine, sunshine' },
+        ],
+      },
+      {
+        id: 'bridge',
+        label: { en: 'Bridge ("Won\'t Break, Can\'t Shake")', vi: 'Bridge ("Won\'t Break, Can\'t Shake")' },
+        intensity: 0.96,
+        styleNote: {
+          en: 'Hypnotic rhythmic vocal loop over spacious Dmaj7 ↔ Amaj7 chords setting up the Final Chorus',
+          vi: 'Nhấn chắc từng phách theo câu hát lặp "Won\'t break, can\'t shake / Deep breaths, tight chest"',
+        },
+        measures: [
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '2:07 Bridge · Won\'t break, can\'t shake / This fate, rewrite' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '2:13 Deep breaths, tight chest / Life, death, rewind' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '2:18 Won\'t break, can\'t shake / This fate, rewrite' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '2:24 Deep breaths, tight chest / Life, death (I\'ll be the first to say, "I\'m)' },
+        ],
+      },
+      {
+        id: 'chorus-3',
+        label: { en: 'Final Chorus', vi: 'Điệp Khúc Cuối' },
+        intensity: 1.14,
+        styleNote: {
+          en: 'Peak emotional power with full stacked harmonies before melting into the chanting Outro',
+          vi: 'Điệp khúc cuối đạt đỉnh cao trào với hòa âm dày dặn trước khi sang Outro',
+        },
+        measures: [
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '2:30 Final Chorus · sorry" / Now you got me feelin\' sorry / all my demons' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '2:35 all my lies / Yet you played me like Atari' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '2:41 (Now it\'s like I\'m lookin\' in the) mirror / when you\'re in her' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '2:47 (I found a good boy and) he\'s on my side / eternal sunshine, sunshine' },
+        ],
+      },
+      {
+        id: 'outro',
+        label: { en: 'Outro (Chant & Bell Fade)', vi: 'Outro (Lặp Câu & Chuông Nhỏ Dần)' },
+        styleNote: {
+          en: 'Soft celesta arpeggio / light strum through 3 "Won\'t break, can\'t shake" cycles fading into starry bells at 3:30',
+          vi: 'Rải nhẹ chuông hộp nhạc qua 3 vòng "Won\'t break, can\'t shake" rồi nhỏ dần thanh thản tới 3:30',
+        },
+        patternOverride: STRUM_REM_CHIMES_4_4,
+        patternNameOverride: {
+          en: 'Dreamy Bell Fade Arpeggio (D-G-B-e-B-G-e)',
+          vi: 'Rải Chuông Mơ Màng (D-G-B-e-B-G-e)',
+        },
+        measures: [
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '2:52 Outro · Rewind / Won\'t break, can\'t shake / This fate, rewrite' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '2:58 Deep breaths, tight chest / Life, death, rewind' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '3:04 Won\'t break, can\'t shake / This fate, rewrite' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '3:09 Deep breaths, tight chest / Life, death, rewind' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '3:15 Won\'t break, can\'t shake / This fate, rewrite' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '3:20 Deep breaths, tight chest / Life, death' },
+          { chordId: 'Amaj7', beats: 6, lyricCue: '3:26 (Ambient bell & synth glow fade to 3:30)' },
+        ],
+      },
+    ],
+    fullSongOrder: [
+      'intro',
+      'verse-1',
+      'pre-chorus-1',
+      'chorus-1',
+      'verse-2',
+      'pre-chorus-2',
+      'chorus-2',
+      'bridge',
+      'chorus-3',
       'outro',
     ],
   },
