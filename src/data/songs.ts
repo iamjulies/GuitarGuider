@@ -749,6 +749,14 @@ const STRUM_GRAVE_4_4: StrumBeat[] = [
   { action: 'U', ticks: 1, label: '&' },
 ];
 
+// Summer Walker "Deep" Nocturnal Lo-Fi Trap Groove (4/4 @ 111 BPM): 1(↓>) · 2(×) · 3(↓>) ·· 4&(↑)
+const STRUM_DEEP_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 2, accent: true, label: '1' },
+  { action: 'X', ticks: 2, accent: true, label: '2' },
+  { action: 'D', ticks: 3, accent: true, label: '3' },
+  { action: 'U', ticks: 1, label: '4&' },
+];
+
 export const SONGS: SongDefinition[] = [
   // =========================================================================
   // 1. Olivia Rodrigo — drivers license (4/4 · 72 BPM · Bb Major · Capo 3)
@@ -12215,5 +12223,150 @@ export const SONGS: SongDefinition[] = [
       },
     ],
     fullSongOrder: ['intro', 'chorus-1', 'verse-1', 'bridge', 'post-chorus', 'outro'],
+  },
+  {
+    id: 'summer-deep',
+    title: 'Deep',
+    artist: 'Summer Walker',
+    album: 'Last Day of Summer',
+    year: 2018,
+    vibeColor: '#38bdf8',
+    difficulty: 2,
+    originalKey: 'D# Minor',
+    shapeKey: 'Bm (Capo 4)',
+    capo: 4,
+    timeSignature: '4/4',
+    bpm: 111,
+    style: 'strumming',
+    patternName: {
+      en: 'Nocturnal Trap Pocket (1↓> · 2× · 3↓> ·· 4&↑)',
+      vi: 'Quạt Trap R&B Trầm (1↓> · 2× · 3↓> ·· 4&↑)',
+    },
+    pattern: STRUM_DEEP_4_4,
+    chordsUsed: ['Bm', 'B7', 'Em', 'F#7'],
+    description: {
+      en: 'Moody midnight trap-soul cut with Capo 4 at 111 BPM (Bm → B7 → Em → F#7): glistening bell arpeggio Intro, hushed Verse 1 confession, rising "way too involved" Pre-Chorus, hypnotic "Way too in deep" Chorus, and a 26s ambient synth-chime Outro fading to 1:35.',
+      vi: 'Ca khúc trap-soul trầm lắng với Capo 4 ở 111 BPM (Bm → B7 → Em → F#7): mở đầu bằng chuỗi chuông synth êm dịu, Verse 1 thì thầm sâu lắng, Pre-Chorus chuyển mượt sang Điệp khúc "Way too in deep" và đoạn Outro nhạc nền ngân dài tới 1:35.',
+    },
+    artistNote: {
+      en: 'Capo on the 4th fret turns D# minor into comfortable open/barre shapes centered at fret 2: Bm → B7 → Em → F#7 (UG plays F#7 as x-x-4-3-2-0 with open high E!). Switch to soft treble bell arpeggios for the Intro and 26-second ambient Outro chime fade.',
+      vi: 'Kẹp Capo ngăn 4 để chơi tông D#m cực gọn qua 4 hợp âm Bm → B7 → Em → F#7 (thế F#7 trong tab UG là x-x-4-3-2-0 buông dây 1 rất dễ bấm). Rải nhẹ tiếng chuông dây treble ở Intro và đoạn Outro 26 giây.',
+    },
+    sections: [
+      {
+        id: 'intro',
+        label: { en: 'Intro (Ambient Synth Bells)', vi: 'Intro (Chuông Synth Mở Đầu)' },
+        intensity: 0.72,
+        styleNote: {
+          en: 'Arpeggiate D-G-B-e gently through the hypnotic 4-bar chord cycle before Summer whispers "Trust me"',
+          vi: 'Rải nhẹ D-G-B-e qua trọn 4 ô nhịp mở đầu tạo không khí trầm lắng trước khi vào câu "Trust me"',
+        },
+        patternOverride: STRUM_REM_CHIMES_4_4,
+        patternNameOverride: {
+          en: 'Nocturnal Bell Arpeggio (D-G-B-e-B-G-e)',
+          vi: 'Rải Chuông Đêm (D-G-B-e-B-G-e)',
+        },
+        measures: [
+          { chordId: 'Bm', beats: 4, lyricCue: '0:00 Intro · Floating bell chimes (Bm)' },
+          { chordId: 'Bm', beats: 2, lyricCue: '0:02 Nocturnal groove (Bm)' },
+          { chordId: 'B7', beats: 2, lyricCue: '0:03 Subtle lift (B7)' },
+          { chordId: 'Em', beats: 4, lyricCue: '0:04 Lush minor cushion (Em)' },
+          { chordId: 'Em', beats: 2, lyricCue: '0:06 Deep sub shimmer (Em)' },
+          { chordId: 'F#7', beats: 2, lyricCue: '0:08 Dominant V7 pickup (F#7)' },
+        ],
+      },
+      {
+        id: 'verse-1',
+        label: { en: 'Verse', vi: 'Verse (Lời)' },
+        intensity: 0.80,
+        styleNote: {
+          en: 'Soft half-time trap pocket supporting intimate double-tracked vocals ("Trust me, trust me")',
+          vi: 'Khóa nhịp trầm đều đặn theo giọng hát thủ thỉ trong suốt 16 ô nhịp của Verse',
+        },
+        measures: [
+          { chordId: 'Bm', beats: 4, lyricCue: '0:09 Verse · Trust me,' },
+          { chordId: 'B7', beats: 4, lyricCue: '0:11 trust me' },
+          { chordId: 'Em', beats: 4, lyricCue: '0:13 I don\'t like being alone' },
+          { chordId: 'Em', beats: 4, lyricCue: '0:15 Thinking bout ringing your' },
+          { chordId: 'Bm', beats: 4, lyricCue: '0:17 line' },
+          { chordId: 'Bm', beats: 4, lyricCue: '0:19 I wish you would come home' },
+          { chordId: 'B7', beats: 4, lyricCue: '0:22 But I\'m just tryna' },
+          { chordId: 'Em', beats: 4, lyricCue: '0:24 balance my space / protect my space (Oh)' },
+          { chordId: 'Bm', beats: 8, lyricCue: '0:26 I don\'t really need the pain' },
+          { chordId: 'B7', beats: 8, lyricCue: '0:30 But I love to feel the pain' },
+          { chordId: 'Em', beats: 8, lyricCue: '0:35 Maybe I could use a break' },
+          { chordId: 'Em', beats: 4, lyricCue: '0:39 So we just might have to wait (Oh)' },
+          { chordId: 'F#7', beats: 4, lyricCue: '0:41 (V7 turnaround into Pre-Chorus)' },
+        ],
+      },
+      {
+        id: 'pre-chorus',
+        label: { en: 'Pre-Chorus', vi: 'Pre-Chorus (Tiền Điệp Khúc)' },
+        intensity: 0.94,
+        styleNote: {
+          en: 'Open dynamics steadily across Bm → B7 → Em → F#7 ("way too in love / way too involved")',
+          vi: 'Mở lực tay rõ hơn qua từng ô nhịp để chuẩn bị vào Điệp khúc',
+        },
+        measures: [
+          { chordId: 'Bm', beats: 4, lyricCue: '0:43 Pre-Chorus · \'Cause we\'re way too in love,' },
+          { chordId: 'B7', beats: 4, lyricCue: '0:45 just to fuck and let go' },
+          { chordId: 'Em', beats: 4, lyricCue: '0:48 \'Cause we\'re way too involved,' },
+          { chordId: 'F#7', beats: 4, lyricCue: '0:50 just to cut and not call' },
+        ],
+      },
+      {
+        id: 'chorus',
+        label: { en: 'Chorus', vi: 'Chorus (Điệp Khúc)' },
+        intensity: 1.06,
+        styleNote: {
+          en: 'Rich layered harmony strums riding cleanly over each 4-beat bar on "Way too in deep"',
+          vi: 'Quạt đầy đặn từng ô nhịp tôn lên điệp khúc "Way too in deep"',
+        },
+        measures: [
+          { chordId: 'Bm', beats: 4, lyricCue: '0:52 Chorus · Way too in deep (Deep)' },
+          { chordId: 'B7', beats: 4, lyricCue: '0:54 Way too in deep' },
+          { chordId: 'Em', beats: 4, lyricCue: '0:56 Way too in deep (Deep)' },
+          { chordId: 'F#7', beats: 4, lyricCue: '0:58 Way too in deep (Oh)' },
+          { chordId: 'Bm', beats: 4, lyricCue: '1:01 Wish I could call,' },
+          { chordId: 'B7', beats: 4, lyricCue: '1:03 wish I could call and go home' },
+          { chordId: 'Em', beats: 4, lyricCue: '1:05 (Oh no no no)' },
+          { chordId: 'F#7', beats: 4, lyricCue: '1:07 We can\'t even let it go' },
+        ],
+      },
+      {
+        id: 'outro',
+        label: { en: 'Outro (Extended Chime Fade)', vi: 'Outro (Chuông Synth Tắt Dần)' },
+        styleNote: {
+          en: 'Return to delicate D-G-B-e chimes across 3 full cycles as drums melt away at 1:26 and bells fade out to 1:35',
+          vi: 'Quay về rải chuông D-G-B-e qua 3 vòng hòa âm kết, trống rút ra lúc 1:26 để tiếng chuông tan dần tới 1:35',
+        },
+        patternOverride: STRUM_REM_CHIMES_4_4,
+        patternNameOverride: {
+          en: 'Ambient Outro Bell Fade (D-G-B-e-B-G-e)',
+          vi: 'Rải Chuông Mơ Màng (D-G-B-e-B-G-e)',
+        },
+        measures: [
+          { chordId: 'Bm', beats: 4, lyricCue: '1:09 Outro · Instrumental groove & synth pad (Bm)' },
+          { chordId: 'Bm', beats: 2, lyricCue: '1:11 Beat sustain (Bm)' },
+          { chordId: 'B7', beats: 2, lyricCue: '1:12 Subtle shift (B7)' },
+          { chordId: 'Em', beats: 4, lyricCue: '1:14 Em ambient wash (Em)' },
+          { chordId: 'Em', beats: 2, lyricCue: '1:16 Turnaround (Em)' },
+          { chordId: 'F#7', beats: 2, lyricCue: '1:17 Chime cycle 2 pickup (F#7)' },
+          { chordId: 'Bm', beats: 4, lyricCue: '1:18 Sparkling high bell chimes enter (Bm)' },
+          { chordId: 'Bm', beats: 2, lyricCue: '1:21 Chime shimmer (Bm)' },
+          { chordId: 'B7', beats: 2, lyricCue: '1:22 Chime shimmer (B7)' },
+          { chordId: 'Em', beats: 4, lyricCue: '1:23 Warm bell drift (Em)' },
+          { chordId: 'Em', beats: 2, lyricCue: '1:25 Drums fade out cleanly (Em)' },
+          { chordId: 'F#7', beats: 2, lyricCue: '1:26 Solo chimes begin (F#7)' },
+          { chordId: 'Bm', beats: 4, lyricCue: '1:26 Final solo ambient chime cycle (Bm)' },
+          { chordId: 'Bm', beats: 2, lyricCue: '1:29 Soft bell echo (Bm)' },
+          { chordId: 'B7', beats: 2, lyricCue: '1:30 Soft bell echo (B7)' },
+          { chordId: 'Em', beats: 4, lyricCue: '1:31 Peaceful Em shimmer (Em)' },
+          { chordId: 'Em', beats: 2, lyricCue: '1:33 Gentle tail (Em)' },
+          { chordId: 'F#7', beats: 2, lyricCue: '1:34 Final bell echo fade to 1:35 (F#7)' },
+        ],
+      },
+    ],
+    fullSongOrder: ['intro', 'verse-1', 'pre-chorus', 'chorus', 'outro'],
   },
 ];

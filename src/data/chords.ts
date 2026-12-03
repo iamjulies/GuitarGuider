@@ -1507,6 +1507,21 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Thế mở cực dễ bấm (0-1-2-0-3-0): chỉ cần 3 ngón 1-2-3 ở A-1, D-2, B-3 và để buông 3 dây E, G, e.',
     },
   },
+  'F#7': {
+    id: 'F#7',
+    name: 'F#7',
+    fullName: { en: 'F# Dominant 7 (UG Open-e Shape)', vi: 'Fa# 7 (Thế Dây Buông e)' },
+    difficulty: 'intermediate',
+    frets: [-1, -1, 4, 3, 2, 0],
+    fingers: [0, 0, 3, 2, 1, 0],
+    pitchClasses: [6, 10, 1, 4], // F#, A#, C#, E
+    rootPc: 6,
+    vibeTag: { en: 'Soulful V7 Pull · "Deep" (Capo 4)', vi: 'Bậc V7 Hút Về Bm · "Deep"' },
+    tip: {
+      en: 'Exact UG F#7 voicing (x-x-4-3-2-0): form a staircase down with ring (3) on D-4, middle (2) on G-3, index (1) on B-2, and let open high e ring (or barre 2-4-2-3-2-2).',
+      vi: 'Đúng thế bấm UG (x-x-4-3-2-0): xếp 3 ngón 3-2-1 bậc thang ở D-4, G-3, B-2 và để dây e buông (hoặc chặn 2-4-2-3-2-2 nếu muốn tiếng trầm dày).',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -1608,6 +1623,7 @@ export const CHORD_ORDER = [
   'Ebmaj7',
   'Gb6',
   'Em7b5',
+  'F#7',
 ];
 
 const FLAT_ENHARMONICS: Record<string, string> = {
