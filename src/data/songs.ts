@@ -362,13 +362,13 @@ const STRUM_SUPERNATURAL_4_4: StrumBeat[] = [
   { action: 'U', ticks: 2, label: '4' },
 ];
 
-// Ariana Grande "R.E.M" Dreamy Doo-Wop R&B Pocket (4/4): 1(↓>) ·· 2(×) · 3(↓>) &(↑) 4(×)
+// Ariana Grande "R.E.M" Velvet Neo-Soul Pluck-Roll (4/4 @ 79 BPM):
+// Spacious Bass (1) + sustaining upward Roll (1&↑) across beat 2, warm sweep (3↓), and bell B (4)
 const STRUM_REM_GROOVE_4_4: StrumBeat[] = [
-  { action: 'D', ticks: 2, accent: true, label: '1' },
-  { action: 'X', ticks: 2, accent: true, label: '2' },
-  { action: 'D', ticks: 1, accent: true, label: '3' },
-  { action: 'U', ticks: 1, label: '&' },
-  { action: 'X', ticks: 2, accent: true, label: '4' },
+  { action: 'P', ticks: 1, stringIdx: 0, accent: true, label: 'Bass' },
+  { action: 'U', ticks: 3, accent: true, label: 'Roll' },
+  { action: 'D', ticks: 2, label: '3' },
+  { action: 'P', ticks: 2, stringIdx: 4, label: 'B' },
 ];
 
 // "R.E.M" Ethereal Music-Box Celesta Outro Arpeggio (4/4): D(1>) G(&) B(2) e(&>) · B(3) G(&) e(4>) ·
@@ -382,25 +382,22 @@ const STRUM_REM_CHIMES_4_4: StrumBeat[] = [
   { action: 'P', stringIdx: 5, ticks: 2, label: 'e' },
 ];
 
-// Ariana Grande "eternal sunshine" Tight Neo-Soul Synth Groove (4/4): 1(↓>) ·· 2&(↑) 3(×) 3&(↑) 4(↓)
+// Ariana Grande "eternal sunshine" Silk Neo-Soul Rhodes Pluck-Roll (4/4 @ 85 BPM): 1(Bass) 1&(Roll↑) · 2&(B) · 3(G) · 4(e)
 const STRUM_ES_GROOVE_4_4: StrumBeat[] = [
-  { action: 'D', ticks: 3, accent: true, label: '1' },
-  { action: 'U', ticks: 1, label: '2&' },
-  { action: 'X', ticks: 1, accent: true, label: '3' },
-  { action: 'U', ticks: 1, label: '&' },
-  { action: 'D', ticks: 2, label: '4' },
+  { action: 'P', ticks: 1, stringIdx: 0, accent: true, label: 'Bass' },
+  { action: 'U', ticks: 2, accent: true, label: 'Roll' },
+  { action: 'P', ticks: 1, stringIdx: 4, label: 'B' },
+  { action: 'P', ticks: 2, stringIdx: 3, label: 'G' },
+  { action: 'P', ticks: 2, stringIdx: 5, label: 'e' },
 ];
 
-// "eternal sunshine" Bright Electro-R&B Chorus (4/4): 1(↓>) &(↑) 2(×) &(↑) 3(↓>) &(↑) 4(↓) &(↑)
+// "eternal sunshine" Lush Dream-Pop Chorus Swell (4/4 @ 85 BPM): 1(↓>) ·· 2&(↑) 3(↓>) &(↑) 4(↓)
 const STRUM_ES_CHORUS_4_4: StrumBeat[] = [
-  { action: 'D', ticks: 1, accent: true, label: '1' },
-  { action: 'U', ticks: 1, label: '&' },
-  { action: 'X', ticks: 1, accent: true, label: '2' },
-  { action: 'U', ticks: 1, label: '&' },
+  { action: 'D', ticks: 3, accent: true, label: '1' },
+  { action: 'U', ticks: 1, label: '2&' },
   { action: 'D', ticks: 1, accent: true, label: '3' },
   { action: 'U', ticks: 1, label: '&' },
-  { action: 'D', ticks: 1, label: '4' },
-  { action: 'U', ticks: 1, label: '&' },
+  { action: 'D', ticks: 2, label: '4' },
 ];
 
 // UG ("pete davidson" · 90 BPM Simple Soul Groove): 1(↓>) · 2(↓) · 3(↓>) · 4(↓) &(↑)
@@ -10829,20 +10826,20 @@ export const SONGS: SongDefinition[] = [
     capo: 0,
     timeSignature: '4/4',
     bpm: 79,
-    style: 'strumming',
+    style: 'arpeggio',
     patternName: {
-      en: 'Doo-Wop R&B Pocket (1↓> · 2× · 3↓> &↑ 4×)',
-      vi: 'Nhịp R&B Doo-Wop Thả Lỏng (1↓> · 2× · 3↓> &↑ 4×)',
+      en: 'Velvet Neo-Soul Pluck-Roll (1Bass · 1&↑ · 3↓ · 4B)',
+      vi: 'Rải & Chải Neo-Soul Mượt (1Bass · 1&↑ · 3↓ · 4B)',
     },
     pattern: STRUM_REM_GROOVE_4_4,
     chordsUsed: ['Cm7', 'Fm7', 'Dbm7', 'Ebm7'],
     description: {
-      en: 'Lush 79 BPM neo-soul doo-wop dreamscape built on four movable minor-7th shapes (Cm7 · Fm7 · Dbm7 · Ebm7): crisp clap-backbeat verses, signature N.C. "Before you speak, don\'t move" drops, chromatic Cm7 → Dbm7 → Ebm7 → Fm7 slides, and a 33-second music-box chimes outro.',
-      vi: 'Bản R&B/Doo-Wop 79 BPM mơ màng xoay quanh 4 hợp âm thứ 7 (Cm7 · Fm7 · Dbm7 · Ebm7): nhịp búng ngắt gọn ở Verse, điểm ngưng N.C. "Before you speak, don\'t move" đặc trưng, chuỗi trượt màu Cm7 → Dbm7 → Ebm7 → Fm7 và đoạn kết hộp nhạc kéo dài tới 4:06.',
+      en: 'Lush 79 BPM neo-soul doo-wop dreamscape built on four movable minor-7th shapes (Cm7 · Fm7 · Dbm7 · Ebm7): warm spacious Bass-Roll pocket replacing dry strums, signature N.C. "Before you speak, don\'t move" drops, chromatic Cm7 → Dbm7 → Ebm7 → Fm7 slides, and a 33-second music-box chimes outro.',
+      vi: 'Bản R&B/Doo-Wop 79 BPM mơ màng xoay quanh 4 hợp âm thứ 7 (Cm7 · Fm7 · Dbm7 · Ebm7): điệu rải-chải Bass-Roll Neo-Soul thưa êm, điểm ngưng N.C. "Before you speak, don\'t move" đặc trưng, chuỗi trượt màu Cm7 → Dbm7 → Ebm7 → Fm7 và đoạn kết hộp nhạc kéo dài tới 4:06.',
     },
     artistNote: {
-      en: 'Use the exact same Am7-barre grip at fret 3 (Cm7) and slide smoothly up 1 fret (Dbm7, fret 4) and 3 frets (Ebm7, fret 6) before grabbing Fm7! Watch every sudden N.C. cutoff right on "Before you speak, don\'t move" and the Verse 3 stop-time bars (2:20 & 2:50).',
-      vi: 'Giữ nguyên thế tay Am7 chặn ở ngăn 3 (Cm7) để trượt mượt lên ngăn 4 (Dbm7) và ngăn 6 (Ebm7)! Nhớ ngắt sạch toàn bộ tiếng đàn sang N.C. ở câu "Before you speak, don\'t move" trong mỗi Điệp khúc và các đoạn ngưng ở Verse 3 (2:20 & 2:50).',
+      en: 'Use the exact same Am7-barre grip at fret 3 (Cm7) and slide smoothly up 1 fret (Dbm7, fret 4) and 3 frets (Ebm7, fret 6) before grabbing Fm7! Pluck the Bass root, sweep upward gently on 1& to let each 7th chord bloom like Rhodes keys, and watch the N.C. stops at "Before you speak, don\'t move" and Verse 3 (2:20 & 2:50).',
+      vi: 'Giữ nguyên thế tay Am7 chặn ở ngăn 3 (Cm7) để trượt mượt lên ngăn 4 (Dbm7) và ngăn 6 (Ebm7)! Gảy nốt Bass ở phách 1 rồi chải nhẹ dây treble lên (1&) để hợp âm ngân mềm như phím đàn Rhodes; nhớ ngưng sạch N.C. tại câu "Before you speak, don\'t move" và 2 chỗ dừng ở Verse 3 (2:20 & 2:50).',
     },
     sections: [
       {
@@ -10850,8 +10847,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Intro ("Mhm")', vi: 'Intro (Nhịp Trống & "Mhm")' },
         intensity: 0.74,
         styleNote: {
-          en: 'Lock straight into the laid-back 79 BPM backbeat clap over Cm7 before "Last night"',
-          vi: 'Bắt ngay nhịp vỗ tay R&B chậm rãi 79 BPM trên Cm7 trước khi vào câu "Last night"',
+          en: 'Let the laid-back 79 BPM neo-soul Bass-Roll pocket breathe softly over Cm7 before "Last night"',
+          vi: 'Thả rải & chải Neo-Soul êm dịu 79 BPM trên Cm7 trước khi vào câu "Last night"',
         },
         measures: [
           { chordId: 'Cm7', beats: 8, lyricCue: '0:00 Intro · Crisp doo-wop R&B beat & "Mhm" hums (Cm7)' },
@@ -10862,8 +10859,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Verse 1', vi: 'Verse 1 (Lời 1)' },
         intensity: 0.80,
         styleNote: {
-          en: 'Warm Cm7 ↔ Fm7 pocket with a silky chromatic climb Cm7 → Dbm7 → Ebm7 → Fm7 at 0:33',
-          vi: 'Quạt gọn Cm7 ↔ Fm7, chú ý lướt mượt từng phách Cm7 → Dbm7 → Ebm7 → Fm7 ở 0:33',
+          en: 'Smooth Cm7 ↔ Fm7 pluck-roll pocket with a silky chromatic climb Cm7 → Dbm7 → Ebm7 → Fm7 at 0:33',
+          vi: 'Rải-chải Cm7 ↔ Fm7 êm ái, lướt mượt từng phách Cm7 → Dbm7 → Ebm7 → Fm7 ở 0:33',
         },
         measures: [
           { chordId: 'Cm7', beats: 4, lyricCue: '0:06 Verse 1 · Last night,' },
@@ -10884,8 +10881,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Chorus 1', vi: 'Chorus 1 (Điệp Khúc 1)' },
         intensity: 1.06,
         styleNote: {
-          en: 'Mute cleanly for 4 beats N.C. on "Before you speak, don\'t move", then cushion "Wake up" across Cm7 → Fm7 → Ebm7',
-          vi: 'Ngưng N.C. 4 phách ở câu mở đầu rồi quạt êm dày nhịp "Wake up" qua Cm7 → Fm7 → Ebm7',
+          en: 'Cut cleanly for 4 beats N.C. on "Before you speak, don\'t move", then cushion "Wake up" across flowing Cm7 → Fm7 → Ebm7 rolls',
+          vi: 'Ngưng N.C. 4 phách ở câu mở đầu rồi chải hợp âm dày ấm theo "Wake up" qua Cm7 → Fm7 → Ebm7',
         },
         measures: [
           { chordId: 'N.C.', beats: 4, lyricCue: '0:39 Chorus 1 · Before you speak, don\'t move (N.C. drop)' },
@@ -10900,8 +10897,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Verse 2', vi: 'Verse 2 (Lời 2)' },
         intensity: 0.82,
         styleNote: {
-          en: 'Tight melodic talk-singing pocket gliding through Ebm7 ("not a picture") and Dbm7 ("wedding bells")',
-          vi: 'Giữ nhịp R&B chắc chắn qua đoạn hát nhanh, đổi màu sang Ebm7 (1:34) và Dbm7 (1:46)',
+          en: 'Relaxed neo-soul pluck-roll gliding smoothly through Ebm7 ("not a picture") and Dbm7 ("wedding bells")',
+          vi: 'Giữ groove Neo-Soul thưa êm qua đoạn hát nhanh, đổi màu sang Ebm7 (1:34) và Dbm7 (1:46)',
         },
         measures: [
           { chordId: 'Cm7', beats: 8, lyricCue: '1:04 Verse 2 · "Excuse me, uhm, I love you" / conversation, trouble' },
@@ -10919,8 +10916,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Chorus 2', vi: 'Chorus 2 (Điệp Khúc 2)' },
         intensity: 1.08,
         styleNote: {
-          en: 'Sharp 4-beat N.C. drop, full "Wake up" choir swells, and rapid chromatic Cm7 → Dbm7 → Ebm7 → Fm7 slide at 2:08',
-          vi: 'Ngưng 4 phách N.C. sắc nét, mở rộng tiếng đàn rồi trượt hợp âm Cm7 → Dbm7 → Ebm7 → Fm7 ở 2:08',
+          en: 'Clean 4-beat N.C. drop, full "Wake up" choir harmonies, and silky chromatic Cm7 → Dbm7 → Ebm7 → Fm7 slide at 2:08',
+          vi: 'Ngưng 4 phách N.C. sắc nét, mở rộng độ ngân rồi trượt hợp âm Cm7 → Dbm7 → Ebm7 → Fm7 ở 2:08',
         },
         measures: [
           { chordId: 'N.C.', beats: 4, lyricCue: '1:52 Chorus 2 · Before you speak, don\'t move (N.C. drop)' },
@@ -11033,18 +11030,18 @@ export const SONGS: SongDefinition[] = [
     bpm: 85,
     style: 'strumming',
     patternName: {
-      en: 'Electro-R&B Synth Drive (1↓> &↑ 2× &↑ · 3↓> &↑ 4↓ &↑)',
-      vi: 'Quạt Synth-R&B Mượt (1↓> &↑ 2× &↑ · 3↓> &↑ 4↓ &↑)',
+      en: 'Lush Dream-Pop Swell (1↓> ·· 2&↑ 3↓> &↑ 4↓)',
+      vi: 'Quạt Synth-Pop Mượt Êm (1↓> ·· 2&↑ 3↓> &↑ 4↓)',
     },
     pattern: STRUM_ES_CHORUS_4_4,
     chordsUsed: ['Dmaj7', 'Amaj7'],
     description: {
-      en: 'Hypnotic 2-chord neo-soul synth-pop title track at 85 BPM (Dmaj7 ↔ Amaj7): opening 4-beat N.C. lo-fi dialogue clip, anticipated Rhodes grooves in Verses, bright dynamic Chorus lifts, hypnotic "Won\'t break, can\'t shake" Bridge & 3-cycle chant Outro.',
-      vi: 'Ca khúc chủ đề Synth-Pop/R&B 85 BPM mê hoặc chỉ với 2 hợp âm màu jazz (Dmaj7 ↔ Amaj7): mở đầu đoạn thoại N.C. 4 phách, Verse quạt ngắt nhịp chắc gọn, Điệp khúc bùng sáng rộn ràng, đoạn Bridge & Outro lặp đắt giá "Won\'t break, can\'t shake" kéo dài tới 3:30.',
+      en: 'Hypnotic 2-chord neo-soul synth-pop title track at 85 BPM (Dmaj7 ↔ Amaj7): opening 4-beat N.C. dialogue clip, silky Rhodes Bass-Roll plucks in Verses, lush dream-pop Chorus swells, hypnotic "Won\'t break, can\'t shake" Bridge & even 14-bar chime Outro fading to 3:30.',
+      vi: 'Ca khúc chủ đề Synth-Pop/R&B 85 BPM mê hoặc chỉ với 2 hợp âm màu jazz (Dmaj7 ↔ Amaj7): mở đầu đoạn thoại N.C. 4 phách, Verse rải-chải Rhodes êm mượt, Điệp khúc quạt rộng nhẹ nhàng, Bridge & Outro 14 ô nhịp chẵn lặp "Won\'t break, can\'t shake" nhỏ dần tới 3:30.',
     },
     artistNote: {
-      en: 'Only two lush major-7th voicings — Dmaj7 (x-x-0-2-2-2) and Amaj7 (x-0-2-1-2-0) — drive the entire song! Keep dynamics crisp: wait 4 beats of N.C. for the opening conversation clip, lock the tight chuck groove on Verses, bloom wide open in the Choruses, and let the final ambient bells ring out softly.',
-      vi: 'Chỉ xoay quanh đúng 2 hợp âm màu jazz ấm áp là Dmaj7 (x-x-0-2-2-2) và Amaj7 (x-0-2-1-2-0)! Hãy tạo độ tương phản lực tay: chừa 4 phách N.C. đoạn thoại mở đầu, quạt ngắt gọn ở Verse, mở sáng cả 6 dây ở Điệp khúc và thả nhẹ tiếng chuông cuối bài.',
+      en: 'Only two lush major-7th voicings — Dmaj7 (x-x-0-2-2-2) and Amaj7 (x-0-2-1-2-0) — carry the entire track! Let Dmaj7 ↔ Amaj7 ring effortlessly without harsh mutes: float the Rhodes-style Bass-Roll pluck in Verses, open into 1↓> ·· 2&↑ 3↓> &↑ 4↓ swells on Choruses, and let the final bell chimes fade cleanly into N.C. at 3:26.',
+      vi: 'Chỉ xoay quanh đúng 2 hợp âm màu jazz ấm áp là Dmaj7 (x-x-0-2-2-2) và Amaj7 (x-0-2-1-2-0)! Hãy giữ cảm giác êm mượt như phím Rhodes: chừa 4 phách N.C. đoạn thoại mở đầu, rải-chải Bass-Roll ở Verse, mở sáng tự nhiên ở Điệp khúc và thả nhẹ tiếng chuông cuối sang N.C. ở 3:26.',
     },
     sections: [
       {
@@ -11071,13 +11068,13 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Verse 1', vi: 'Verse 1 (Lời 1)' },
         intensity: 0.78,
         styleNote: {
-          en: 'Tight neo-soul pocket across 8-beat holds of Dmaj7 ↔ Amaj7 (vocals lead slightly ahead of beat 1)',
-          vi: 'Quạt ngắt gọn kiểu Neo-Soul qua từng vòng 8 phách Dmaj7 ↔ Amaj7',
+          en: 'Silky neo-soul Bass-Roll pluck across 8-beat holds of Dmaj7 ↔ Amaj7 (vocals lead slightly ahead of beat 1)',
+          vi: 'Rải-chải Bass-Roll Neo-Soul mượt mà qua từng vòng 8 phách Dmaj7 ↔ Amaj7',
         },
         patternOverride: STRUM_ES_GROOVE_4_4,
         patternNameOverride: {
-          en: 'Neo-Soul Pocket (1↓> ·· 2&↑ 3× 3&↑ 4↓)',
-          vi: 'Quạt Neo-Soul Ngắt Gọn (1↓> ·· 2&↑ 3× 3&↑ 4↓)',
+          en: 'Silk Rhodes Pluck-Roll (1Bass 1&↑ · 2&B · 3G · 4e)',
+          vi: 'Rải & Chải Rhodes Mượt (1Bass 1&↑ · 2&B · 3G · 4e)',
         },
         measures: [
           { chordId: 'Dmaj7', beats: 8, lyricCue: '0:14 Verse 1 · say / We both know I couldn\'t change you / I guess you could' },
@@ -11091,13 +11088,13 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Pre-Chorus 1', vi: 'Pre-Chorus 1 (Tiền Điệp Khúc 1)' },
         intensity: 0.90,
         styleNote: {
-          en: 'Open up into driving eighth-note motion building tension through Dmaj7 → Amaj7 before Chorus 1',
-          vi: 'Tăng mật độ quạt đều chuẩn bị bùng nổ vào Điệp khúc 1',
+          en: 'Let treble roll swells lift gently across Dmaj7 → Amaj7 into Chorus 1',
+          vi: 'Tăng nhẹ độ ngân qua vòng Dmaj7 → Amaj7 để mở vào Điệp khúc 1',
         },
         patternOverride: STRUM_ES_GROOVE_4_4,
         patternNameOverride: {
-          en: 'Neo-Soul Pocket (1↓> ·· 2&↑ 3× 3&↑ 4↓)',
-          vi: 'Quạt Neo-Soul Ngắt Gọn (1↓> ·· 2&↑ 3× 3&↑ 4↓)',
+          en: 'Silk Rhodes Pluck-Roll (1Bass 1&↑ · 2&B · 3G · 4e)',
+          vi: 'Rải & Chải Rhodes Mượt (1Bass 1&↑ · 2&B · 3G · 4e)',
         },
         measures: [
           { chordId: 'Dmaj7', beats: 8, lyricCue: '0:37 Pre-Chorus 1 · So now we play our separate scenes / layin\' on your chest' },
@@ -11109,8 +11106,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Chorus 1', vi: 'Chorus 1 (Điệp Khúc 1)' },
         intensity: 1.06,
         styleNote: {
-          en: 'Full bright eighth-note Chorus bounce accentuating the snare chuck on Beat 2 across "played me like Atari"',
-          vi: 'Quạt móc đơn rộn ràng suốt Điệp khúc 1, nhấn tiếng chập dây ở phách 2',
+          en: 'Open into lush flowing Chorus swells across Dmaj7 ↔ Amaj7 on "played me like Atari"',
+          vi: 'Mở sáng hợp âm đều êm qua Dmaj7 ↔ Amaj7 suốt Điệp khúc 1',
         },
         measures: [
           { chordId: 'Dmaj7', beats: 8, lyricCue: '0:48 Chorus 1 · sorry" / Now you got me feelin\' sorry / all my demons' },
@@ -11124,13 +11121,13 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Verse 2', vi: 'Verse 2 (Lời 2)' },
         intensity: 0.80,
         styleNote: {
-          en: 'Pull back smoothly onto the tight Verse groove ("So I try to wipe my mind")',
-          vi: 'Rút gọn lực tay về lại khuôn quạt ngắt ở Verse 2 ("So I try to wipe my mind")',
+          en: 'Pull smoothly back onto the silky Rhodes Bass-Roll ("So I try to wipe my mind")',
+          vi: 'Thu gọn về điệu rải-chải Rhodes êm dịu cho Verse 2 ("So I try to wipe my mind")',
         },
         patternOverride: STRUM_ES_GROOVE_4_4,
         patternNameOverride: {
-          en: 'Neo-Soul Pocket (1↓> ·· 2&↑ 3× 3&↑ 4↓)',
-          vi: 'Quạt Neo-Soul Ngắt Gọn (1↓> ·· 2&↑ 3× 3&↑ 4↓)',
+          en: 'Silk Rhodes Pluck-Roll (1Bass 1&↑ · 2&B · 3G · 4e)',
+          vi: 'Rải & Chải Rhodes Mượt (1Bass 1&↑ · 2&B · 3G · 4e)',
         },
         measures: [
           { chordId: 'Dmaj7', beats: 8, lyricCue: '1:11 Verse 2 · So I try to wipe my mind' },
@@ -11149,8 +11146,8 @@ export const SONGS: SongDefinition[] = [
         },
         patternOverride: STRUM_ES_GROOVE_4_4,
         patternNameOverride: {
-          en: 'Neo-Soul Pocket (1↓> ·· 2&↑ 3× 3&↑ 4↓)',
-          vi: 'Quạt Neo-Soul Ngắt Gọn (1↓> ·· 2&↑ 3× 3&↑ 4↓)',
+          en: 'Silk Rhodes Pluck-Roll (1Bass 1&↑ · 2&B · 3G · 4e)',
+          vi: 'Rải & Chải Rhodes Mượt (1Bass 1&↑ · 2&B · 3G · 4e)',
         },
         measures: [
           { chordId: 'Dmaj7', beats: 8, lyricCue: '1:33 Pre-Chorus 2 · So now we play our separate scenes / layin\' on your chest' },
@@ -11162,8 +11159,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Chorus 2', vi: 'Chorus 2 (Điệp Khúc 2)' },
         intensity: 1.08,
         styleNote: {
-          en: 'Warm, confident Chorus strums carrying cleanly into the atmospheric Bridge chant',
-          vi: 'Quạt chắc nhịp đầy đặn qua Điệp khúc 2 nối thẳng sang đoạn Bridge',
+          en: 'Warm, confident Chorus swells carrying smoothly into the atmospheric Bridge chant',
+          vi: 'Chải dây đầy đặn êm ái qua Điệp khúc 2 nối thẳng sang đoạn Bridge',
         },
         measures: [
           { chordId: 'Dmaj7', beats: 8, lyricCue: '1:44 Chorus 2 · sorry" / Now you got me feelin\' sorry / all my demons' },
@@ -11177,8 +11174,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Bridge ("Won\'t Break, Can\'t Shake")', vi: 'Bridge ("Won\'t Break, Can\'t Shake")' },
         intensity: 0.96,
         styleNote: {
-          en: 'Hypnotic rhythmic vocal loop over spacious Dmaj7 ↔ Amaj7 chords setting up the Final Chorus',
-          vi: 'Nhấn chắc từng phách theo câu hát lặp "Won\'t break, can\'t shake / Deep breaths, tight chest"',
+          en: 'Hypnotic rhythmic vocal loop over spacious Dmaj7 ↔ Amaj7 swells setting up the Final Chorus',
+          vi: 'Giữ nhịp thoáng rộng theo câu hát lặp "Won\'t break, can\'t shake / Deep breaths, tight chest"',
         },
         measures: [
           { chordId: 'Dmaj7', beats: 8, lyricCue: '2:07 Bridge · Won\'t break, can\'t shake / This fate, rewrite' },
@@ -11192,8 +11189,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Final Chorus', vi: 'Điệp Khúc Cuối' },
         intensity: 1.14,
         styleNote: {
-          en: 'Peak emotional power with full stacked harmonies before melting into the chanting Outro',
-          vi: 'Điệp khúc cuối đạt đỉnh cao trào với hòa âm dày dặn trước khi sang Outro',
+          en: 'Peak emotional power with full stacked harmonies before melting into the celesta chime Outro',
+          vi: 'Điệp khúc cuối đạt đỉnh cao trào với hòa âm dày dặn trước khi thả chuông Outro',
         },
         measures: [
           { chordId: 'Dmaj7', beats: 8, lyricCue: '2:30 Final Chorus · sorry" / Now you got me feelin\' sorry / all my demons' },
@@ -11206,8 +11203,8 @@ export const SONGS: SongDefinition[] = [
         id: 'outro',
         label: { en: 'Outro (Chant & Bell Fade)', vi: 'Outro (Lặp Câu & Chuông Nhỏ Dần)' },
         styleNote: {
-          en: 'Soft celesta arpeggio / light strum through 3 "Won\'t break, can\'t shake" cycles fading into starry bells at 3:30',
-          vi: 'Rải nhẹ chuông hộp nhạc qua 3 vòng "Won\'t break, can\'t shake" rồi nhỏ dần thanh thản tới 3:30',
+          en: 'Soft celesta arpeggio across two "Won\'t break, can\'t shake" cycles, lingering Dmaj7 → Amaj7 shimmer, and 8-beat N.C. reverb fade to 3:30',
+          vi: 'Rải nhẹ chuông hộp nhạc qua 2 vòng "Won\'t break, can\'t shake", thả ngân Dmaj7 → Amaj7 rồi tan dần vào khoảng không N.C. tới 3:30',
         },
         patternOverride: STRUM_REM_CHIMES_4_4,
         patternNameOverride: {
@@ -11219,9 +11216,9 @@ export const SONGS: SongDefinition[] = [
           { chordId: 'Amaj7', beats: 8, lyricCue: '2:58 Deep breaths, tight chest / Life, death, rewind' },
           { chordId: 'Dmaj7', beats: 8, lyricCue: '3:04 Won\'t break, can\'t shake / This fate, rewrite' },
           { chordId: 'Amaj7', beats: 8, lyricCue: '3:09 Deep breaths, tight chest / Life, death, rewind' },
-          { chordId: 'Dmaj7', beats: 8, lyricCue: '3:15 Won\'t break, can\'t shake / This fate, rewrite' },
-          { chordId: 'Amaj7', beats: 8, lyricCue: '3:20 Deep breaths, tight chest / Life, death' },
-          { chordId: 'Amaj7', beats: 6, lyricCue: '3:26 (Ambient bell & synth glow fade to 3:30)' },
+          { chordId: 'Dmaj7', beats: 8, lyricCue: '3:15 Dreamy Rhodes pad & starry chimes (Dmaj7)' },
+          { chordId: 'Amaj7', beats: 8, lyricCue: '3:20 Lingering major-7th bell echo (Amaj7)' },
+          { chordId: 'N.C.', beats: 8, lyricCue: '3:26 (Ambient synth pad reverb fade out to 3:30)' },
         ],
       },
     ],
