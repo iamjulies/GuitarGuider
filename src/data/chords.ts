@@ -1645,6 +1645,21 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Chỉ cần dùng ngón trỏ đè nhẹ 4 dây cuối ở ngăn 2 và để buông dây A (x-0-2-2-2-2) để tiếng đàn ngân vang kết bài.',
     },
   },
+  'C#m9': {
+    id: 'C#m9',
+    name: 'C#m9',
+    fullName: { en: 'C# Minor 9 (Neo-Soul 4-String Shell)', vi: 'Đô# Thứ 9 (Thế R&B 4 Dây)' },
+    difficulty: 'intermediate',
+    frets: [-1, 4, 2, 4, 4, -1],
+    fingers: [0, 2, 1, 3, 4, 0],
+    pitchClasses: [1, 3, 4, 11], // C#, D#, E, B
+    rootPc: 1,
+    vibeTag: { en: 'Signature Acoustic R&B · "Session 32"', vi: 'Màu Độc Quyền Acoustic R&B · "Session 32"' },
+    tip: {
+      en: 'Barre-free neo-soul 9th grip (x-4-2-4-4-x): plant index (1) on D-2, middle (2) on A-4, ring (3) on G-4, pinky (4) on B-4 — produces the exact singing D# over C#m shimmer in Session 32!',
+      vi: 'Thế hợp âm màu 9 không cần chặn (x-4-2-4-4-x): trỏ (1) ở D-2, giữa (2) ở A-4, áp út (3) ở G-4 và út (4) ở B-4 — tạo đúng tiếng ngân C#m9 mơ màng đặc trưng của Session 32.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -1755,6 +1770,7 @@ export const CHORD_ORDER = [
   'F7',
   'Gm7b5',
   'A6',
+  'C#m9',
 ];
 
 const FLAT_ENHARMONICS: Record<string, string> = {
