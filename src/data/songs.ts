@@ -717,12 +717,14 @@ const STRUM_SESSION32_POCKET_4_4: StrumBeat[] = [
   { action: 'U', ticks: 3, label: 'Brush' },
 ];
 
-// Summer Walker "Playing Games" Modern R&B Groove (4/4 @ 113 BPM): 1(↓>) ·· 2&(↑) 3(×) · 4(↓)
+// Summer Walker "Playing Games" Smooth R&B Pluck-Brush Pocket (4/4 @ 113 BPM):
+// Beat 1 deep bass + 1& shimmering up-roll + 2& treble B syncopation, settling with gentle ↓ (3) & ↑ (4) — no harsh chuck
 const STRUM_PLAYING_GAMES_4_4: StrumBeat[] = [
-  { action: 'D', ticks: 3, accent: true, label: '1' },
-  { action: 'U', ticks: 1, label: '2&' },
-  { action: 'X', ticks: 2, accent: true, label: '3' },
-  { action: 'D', ticks: 2, label: '4' },
+  { action: 'P', ticks: 1, stringIdx: 0, accent: true, label: 'Bass' },
+  { action: 'U', ticks: 2, accent: true, label: 'Roll' },
+  { action: 'P', ticks: 1, stringIdx: 4, label: 'B' },
+  { action: 'D', ticks: 2, label: '3' },
+  { action: 'U', ticks: 2, label: '4' },
 ];
 
 // "Playing Games" Clean Shimmer Riff Intro & Instrumental Outro Arpeggio: Bass-D-G-B-G-D-G-B
@@ -763,12 +765,13 @@ const STRUM_GRAVE_4_4: StrumBeat[] = [
   { action: 'U', ticks: 1, label: '&' },
 ];
 
-// Summer Walker "Deep" Nocturnal Lo-Fi Trap Groove (4/4 @ 111 BPM): 1(↓>) · 2(×) · 3(↓>) ·· 4&(↑)
+// Summer Walker "Deep" Nocturnal R&B Pluck-Roll Pocket (4/4 @ 111 BPM):
+// Floating Bass (1) + sustaining upward treble Roll (1&) across beat 2, then bell chimes G (3) · B (4)
 const STRUM_DEEP_4_4: StrumBeat[] = [
-  { action: 'D', ticks: 2, accent: true, label: '1' },
-  { action: 'X', ticks: 2, accent: true, label: '2' },
-  { action: 'D', ticks: 3, accent: true, label: '3' },
-  { action: 'U', ticks: 1, label: '4&' },
+  { action: 'P', ticks: 1, stringIdx: 0, accent: true, label: 'Bass' },
+  { action: 'U', ticks: 3, accent: true, label: 'Roll' },
+  { action: 'P', ticks: 2, stringIdx: 3, label: 'G' },
+  { action: 'P', ticks: 2, stringIdx: 4, label: 'B' },
 ];
 
 // Summer Walker "Nobody Else" Quiet-Storm R&B Slow Jam (4/4 @ 84 BPM): 1(↓>) &(↑) 2(×) &(↑) 3(↓>) ·· 4&(↑)
@@ -11798,14 +11801,14 @@ export const SONGS: SongDefinition[] = [
     bpm: 113,
     style: 'strumming',
     patternName: {
-      en: 'London R&B Trap Pocket (1↓> ·· 2&↑ 3× · 4↓)',
-      vi: 'Quạt R&B Hiện Đại (1↓> ·· 2&↑ 3× · 4↓)',
+      en: 'R&B Pluck-Brush Pocket (1Bass · 1&↑ · 2&B · 3↓ · 4↑)',
+      vi: 'Rải & Chải R&B Mượt (1Bass · 1&↑ · 2&B · 3↓ · 4↑)',
     },
     pattern: STRUM_PLAYING_GAMES_4_4,
     chordsUsed: ['Bm7', 'F#m7', 'Gmaj7', 'Em7'],
     description: {
-      en: 'Effortless 4-chord R&B loop at 113 BPM (Bm7 → F#m7 → Gmaj7 → Em7): shimmering guitar arpeggio Intro, snappy beat-3 chuck groove across both Verses and "Say My Name" interpolated Choruses, plus the extended London On Da Track instrumental guitar Outro to 2:24.',
-      vi: 'Bản R&B xoay quanh đúng 1 vòng 4 hợp âm 7 mượt mà ở 113 BPM (Bm7 → F#m7 → Gmaj7 → Em7): mở đầu rải dây lấp lánh, giữ nhịp chập phách 3 gọn gàng qua Verse và Chorus ("Say my name"), khép lại bằng đoạn Outro guitar không lời kéo dài tới 2:24.',
+      en: 'Effortless 4-chord R&B loop at 113 BPM (Bm7 → F#m7 → Gmaj7 → Em7): shimmering guitar arpeggio Intro, silky bass-and-roll pocket across both Verses and "Say My Name" interpolated Choruses, plus the extended London On Da Track instrumental guitar Outro to 2:24.',
+      vi: 'Bản R&B xoay quanh đúng 1 vòng 4 hợp âm 7 mượt mà ở 113 BPM (Bm7 → F#m7 → Gmaj7 → Em7): mở đầu rải dây lấp lánh, giữ groove rải-chải bass êm ái qua Verse và Chorus ("Say my name"), khép lại bằng đoạn Outro guitar không lời kéo dài tới 2:24.',
     },
     artistNote: {
       en: 'One uninterrupted 4-chord progression (Bm7 → F#m7 → Gmaj7 → Em7, 4 beats per chord) carries the whole track with zero capo! Notice F#m7 uses the compact R&B shell (2-x-2-2-2-x), making every transition around fret 2 smooth and unhurried.',
@@ -11837,8 +11840,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Verse 1', vi: 'Verse 1 (Lời 1)' },
         intensity: 0.80,
         styleNote: {
-          en: 'Tight pocket strumming accenting beat 1 and slapping the snare chuck on beat 3',
-          vi: 'Vào nhịp trống R&B, nhấn phách 1 và chập nhẹ phách 3 qua trọn 4 vòng Verse 1',
+          en: 'Syncopated R&B pocket: pluck Bass (1), shimmer up-roll (1&), pick B (2&), and settle softly on 3↓ · 4↑',
+          vi: 'Giữ pocket R&B mượt: gảy Bass (1), chải ngón lên (1&), móc dây B (2&), vuốt êm 3↓ · 4↑ qua trọn Verse 1',
         },
         measures: [
           { chordId: 'Bm7', beats: 4, lyricCue: '0:08 Verse 1 · Whip, bought it' },
@@ -11864,8 +11867,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Chorus 1', vi: 'Chorus 1 (Điệp Khúc 1)' },
         intensity: 1.06,
         styleNote: {
-          en: 'Open out slightly louder on the stacked "Say My Name" Chorus harmonies',
-          vi: 'Mở rộng lực quạt tự tin theo câu hát móc "So won\'t you say my name"',
+          en: 'Warm slightly fuller Bass-Roll sweeps supporting stacked "Say My Name" Chorus harmonies',
+          vi: 'Chải dây đầy đặn hơn một nhịp nâng câu điệp khúc hòa âm "So won\'t you say my name"',
         },
         measures: [
           { chordId: 'Bm7', beats: 4, lyricCue: '0:42 Chorus 1 · So won\'t you say my name,' },
@@ -11883,8 +11886,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Verse 2', vi: 'Verse 2 (Lời 2)' },
         intensity: 0.82,
         styleNote: {
-          en: 'Pull smoothly back into the dry R&B pocket across the snappy Verse 2 flow',
-          vi: 'Thu gọn lực tay giữ nhịp chắc gọn cho toàn bộ Verse 2',
+          en: 'Pull smoothly back into the warm Bass-Roll R&B pocket across the Verse 2 flow',
+          vi: 'Thu gọn lực tay giữ điệu R&B mượt mà cho toàn bộ Verse 2',
         },
         measures: [
           { chordId: 'Bm7', beats: 4, lyricCue: '0:59 Verse 2 · I know you sayin\', "Hit my line"' },
@@ -11892,9 +11895,9 @@ export const SONGS: SongDefinition[] = [
           { chordId: 'Gmaj7', beats: 4, lyricCue: '1:04 You want this bad' },
           { chordId: 'Em7', beats: 4, lyricCue: '1:06 So I\'m cool with that' },
           { chordId: 'Bm7', beats: 4, lyricCue: '1:08 I\'m just tryna match your words' },
-          { chordId: 'F#m7', beats: 4, lyricCue: '1:10 with your actions / I need more than satisfaction' },
-          { chordId: 'Gmaj7', beats: 4, lyricCue: '1:12 Is you really \'bout that action?' },
-          { chordId: 'Em7', beats: 4, lyricCue: '1:14 (Action groove turn)' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '1:10 with your actions' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '1:12 I need more than satisfaction' },
+          { chordId: 'Em7', beats: 4, lyricCue: '1:14 Is you really \'bout that action?' },
           { chordId: 'Bm7', beats: 4, lyricCue: '1:16 Really want to give your all' },
           { chordId: 'F#m7', beats: 4, lyricCue: '1:19 But flex in front of your friends / How that work?' },
           { chordId: 'Gmaj7', beats: 4, lyricCue: '1:21 Swear that you doing the most' },
@@ -11910,8 +11913,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Chorus 2', vi: 'Chorus 2 (Điệp Khúc 2)' },
         intensity: 1.08,
         styleNote: {
-          en: 'Full Chorus warmth carrying cleanly through to the layered "Games, games" outro',
-          vi: 'Quạt đầy đặn suốt Điệp khúc 2 dẫn sang phần Outro dài đặc trưng',
+          en: 'Full smooth R&B roll warmth carrying cleanly through to the layered "Games, games" outro',
+          vi: 'Chải dây đầy đặn suốt Điệp khúc 2 dẫn sang phần Outro dài đặc trưng',
         },
         measures: [
           { chordId: 'Bm7', beats: 4, lyricCue: '1:33 Chorus 2 · So won\'t you say my name,' },
@@ -12284,16 +12287,16 @@ export const SONGS: SongDefinition[] = [
     capo: 4,
     timeSignature: '4/4',
     bpm: 111,
-    style: 'strumming',
+    style: 'arpeggio',
     patternName: {
-      en: 'Nocturnal Trap Pocket (1↓> · 2× · 3↓> ·· 4&↑)',
-      vi: 'Quạt Trap R&B Trầm (1↓> · 2× · 3↓> ·· 4&↑)',
+      en: 'Nocturnal R&B Pluck-Roll (1Bass · 1&↑ · 3G · 4B)',
+      vi: 'Rải Mượt Nocturnal R&B (1Bass · 1&↑ · 3G · 4B)',
     },
     pattern: STRUM_DEEP_4_4,
     chordsUsed: ['Bm', 'B7', 'Em', 'F#7'],
     description: {
-      en: 'Moody midnight trap-soul cut with Capo 4 at 111 BPM (Bm → B7 → Em → F#7): glistening bell arpeggio Intro, hushed Verse 1 confession, rising "way too involved" Pre-Chorus, hypnotic "Way too in deep" Chorus, and a 26s ambient synth-chime Outro fading to 1:35.',
-      vi: 'Ca khúc trap-soul trầm lắng với Capo 4 ở 111 BPM (Bm → B7 → Em → F#7): mở đầu bằng chuỗi chuông synth êm dịu, Verse 1 thì thầm sâu lắng, Pre-Chorus chuyển mượt sang Điệp khúc "Way too in deep" và đoạn Outro nhạc nền ngân dài tới 1:35.',
+      en: 'Moody midnight trap-soul cut with Capo 4 at 111 BPM (Bm → B7 → Em → F#7): glistening bell arpeggio Intro, hushed Verse confession with floating Bass-Roll pocket, rising Pre-Chorus, hypnotic "Way too in deep" Chorus, and a 26s ambient synth-chime Outro fading to 1:35.',
+      vi: 'Ca khúc trap-soul trầm lắng với Capo 4 ở 111 BPM (Bm → B7 → Em → F#7): mở đầu bằng chuỗi chuông synth êm dịu, Verse thủ thỉ trên nền rải Bass-Roll mơ màng, Pre-Chorus chuyển mượt sang Điệp khúc "Way too in deep" và đoạn Outro nhạc nền ngân dài tới 1:35.',
     },
     artistNote: {
       en: 'Capo on the 4th fret turns D# minor into comfortable open/barre shapes centered at fret 2: Bm → B7 → Em → F#7 (UG plays F#7 as x-x-4-3-2-0 with open high E!). Switch to soft treble bell arpeggios for the Intro and 26-second ambient Outro chime fade.',
@@ -12327,8 +12330,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Verse', vi: 'Verse (Lời)' },
         intensity: 0.80,
         styleNote: {
-          en: 'Soft half-time trap pocket supporting intimate double-tracked vocals ("Trust me, trust me")',
-          vi: 'Khóa nhịp trầm đều đặn theo giọng hát thủ thỉ trong suốt 16 ô nhịp của Verse',
+          en: 'Floating Bass-Roll pluck sustaining dreamily under intimate double-tracked vocals ("Trust me, trust me")',
+          vi: 'Gảy Bass-Roll buông ngân sâu lắng theo giọng hát thủ thỉ trong suốt 16 ô nhịp của Verse',
         },
         measures: [
           { chordId: 'Bm', beats: 4, lyricCue: '0:09 Verse · Trust me,' },
@@ -12351,8 +12354,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Pre-Chorus', vi: 'Pre-Chorus (Tiền Điệp Khúc)' },
         intensity: 0.94,
         styleNote: {
-          en: 'Open dynamics steadily across Bm → B7 → Em → F#7 ("way too in love / way too involved")',
-          vi: 'Mở lực tay rõ hơn qua từng ô nhịp để chuẩn bị vào Điệp khúc',
+          en: 'Let treble roll blooms swell steadily across Bm → B7 → Em → F#7 ("way too in love / way too involved")',
+          vi: 'Tăng nhẹ lực chải ngón qua từng ô nhịp để chuẩn bị vào Điệp khúc',
         },
         measures: [
           { chordId: 'Bm', beats: 4, lyricCue: '0:43 Pre-Chorus · \'Cause we\'re way too in love,' },
@@ -12366,8 +12369,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Chorus', vi: 'Chorus (Điệp Khúc)' },
         intensity: 1.06,
         styleNote: {
-          en: 'Rich layered harmony strums riding cleanly over each 4-beat bar on "Way too in deep"',
-          vi: 'Quạt đầy đặn từng ô nhịp tôn lên điệp khúc "Way too in deep"',
+          en: 'Lush layered R&B roll harmonies riding cleanly over each 4-beat bar on "Way too in deep"',
+          vi: 'Rải và chải đầy đặn từng ô nhịp tôn lên điệp khúc "Way too in deep"',
         },
         measures: [
           { chordId: 'Bm', beats: 4, lyricCue: '0:52 Chorus · Way too in deep (Deep)' },
@@ -12384,8 +12387,8 @@ export const SONGS: SongDefinition[] = [
         id: 'outro',
         label: { en: 'Outro (Extended Chime Fade)', vi: 'Outro (Chuông Synth Tắt Dần)' },
         styleNote: {
-          en: 'Return to delicate D-G-B-e chimes across 3 full cycles as drums melt away at 1:26 and bells fade out to 1:35',
-          vi: 'Quay về rải chuông D-G-B-e qua 3 vòng hòa âm kết, trống rút ra lúc 1:26 để tiếng chuông tan dần tới 1:35',
+          en: 'Return to delicate D-G-B-e chimes across 3 full cycles as drums melt away at 1:25 and bells fade out to 1:35',
+          vi: 'Quay về rải chuông D-G-B-e qua 3 vòng hòa âm kết, trống rút ra lúc 1:25 để tiếng chuông tan dần tới 1:35',
         },
         patternOverride: STRUM_REM_CHIMES_4_4,
         patternNameOverride: {
@@ -12400,11 +12403,11 @@ export const SONGS: SongDefinition[] = [
           { chordId: 'Em', beats: 2, lyricCue: '1:16 Turnaround (Em)' },
           { chordId: 'F#7', beats: 2, lyricCue: '1:17 Chime cycle 2 pickup (F#7)' },
           { chordId: 'Bm', beats: 4, lyricCue: '1:18 Sparkling high bell chimes enter (Bm)' },
-          { chordId: 'Bm', beats: 2, lyricCue: '1:21 Chime shimmer (Bm)' },
-          { chordId: 'B7', beats: 2, lyricCue: '1:22 Chime shimmer (B7)' },
-          { chordId: 'Em', beats: 4, lyricCue: '1:23 Warm bell drift (Em)' },
-          { chordId: 'Em', beats: 2, lyricCue: '1:25 Drums fade out cleanly (Em)' },
-          { chordId: 'F#7', beats: 2, lyricCue: '1:26 Solo chimes begin (F#7)' },
+          { chordId: 'Bm', beats: 2, lyricCue: '1:20 Chime shimmer (Bm)' },
+          { chordId: 'B7', beats: 2, lyricCue: '1:21 Chime shimmer (B7)' },
+          { chordId: 'Em', beats: 4, lyricCue: '1:22 Warm bell drift (Em)' },
+          { chordId: 'Em', beats: 2, lyricCue: '1:24 Drums fade out cleanly (Em)' },
+          { chordId: 'F#7', beats: 2, lyricCue: '1:25 Solo chimes begin (F#7)' },
           { chordId: 'Bm', beats: 4, lyricCue: '1:26 Final solo ambient chime cycle (Bm)' },
           { chordId: 'Bm', beats: 2, lyricCue: '1:29 Soft bell echo (Bm)' },
           { chordId: 'B7', beats: 2, lyricCue: '1:30 Soft bell echo (B7)' },
