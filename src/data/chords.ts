@@ -1027,6 +1027,37 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Thế tam âm gọn gàng (x-x-1-3-4-3): ngón trỏ (1) giữ ngăn 1 dây D làm trụ, 3 ngón còn lại (2-4-3) tạo hình tam giác D ở ngăn 3–4 và chỉ quạt 4 dây dưới.',
     },
   },
+  'B/D#': {
+    id: 'B/D#',
+    name: 'B/D#',
+    fullName: { en: 'B Major over D# Bass (Walk-down)', vi: 'Si Trưởng bass Rê# (Đi Bass Giảm)' },
+    difficulty: 'intermediate',
+    frets: [-1, -1, 1, 4, 0, 2],
+    fingers: [0, 0, 1, 4, 0, 2],
+    pitchClasses: [3, 6, 11], // D#, F#, B
+    rootPc: 3,
+    vibeTag: { en: 'Chromatic Bass Step · "Santa Tell Me"', vi: 'Chạy Bass Em → B/D# → D · "Santa Tell Me"' },
+    tip: {
+      en: 'UG slash voicing (x-x-1-4-0-2): plant index (1) on string 4 fret 1 (D#), stretch pinky (4) to string 3 fret 4, keep string 2 open (B), and place middle (2) on string 1 fret 2.',
+      vi: 'Đúng thế bấm đảo bass trên tab (x-x-1-4-0-2): ngón trỏ (1) giữ ngăn 1 dây D, ngón út (4) đặt ngăn 4 dây G, thả buông dây B (0) và ngón giữa (2) bấm ngăn 2 dây e.',
+    },
+  },
+  'A/C#': {
+    id: 'A/C#',
+    name: 'A/C#',
+    fullName: { en: 'A Major over C# Bass (2fr Barre)', vi: 'La Trưởng bass Đô# (Chặn Ngăn 2)' },
+    difficulty: 'intermediate',
+    frets: [-1, 4, 2, 2, 2, 5],
+    fingers: [0, 3, 1, 1, 1, 4],
+    barre: { fret: 2, fromString: 2, toString: 4 },
+    pitchClasses: [1, 4, 9], // C#, E, A
+    rootPc: 1,
+    vibeTag: { en: 'Bass Walk Completion · D → A/C# → C', vi: 'Nối Bass Mượt D → A/C# → C' },
+    tip: {
+      en: 'Exact UG A/C# (x-4-2-2-2-5): barre strings D-G-B at fret 2 with index (1), reach ring (3) onto A-4 and pinky (4) onto high e-5 (or mute high e for x-4-2-2-2-x).',
+      vi: 'Thế đảo bass A/C# (x-4-2-2-2-5): ngón trỏ (1) chặn dây D-G-B ở ngăn 2, ngón áp út (3) bấm ngăn 4 dây A và út (4) với tới ngăn 5 dây e (có thể bỏ qua dây 1 nếu tay mới tập).',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -1097,6 +1128,8 @@ export const CHORD_ORDER = [
   'G#',
   'C#',
   'D#',
+  'B/D#',
+  'A/C#',
 ];
 
 const FLAT_ENHARMONICS: Record<string, string> = {
