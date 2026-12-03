@@ -965,6 +965,21 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Thế jazz gọn tay (6-x-6-6-5-x): ngón giữa bấm dây 6 ngăn 6, ngón 3 & 4 đặt dây 4 & 3 ngăn 6, ngón trỏ bấm dây 2 ngăn 5 và chạm câm dây 5 & dây 1.',
     },
   },
+  'Em/B': {
+    id: 'Em/B',
+    name: 'Em/B',
+    fullName: { en: 'E Minor over B Bass', vi: 'Mi Thứ bass Si (Cầu nối Điệp khúc)' },
+    difficulty: 'beginner',
+    frets: [-1, 2, 2, 0, 0, 0],
+    fingers: [0, 1, 2, 0, 0, 0],
+    pitchClasses: [11, 4, 7], // B, E, G
+    rootPc: 11,
+    vibeTag: { en: 'Passing Falsetto Lift · "Moonlight"', vi: 'Đảo bass chuyển mượt · "Moonlight"' },
+    tip: {
+      en: 'Clean open Em/B voicing (x-2-2-0-0-0): place fingers 1 & 2 on strings 5 & 4 fret 2 and strum strings 5–1. Optional high barre (7-7-9-9-8-7) or Bm also works smoothly.',
+      vi: 'Thế bấm mở cực dễ (x-2-2-0-0-0): dùng ngón 1 & 2 bấm ngăn 2 dây 5 & 4 và tránh dây 6. Nếu muốn tiếng cao giống bản gốc có thể chặn ngăn 7 (7-7-9-9-8-7) hoặc thay bằng Bm.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -1031,6 +1046,7 @@ export const CHORD_ORDER = [
   'G#/D#',
   'C#m7',
   'A#m7b5',
+  'Em/B',
 ];
 
 const FLAT_ENHARMONICS: Record<string, string> = {
