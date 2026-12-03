@@ -1293,6 +1293,220 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Chỉ cần nhấc ngón út từ thế G#m (4-6-6-4-4-4) để lộ nốt bậc 7 ở dây D ngăn 4 (4-6-4-4-4-4), cực mượt cho đoạn Pre-Chorus.',
     },
   },
+  Dbmaj7: {
+    id: 'Dbmaj7',
+    name: 'Dbmaj7',
+    fullName: { en: 'Db Major 7 (Neo-Soul A-Shape Shell)', vi: 'Rê Giáng Trưởng 7 (Thế R&B 4 Dây)' },
+    difficulty: 'easy',
+    frets: [-1, 4, 6, 5, 6, -1],
+    fingers: [0, 1, 3, 2, 4, 0],
+    pitchClasses: [1, 5, 8, 0], // Db, F, Ab, C
+    rootPc: 1,
+    vibeTag: { en: 'Dreamy Neo-Soul Pad · "Grave"', vi: 'Hòa Âm Mơ Màng · "Grave"' },
+    tip: {
+      en: 'Identical grip to C#maj7 (x-4-6-5-6-x): anchor index (1) at A-4 and slide smoothly up 2 frets whenever Ebmaj7 appears.',
+      vi: 'Cùng thế 4 dây của C#maj7 (x-4-6-5-6-x): bấm gọn dây 5–2 và trượt lên đúng 2 ngăn sang Ebmaj7 trong đoạn Outro.',
+    },
+  },
+  Gbmaj7: {
+    id: 'Gbmaj7',
+    name: 'Gbmaj7',
+    fullName: { en: 'Gb Major 7 (6th-String Jazz Shell)', vi: 'Sol Giáng Trưởng 7 (Dáng Jazz Dây 6)' },
+    difficulty: 'intermediate',
+    frets: [2, -1, 3, 3, 2, -1],
+    fingers: [1, 0, 3, 4, 2, 0],
+    pitchClasses: [6, 10, 1, 5], // Gb, Bb, Db, F
+    rootPc: 6,
+    vibeTag: { en: 'Lush Warm Resolve · "Grave"', vi: 'Màu Jazz Ấm Áp · "Grave"' },
+    tip: {
+      en: 'Compact jazz shell (2-x-3-3-2-x): finger 1 holds low E-2, middle (2) sits on B-2, and fingers 3-4 stack on D-3 & G-3 while muting A & high e.',
+      vi: 'Thế jazz gọn không cần chặn (2-x-3-3-2-x): ngón 1 giữ E-2, ngón 2 bấm B-2, hai ngón 3-4 đặt D-3 & G-3 và chạm câm dây A & e.',
+    },
+  },
+  Bbm7: {
+    id: 'Bbm7',
+    name: 'Bbm7',
+    fullName: { en: 'Bb Minor 7 (Fret 1 Barre)', vi: 'Si Giáng Thứ 7 (Chặn Ngăn 1)' },
+    difficulty: 'intermediate',
+    frets: [-1, 1, 3, 1, 2, 1],
+    fingers: [0, 1, 3, 1, 2, 1],
+    barre: { fret: 1, fromString: 1, toString: 5 },
+    pitchClasses: [10, 1, 5, 8], // Bb, Db, F, Ab
+    rootPc: 10,
+    vibeTag: { en: 'Smooth Minor IV · "Grave"', vi: 'Bậc IV Thứ Mượt · "Grave"' },
+    tip: {
+      en: 'Am7-shape barre at fret 1 (x-1-3-1-2-1): keep index barring strings 5-1 cleanly and lift/add middle finger quickly between Bb7 and Bbm7.',
+      vi: 'Dáng chặn Am7 ở ngăn 1 (x-1-3-1-2-1): giữ chắc ngón trỏ chặn 5 dây dưới để chuyển linh hoạt sang Fm7 hoặc Bbm.',
+    },
+  },
+  Bb7: {
+    id: 'Bb7',
+    name: 'Bb7',
+    fullName: { en: 'Bb Dominant 7 (Fret 1 Barre)', vi: 'Si Giáng 7 (Chặn Ngăn 1)' },
+    difficulty: 'intermediate',
+    frets: [-1, 1, 3, 1, 3, 1],
+    fingers: [0, 1, 3, 1, 4, 1],
+    barre: { fret: 1, fromString: 1, toString: 5 },
+    pitchClasses: [10, 2, 5, 8], // Bb, D, F, Ab
+    rootPc: 10,
+    vibeTag: { en: 'Bluesy Soul Dominant · "Grave"', vi: 'Hợp Âm Bảy Đậm Chất Soul · "Grave"' },
+    tip: {
+      en: 'A7-shape barre at fret 1 (x-1-3-1-3-1): let the G-1 note ring under fingers 3 (D-3) & 4 (B-3) for that biting R&B dominant pull back to Fm.',
+      vi: 'Dáng chặn A7 ở ngăn 1 (x-1-3-1-3-1): chừa dây G vang nốt ngăn 1 giữa ngón áp út (D-3) và út (B-3) để hút mượt về Fm.',
+    },
+  },
+  Cm6: {
+    id: 'Cm6',
+    name: 'Cm6',
+    fullName: { en: 'C Minor 6 (Neo-Soul Fret 8 Shell)', vi: 'Đô Thứ 6 (Dáng Jazz Ngăn 8)' },
+    difficulty: 'intermediate',
+    frets: [8, -1, 7, 8, 8, -1],
+    fingers: [2, 0, 1, 3, 4, 0],
+    pitchClasses: [0, 3, 7, 9], // C, Eb, G, A
+    rootPc: 0,
+    vibeTag: { en: 'Velvet Dorian Color · "Grave"', vi: 'Màu Dorian Mịn Mượt · "Grave"' },
+    tip: {
+      en: 'Classic 4-string Dorian shell (8-x-7-8-8-x): slide the identical grip down 2 frets for Bb6 and down another 2 frets for Ab6!',
+      vi: 'Thế jazz Dorian 4 dây cực êm (8-x-7-8-8-x): giảm xuống 2 ngăn là Bb6 và xuống thêm 2 ngăn thành Ab6.',
+    },
+  },
+  Eb6: {
+    id: 'Eb6',
+    name: 'Eb6',
+    fullName: { en: 'Eb Major 6 (Fret 1 Compact Shape)', vi: 'Mi Giáng Trưởng 6 (Thế Gọn Ngăn 1)' },
+    difficulty: 'easy',
+    frets: [-1, -1, 1, 3, 1, 3],
+    fingers: [0, 0, 1, 3, 1, 4],
+    barre: { fret: 1, fromString: 2, toString: 4 },
+    pitchClasses: [3, 7, 10, 0], // Eb, G, Bb, C
+    rootPc: 3,
+    vibeTag: { en: 'Warm 6th Bounce · "Grave"', vi: 'Hợp Âm 6 Tươi Sáng · "Grave"' },
+    tip: {
+      en: 'Press index across D-B at fret 1 (x-x-1-3-1-3) and place fingers 3 & 4 on G-3 and high e-3 for a bright 4-string R&B 6th.',
+      vi: 'Ngón trỏ đè nhẹ ngăn 1 dây D–B (x-x-1-3-1-3), thêm ngón áp út & út ở G-3 và e-3 để bật màu 6th đặc trưng.',
+    },
+  },
+  Bb6: {
+    id: 'Bb6',
+    name: 'Bb6',
+    fullName: { en: 'Bb Major 6 (Jazz Shell Fret 6)', vi: 'Si Giáng Trưởng 6 (Dáng Jazz Ngăn 6)' },
+    difficulty: 'intermediate',
+    frets: [6, -1, 5, 7, 6, -1],
+    fingers: [2, 0, 1, 4, 3, 0],
+    pitchClasses: [10, 2, 5, 7], // Bb, D, F, G
+    rootPc: 10,
+    vibeTag: { en: 'Warm 6th Shell · Ab6 → Bb6', vi: 'Thế 6th Êm Ái · Ab6 → Bb6' },
+    tip: {
+      en: 'Movable maj6 jazz shell (6-x-5-7-6-x): exact same left-hand shape as Ab6 slid up 2 frets.',
+      vi: 'Cùng khuôn tay với thế Ab6 (4-x-3-5-4-x) chỉ cần trượt lên đúng 2 ngăn sang ngăn 6 (6-x-5-7-6-x).',
+    },
+  },
+  Gm7: {
+    id: 'Gm7',
+    name: 'Gm7',
+    fullName: { en: 'G Minor 7 (E-Shape Fret 3 Barre)', vi: 'Sol Thứ 7 (Chặn Ngăn 3)' },
+    difficulty: 'intermediate',
+    frets: [3, 5, 3, 3, 3, 3],
+    fingers: [1, 3, 1, 1, 1, 1],
+    barre: { fret: 3, fromString: 0, toString: 5 },
+    pitchClasses: [7, 10, 2, 5], // G, Bb, D, F
+    rootPc: 7,
+    vibeTag: { en: 'ii–V Turnaround · Gm7 → C', vi: 'Vòng Nối Jazz ii–V · Gm7 → C' },
+    tip: {
+      en: 'Em7-shape barre at fret 3 (3-5-3-3-3-3): sets up the crisp ii–V cadence into C before dropping back home to F.',
+      vi: 'Chặn dáng Em7 ở ngăn 3 (3-5-3-3-3-3), nối chuẩn nhịp ii–V qua C trước khi giải về F.',
+    },
+  },
+  Cm7b5: {
+    id: 'Cm7b5',
+    name: 'Cm7b5',
+    fullName: { en: 'C Half-Diminished 7 (Jazz Pivot)', vi: 'Đô Thứ 7 Giáng 5 (Chuyển Màu Jazz)' },
+    difficulty: 'intermediate',
+    frets: [-1, 3, 4, 3, 4, -1],
+    fingers: [0, 1, 3, 2, 4, 0],
+    pitchClasses: [0, 3, 6, 10], // C, Eb, Gb, Bb
+    rootPc: 0,
+    vibeTag: { en: 'Aching Neo-Soul Half-Dim · "Grave"', vi: 'Màu Nửa Giảm Da Diết · "Grave"' },
+    tip: {
+      en: 'Compact 4-string half-dim shape (x-3-4-3-4-x): place fingers 1-3-2-4 on strings 5-2 and mute outer E strings — effortless link between Fm and Ab6.',
+      vi: 'Thế 4 dây kinh điển của m7b5 (x-3-4-3-4-x): xếp ngón 1-3-2-4 trên 4 dây giữa và câm 2 dây E ngoài cùng.',
+    },
+  },
+  Ab6: {
+    id: 'Ab6',
+    name: 'Ab6',
+    fullName: { en: 'Ab Major 6 (Jazz Shell Fret 4)', vi: 'La Giáng Trưởng 6 (Dáng Jazz Ngăn 4)' },
+    difficulty: 'intermediate',
+    frets: [4, -1, 3, 5, 4, -1],
+    fingers: [2, 0, 1, 4, 3, 0],
+    pitchClasses: [8, 0, 3, 5], // Ab, C, Eb, F
+    rootPc: 8,
+    vibeTag: { en: 'Warm Outro Resolve · "Grave"', vi: 'Hòa Âm Kết Ấm Áp · "Grave"' },
+    tip: {
+      en: 'Movable maj6 jazz shell (4-x-3-5-4-x): middle (2) on E-4, index (1) on D-3, pinky (4) on G-5, ring (3) on B-4.',
+      vi: 'Thế 6th 4 dây mượt mà (4-x-3-5-4-x): ngón 2 bấm E-4, trỏ bấm D-3, út đặt G-5 và áp út ở B-4.',
+    },
+  },
+  Abmaj7: {
+    id: 'Abmaj7',
+    name: 'Abmaj7',
+    fullName: { en: 'Ab Major 7 (6th-String Jazz Shell)', vi: 'La Giáng Trưởng 7 (Dáng Jazz Ngăn 4)' },
+    difficulty: 'intermediate',
+    frets: [4, -1, 5, 5, 4, -1],
+    fingers: [1, 0, 3, 4, 2, 0],
+    pitchClasses: [8, 0, 3, 7], // Ab, C, Eb, G
+    rootPc: 8,
+    vibeTag: { en: 'Floating R&B Pad · "Grave"', vi: 'Hợp Âm Màu R&B Êm Dịu · "Grave"' },
+    tip: {
+      en: 'Classic 6th-string maj7 shell (4-x-5-5-4-x): identical finger layout to Gbmaj7 slid cleanly up 2 frets.',
+      vi: 'Thế maj7 4 dây cực chuẩn (4-x-5-5-4-x): giống hệt dáng Gbmaj7 trượt lên 2 ngăn.',
+    },
+  },
+  Ebmaj7: {
+    id: 'Ebmaj7',
+    name: 'Ebmaj7',
+    fullName: { en: 'Eb Major 7 (A-Shape Fret 6 Shell)', vi: 'Mi Giáng Trưởng 7 (Dáng A Ngăn 6)' },
+    difficulty: 'easy',
+    frets: [-1, 6, 8, 7, 8, -1],
+    fingers: [0, 1, 3, 2, 4, 0],
+    pitchClasses: [3, 7, 10, 2], // Eb, G, Bb, D
+    rootPc: 3,
+    vibeTag: { en: 'Ascending Rhodes Lift · Dbmaj7 → Ebmaj7', vi: 'Chuyển Tông Êm Dịu · Dbmaj7 → Ebmaj7' },
+    tip: {
+      en: 'Slide Dbmaj7 (x-4-6-5-6-x) up exactly 2 frets to fret 6 (x-6-8-7-8-x) during the Outro jam!',
+      vi: 'Chỉ cần giữ nguyên dáng Dbmaj7 và trượt lên 2 ngăn tới ngăn 6 (x-6-8-7-8-x) ở đoạn Outro.',
+    },
+  },
+  Gb6: {
+    id: 'Gb6',
+    name: 'Gb6',
+    fullName: { en: 'Gb Major 6 (Jazz Shell Fret 2)', vi: 'Sol Giáng Trưởng 6 (Dáng Jazz Ngăn 2)' },
+    difficulty: 'intermediate',
+    frets: [2, -1, 1, 3, 2, -1],
+    fingers: [2, 0, 1, 4, 3, 0],
+    pitchClasses: [6, 10, 1, 3], // Gb, Bb, Db, Eb
+    rootPc: 6,
+    vibeTag: { en: 'Color bVII6 · "Grave" Outro', vi: 'Màu bVII6 Độc Đáo · Outro "Grave"' },
+    tip: {
+      en: 'Movable maj6 shell slid down to fret 2 (2-x-1-3-2-x): gives the Outro jam its dreamy chromatic Phrygian color.',
+      vi: 'Thế maj6 trượt xuống ngăn 2 (2-x-1-3-2-x), tạo màu bVII6 mờ ảo cho vòng hòa âm cuối bài.',
+    },
+  },
+  Em7b5: {
+    id: 'Em7b5',
+    name: 'Em7b5',
+    fullName: { en: 'E Half-Diminished 7 (Open Position)', vi: 'Mi Thứ 7 Giáng 5 (Thế Mở)' },
+    difficulty: 'easy',
+    frets: [0, 1, 2, 0, 3, 0],
+    fingers: [0, 1, 2, 0, 3, 0],
+    pitchClasses: [4, 7, 10, 2], // E, G, Bb, D
+    rootPc: 4,
+    vibeTag: { en: 'Dramatic Passing Pivot · Bb6 → Em7b5 → Fm', vi: 'Cú Đảo Hòa Âm Nửa Giảm Trước Fm' },
+    tip: {
+      en: 'Accessible open voicing (0-1-2-0-3-0): place index on A-1, middle on D-2, ring on B-3 and let E, G, high e chime open!',
+      vi: 'Thế mở cực dễ bấm (0-1-2-0-3-0): chỉ cần 3 ngón 1-2-3 ở A-1, D-2, B-3 và để buông 3 dây E, G, e.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -1380,6 +1594,20 @@ export const CHORD_ORDER = [
   'Gb',
   'Cdim',
   'G#m7',
+  'Dbmaj7',
+  'Gbmaj7',
+  'Bbm7',
+  'Bb7',
+  'Cm6',
+  'Eb6',
+  'Bb6',
+  'Gm7',
+  'Cm7b5',
+  'Ab6',
+  'Abmaj7',
+  'Ebmaj7',
+  'Gb6',
+  'Em7b5',
 ];
 
 const FLAT_ENHARMONICS: Record<string, string> = {
