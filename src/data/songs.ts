@@ -188,16 +188,33 @@ const STRUM_DRIVE_4_4: StrumBeat[] = [
   { action: 'D', ticks: 2, label: '4' },
 ];
 
-// UG ("Kill Bill" · 89 BPM Swung R&B Shuffle): 1(↓>) &(↓) 2(↓) &(↑) · 3(↓>) &(↓) 4(↓) &(↑)
+// Ariana / SZA ("Kill Bill" · 89 BPM Laid-Back R&B Pocket): 1(Bass) 1&(Roll↑) · 2&(B) · 3(↓>) · 4&(↑)
 const STRUM_KILL_BILL_4_4: StrumBeat[] = [
-  { action: 'D', ticks: 1, accent: true, label: '1' },
-  { action: 'D', ticks: 1, label: '&' },
-  { action: 'D', ticks: 1, label: '2' },
-  { action: 'U', ticks: 1, label: '&' },
-  { action: 'D', ticks: 1, accent: true, label: '3' },
-  { action: 'D', ticks: 1, label: '&' },
-  { action: 'D', ticks: 1, label: '4' },
-  { action: 'U', ticks: 1, label: '&' },
+  { action: 'P', ticks: 1, stringIdx: 0, accent: true, label: 'Bass' },
+  { action: 'U', ticks: 2, accent: true, label: 'Roll' },
+  { action: 'P', ticks: 1, stringIdx: 4, label: 'B' },
+  { action: 'D', ticks: 3, accent: true, label: '3' },
+  { action: 'U', ticks: 1, label: '4&' },
+];
+
+// SZA ("Saturn" · 108 BPM Shimmering Dream-Pop Pocket): 1(↓>) ·· 2&(↑) 3(↓) · 4(↑)
+const STRUM_SATURN_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 3, accent: true, label: '1' },
+  { action: 'U', ticks: 1, label: '2&' },
+  { action: 'D', ticks: 2, label: '3' },
+  { action: 'U', ticks: 2, label: '4' },
+];
+
+// SZA ("Saturn" · Celestial Harp Arpeggio safe for C#maj7 [x-4-6-5-6-x]): Bass-D-G-B-G-D-G-B
+const ARPEGGIO_SATURN_4_4: StrumBeat[] = [
+  { action: 'P', ticks: 1, stringIdx: 0, accent: true, label: 'Bass' },
+  { action: 'P', ticks: 1, stringIdx: 2, label: 'D' },
+  { action: 'P', ticks: 1, stringIdx: 3, label: 'G' },
+  { action: 'P', ticks: 1, stringIdx: 4, accent: true, label: 'B' },
+  { action: 'P', ticks: 1, stringIdx: 3, label: 'G' },
+  { action: 'P', ticks: 1, stringIdx: 2, label: 'D' },
+  { action: 'P', ticks: 1, stringIdx: 3, label: 'G' },
+  { action: 'P', ticks: 1, stringIdx: 4, label: 'B' },
 ];
 
 // UG ("Snooze" · 72 BPM Lush R&B Pocket): 1(↓>) · 2(↓) &(↑) · 3(↓>) &(↑) 4(↓) &(↓)
@@ -744,14 +761,13 @@ const STRUM_FUN_GIRL_CHORUS_4_4: StrumBeat[] = [
   { action: 'D', ticks: 4, label: 'Sweep' },
 ];
 
-// Summer Walker "Grave" Neo-Soul Trap Groove (4/4 @ 97 BPM): 1(↓>) · 2(×) &(↑) 3(↓>) · 4(↓) &(↑)
+// Summer Walker "Grave" Smooth Neo-Soul Rhodes Groove (4/4 @ 97 BPM): 1(↓>) ·· 2&(↑) 3(↓>) &(↑) 4(↓)
 const STRUM_GRAVE_4_4: StrumBeat[] = [
-  { action: 'D', ticks: 2, accent: true, label: '1' },
-  { action: 'X', ticks: 1, accent: true, label: '2' },
+  { action: 'D', ticks: 3, accent: true, label: '1' },
+  { action: 'U', ticks: 1, label: '2&' },
+  { action: 'D', ticks: 1, accent: true, label: '3' },
   { action: 'U', ticks: 1, label: '&' },
-  { action: 'D', ticks: 2, accent: true, label: '3' },
-  { action: 'D', ticks: 1, label: '4' },
-  { action: 'U', ticks: 1, label: '&' },
+  { action: 'D', ticks: 2, label: '4' },
 ];
 
 // Summer Walker "Deep" Nocturnal R&B Pluck-Roll Pocket (4/4 @ 111 BPM):
@@ -763,12 +779,11 @@ const STRUM_DEEP_4_4: StrumBeat[] = [
   { action: 'P', ticks: 2, stringIdx: 4, label: 'B' },
 ];
 
-// Summer Walker "Nobody Else" Quiet-Storm R&B Slow Jam (4/4 @ 84 BPM): 1(↓>) &(↑) 2(×) &(↑) 3(↓>) ·· 4&(↑)
+// Summer Walker "Nobody Else" Quiet-Storm Pluck-Roll (4/4 @ 84 BPM): 1(Bass) 1&(Roll↑) · 2&(B) · 3(↓>) · 4&(↑)
 const STRUM_NOBODY_ELSE_4_4: StrumBeat[] = [
-  { action: 'D', ticks: 1, accent: true, label: '1' },
-  { action: 'U', ticks: 1, label: '&' },
-  { action: 'X', ticks: 1, accent: true, label: '2' },
-  { action: 'U', ticks: 1, label: '&' },
+  { action: 'P', ticks: 1, stringIdx: 0, accent: true, label: 'Bass' },
+  { action: 'U', ticks: 2, accent: true, label: 'Roll' },
+  { action: 'P', ticks: 1, stringIdx: 4, label: 'B' },
   { action: 'D', ticks: 3, accent: true, label: '3' },
   { action: 'U', ticks: 1, label: '4&' },
 ];
@@ -7818,37 +7833,37 @@ export const SONGS: SongDefinition[] = [
     bpm: 108,
     style: 'strumming',
     patternName: {
-      en: 'Cosmic Neo-Soul Groove · 108 BPM (↓ · ↓ ↑ ↓)',
-      vi: 'Điệu R&B lướt vũ trụ · 108 BPM (↓ · ↓ ↑ ↓)',
+      en: 'Cosmic Dream-Pop Groove · 108 BPM (1↓> ·· 2&↑ 3↓ · 4↑)',
+      vi: 'Điệu Dream-Pop Lướt Êm · 108 BPM (1↓> ·· 2&↑ 3↓ · 4↑)',
     },
-    pattern: STRUM_NEOSOUL_SPARSE_4_4,
+    pattern: STRUM_SATURN_4_4,
     chordsUsed: ['C#maj7', 'C#maj7sus2', 'D#m7', 'A#m7', 'G#7'],
     description: {
-      en: 'Original Key: C# Major / Bb Minor (No Capo · 4/4 · 108 BPM). Full 10-part 3:08 arrangement featuring lush 4th-fret jazz/R&B voicings (C#maj7, C#maj7sus2, D#m7, A#m7, G#7), crisp N.C. pre-chorus drops, and a cosmic arpeggiated Outro.',
-      vi: 'Tông gốc Đô# Trưởng / Si Giáng Thứ (Không Capo · 4/4 · 108 BPM). Bản phối 10 phần dài 3:08 với chuỗi hợp âm R&B ngăn 4 lấp lánh (C#maj7, C#maj7sus2, D#m7, A#m7, G#7), cú ngắt N.C. dồn vào Điệp khúc và đoạn Outro rải dây dài.',
+      en: 'Original Key: C# Major / Bb Minor (No Capo · 4/4 · 108 BPM). Full 10-part 3:08 arrangement featuring lush 4th-fret jazz/R&B voicings (C#maj7, C#maj7sus2, D#m7, A#m7, G#7), silky dream-pop pocket, crisp N.C. pre-chorus drops, and a celestial 21-bar harp Outro.',
+      vi: 'Tông gốc Đô# Trưởng / Si Giáng Thứ (Không Capo · 4/4 · 108 BPM). Bản phối 10 phần dài 3:08 với chuỗi hợp âm R&B ngăn 4 lấp lánh (C#maj7, C#maj7sus2, D#m7, A#m7, G#7), nhịp lướt êm ái, cú ngắt N.C. trước Điệp khúc và Outro 21 ô 4/4 tròn nhịp.',
     },
     artistNote: {
-      en: 'Anchor your left hand around fret 4! Lifting 1 finger switches C#maj7 ↔ C#maj7sus2 cleanly before dropping down to the compact 4-string D#m7 (x-x-1-3-2-2). Watch the signature N.C. vocal break right before every Chorus!',
-      vi: 'Giữ tay trái cố định quanh ngăn 4 để chuyển nhẹ C#maj7 ↔ C#maj7sus2, rồi đáp gọn về D#m7 (x-x-1-3-2-2). Đừng quên ngắt dây sạch ở phách N.C. ngay trước câu "Life\'s better on Saturn"!',
+      en: 'Anchor your left hand around fret 4! Lifting 1 finger switches C#maj7 ↔ C#maj7sus2 cleanly before dropping down to compact D#m7 (x-x-1-3-2-2). Notice Intro and Outro harp arpeggios stay cleanly on Bass-D-G-B so C#maj7 (x-4-6-5-6-x) never chokes an open string!',
+      vi: 'Giữ tay trái cố định quanh ngăn 4 để chuyển nhẹ C#maj7 ↔ C#maj7sus2, rồi đáp gọn về D#m7 (x-x-1-3-2-2). Đoạn rải Bass-D-G-B ở Intro và Outro bám gọn trên 4 dây vang sạch của C#maj7 (x-4-6-5-6-x).',
     },
     sections: [
       {
         id: 'intro',
         label: { en: 'Intro', vi: 'Intro' },
         styleNote: {
-          en: '0:00–0:17 · Sparkling harp & synth arpeggio loop C#maj7 → C#maj7sus2 → D#m7 (×2)',
-          vi: '0:00–0:17 · Rải dây lấp lánh mở đầu C#maj7 → C#maj7sus2 → D#m7 (×2)',
+          en: '0:00–0:18 · Sparkling harp & synth arpeggio loop C#maj7 → C#maj7sus2 → D#m7 (×2)',
+          vi: '0:00–0:18 · Rải dây lấp lánh mở đầu C#maj7 → C#maj7sus2 → D#m7 (×2)',
         },
-        patternOverride: ARPEGGIO_4_4_TREBLE,
+        patternOverride: ARPEGGIO_SATURN_4_4,
         patternNameOverride: {
-          en: 'Celestial Harp Arpeggio (Bass-G-B-e-B-G-B)',
-          vi: 'Rải dây bay bổng (Bass-G-B-e-B-G-B)',
+          en: 'Celestial Harp Arpeggio (Bass-D-G-B-G-D-G-B)',
+          vi: 'Rải Dây Bay Bổng (Bass-D-G-B-G-D-G-B)',
         },
         measures: [
           { chordId: 'C#maj7', beats: 4, lyricCue: '0:00 Intro C#maj7' },
           { chordId: 'C#maj7sus2', beats: 4, lyricCue: '0:02 C#maj7sus2' },
           { chordId: 'D#m7', beats: 8, lyricCue: '0:04 D#m7 (2 bars)' },
-          { chordId: 'C#maj7', beats: 4, lyricCue: '0:08 Cycle 2 · C#maj7' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: '0:09 Cycle 2 · C#maj7' },
           { chordId: 'C#maj7sus2', beats: 4, lyricCue: '0:11 C#maj7sus2' },
           { chordId: 'D#m7', beats: 8, lyricCue: '0:13 D#m7 → Verse 1' },
         ],
@@ -7857,15 +7872,15 @@ export const SONGS: SongDefinition[] = [
         id: 'verse-1',
         label: { en: 'Verse 1', vi: 'Verse 1' },
         styleNote: {
-          en: '0:17–0:35 · Cool R&B pocket introducing A#m7 → D#m7 → G#7 turnaround',
-          vi: '0:17–0:35 · Verse 1 nhẹ nhàng mở vòng nối A#m7 → D#m7 → G#7',
+          en: '0:18–0:36 · Cool R&B pocket introducing A#m7 → D#m7 → G#7 turnaround',
+          vi: '0:18–0:36 · Verse 1 nhẹ nhàng mở vòng nối A#m7 → D#m7 → G#7',
         },
         measures: [
-          { chordId: 'C#maj7', beats: 4, lyricCue: "0:17 If there's another universe," },
+          { chordId: 'C#maj7', beats: 4, lyricCue: "0:18 If there's another universe," },
           { chordId: 'C#maj7sus2', beats: 4, lyricCue: '0:20 please make some noise (Noise)' },
           { chordId: 'D#m7', beats: 8, lyricCue: "0:22 Give me a sign (Sign), this can't be life" },
-          { chordId: 'C#maj7', beats: 4, lyricCue: "0:26 If there's a point to losing love," },
-          { chordId: 'A#m7', beats: 4, lyricCue: '0:28 repeating pain (Why?)' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: "0:27 If there's a point to losing love," },
+          { chordId: 'A#m7', beats: 4, lyricCue: '0:29 repeating pain (Why?)' },
           { chordId: 'D#m7', beats: 4, lyricCue: "0:31 It's all the same (Same)" },
           { chordId: 'G#7', beats: 4, lyricCue: '0:33 I hate this place' },
         ],
@@ -7874,16 +7889,16 @@ export const SONGS: SongDefinition[] = [
         id: 'pre-chorus-1',
         label: { en: 'Pre-Chorus 1', vi: 'Pre-Chorus 1' },
         styleNote: {
-          en: '0:35–0:53 · Tension builds through D#m7 into dramatic 4-beat N.C. silence ("been here before")',
-          vi: '0:35–0:53 · Dâng cảm xúc qua D#m7 rồi ngắt N.C. 4 phách trước Điệp khúc',
+          en: '0:36–0:53 · Tension builds through D#m7 into dramatic 4-beat N.C. silence ("been here before")',
+          vi: '0:36–0:53 · Dâng cảm xúc qua D#m7 rồi ngắt N.C. 4 phách trước Điệp khúc',
         },
         measures: [
-          { chordId: 'C#maj7', beats: 4, lyricCue: '0:35 Stuck in this paradigm,' },
-          { chordId: 'C#maj7sus2', beats: 4, lyricCue: "0:37 don't believe in paradise" },
+          { chordId: 'C#maj7', beats: 4, lyricCue: '0:36 Stuck in this paradigm,' },
+          { chordId: 'C#maj7sus2', beats: 4, lyricCue: "0:38 don't believe in paradise" },
           { chordId: 'D#m7', beats: 8, lyricCue: "0:40 This must be what Hell is like, there's got to be more" },
           { chordId: 'C#maj7', beats: 4, lyricCue: '0:44 Sick of this head of mine,' },
-          { chordId: 'C#maj7sus2', beats: 4, lyricCue: '0:46 intrusive thoughts, they paralyze' },
-          { chordId: 'D#m7', beats: 4, lyricCue: "0:48 Nirvana's not as advertised, got to be more," },
+          { chordId: 'C#maj7sus2', beats: 4, lyricCue: '0:47 intrusive thoughts, they paralyze' },
+          { chordId: 'D#m7', beats: 4, lyricCue: "0:49 Nirvana's not as advertised, got to be more," },
           { chordId: 'N.C.', beats: 4, lyricCue: '0:51 N.C.! been here before → Chorus!' },
         ],
       },
@@ -7896,11 +7911,11 @@ export const SONGS: SongDefinition[] = [
         },
         measures: [
           { chordId: 'C#maj7', beats: 4, lyricCue: '0:53 Ooh (Ooh, ooh)' },
-          { chordId: 'C#maj7sus2', beats: 4, lyricCue: '0:55 C#maj7sus2' },
-          { chordId: 'D#m7', beats: 8, lyricCue: "0:57 Life's better on Saturn, break this pattern of floating away" },
+          { chordId: 'C#maj7sus2', beats: 4, lyricCue: '0:56 C#maj7sus2' },
+          { chordId: 'D#m7', beats: 8, lyricCue: "0:58 Life's better on Saturn, break this pattern of floating away" },
           { chordId: 'C#maj7', beats: 4, lyricCue: '1:02 Ooh (Ooh, ooh)' },
           { chordId: 'C#maj7sus2', beats: 4, lyricCue: '1:04 C#maj7sus2' },
-          { chordId: 'D#m7', beats: 8, lyricCue: "1:06 Find something worth saving, it's all for the taking" },
+          { chordId: 'D#m7', beats: 8, lyricCue: "1:07 Find something worth saving, it's all for the taking" },
         ],
       },
       {
@@ -7913,22 +7928,22 @@ export const SONGS: SongDefinition[] = [
         },
         measures: [
           { chordId: 'C#maj7', beats: 8, lyricCue: "1:11 I'll be better on Saturn" },
-          { chordId: 'D#m7', beats: 4, lyricCue: '1:15 None of this matters,' },
-          { chordId: 'G#7', beats: 4, lyricCue: '1:17 dreaming of Saturn, oh' },
+          { chordId: 'D#m7', beats: 4, lyricCue: '1:16 None of this matters,' },
+          { chordId: 'G#7', beats: 4, lyricCue: '1:18 dreaming of Saturn, oh' },
         ],
       },
       {
         id: 'verse-2',
         label: { en: 'Verse 2', vi: 'Verse 2' },
         styleNote: {
-          en: '1:20–1:37 · Reflective second verse ("If karma\'s really real") holding rich D#m7 bars',
-          vi: '1:20–1:37 · Lời 2 ("If karma\'s really real") giữ sâu sắc nét trên thế D#m7',
+          en: '1:20–1:38 · Reflective second verse ("If karma\'s really real") holding rich D#m7 bars',
+          vi: '1:20–1:38 · Lời 2 ("If karma\'s really real") giữ sâu sắc nét trên thế D#m7',
         },
         measures: [
           { chordId: 'C#maj7', beats: 4, lyricCue: "1:20 If karma's really real," },
           { chordId: 'C#maj7sus2', beats: 4, lyricCue: '1:22 how am I still here?' },
           { chordId: 'D#m7', beats: 8, lyricCue: '1:24 Just seems so unfair, I could be wrong though' },
-          { chordId: 'C#maj7', beats: 4, lyricCue: "1:28 If there's a point to being good," },
+          { chordId: 'C#maj7', beats: 4, lyricCue: "1:29 If there's a point to being good," },
           { chordId: 'C#maj7sus2', beats: 4, lyricCue: "1:31 then where's my reward?" },
           { chordId: 'D#m7', beats: 8, lyricCue: '1:33 The good die young and poor, I gave it all I could' },
         ],
@@ -7937,15 +7952,15 @@ export const SONGS: SongDefinition[] = [
         id: 'pre-chorus-2',
         label: { en: 'Pre-Chorus 2', vi: 'Pre-Chorus 2' },
         styleNote: {
-          en: '1:37–1:55 · Returns through "terradome" into crisp N.C. drop before Final Chorus',
-          vi: '1:37–1:55 · Lặp lại cú nén N.C. đắt giá trước khi bùng vào Điệp khúc 2',
+          en: '1:38–1:56 · Returns through "terradome" into crisp N.C. drop before Final Chorus',
+          vi: '1:38–1:56 · Lặp lại cú nén N.C. đắt giá trước khi bùng vào Điệp khúc 2',
         },
         measures: [
-          { chordId: 'C#maj7', beats: 4, lyricCue: '1:37 Stuck in this terradome,' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: '1:38 Stuck in this terradome,' },
           { chordId: 'C#maj7sus2', beats: 4, lyricCue: '1:40 all I see is terrible' },
           { chordId: 'D#m7', beats: 8, lyricCue: "1:42 Making us hysterical, there's got to be more" },
-          { chordId: 'C#maj7', beats: 4, lyricCue: '1:46 Sick of this head of mine,' },
-          { chordId: 'C#maj7sus2', beats: 4, lyricCue: '1:48 intrusive thoughts, they paralyze' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: '1:47 Sick of this head of mine,' },
+          { chordId: 'C#maj7sus2', beats: 4, lyricCue: '1:49 intrusive thoughts, they paralyze' },
           { chordId: 'D#m7', beats: 4, lyricCue: "1:51 Nirvana's not as advertised, got to be more," },
           { chordId: 'N.C.', beats: 4, lyricCue: '1:53 N.C.! been here before → Chorus!' },
         ],
@@ -7954,16 +7969,16 @@ export const SONGS: SongDefinition[] = [
         id: 'chorus-2',
         label: { en: 'Chorus 2', vi: 'Chorus 2' },
         styleNote: {
-          en: '1:55–2:13 · Full soaring Chorus 2 gliding smoothly into Post-Chorus 2',
-          vi: '1:55–2:13 · Điệp khúc 2 bay bổng dẫn sang Post-Chorus 2',
+          en: '1:56–2:13 · Full soaring Chorus 2 gliding smoothly into Post-Chorus 2',
+          vi: '1:56–2:13 · Điệp khúc 2 bay bổng dẫn sang Post-Chorus 2',
         },
         measures: [
-          { chordId: 'C#maj7', beats: 4, lyricCue: '1:55 Ooh (Ooh, ooh)' },
-          { chordId: 'C#maj7sus2', beats: 4, lyricCue: '1:57 C#maj7sus2' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: '1:56 Ooh (Ooh, ooh)' },
+          { chordId: 'C#maj7sus2', beats: 4, lyricCue: '1:58 C#maj7sus2' },
           { chordId: 'D#m7', beats: 8, lyricCue: "2:00 Life's better on Saturn, break this pattern of floating away" },
           { chordId: 'C#maj7', beats: 4, lyricCue: '2:04 Ooh (Ooh, ooh)' },
-          { chordId: 'C#maj7sus2', beats: 4, lyricCue: '2:06 C#maj7sus2' },
-          { chordId: 'D#m7', beats: 8, lyricCue: "2:08 Find something worth saving, it's all for the taking" },
+          { chordId: 'C#maj7sus2', beats: 4, lyricCue: '2:07 C#maj7sus2' },
+          { chordId: 'D#m7', beats: 8, lyricCue: "2:09 Find something worth saving, it's all for the taking" },
         ],
       },
       {
@@ -7976,7 +7991,7 @@ export const SONGS: SongDefinition[] = [
         },
         measures: [
           { chordId: 'C#maj7', beats: 8, lyricCue: "2:13 I'll be better on Saturn" },
-          { chordId: 'D#m7', beats: 4, lyricCue: '2:17 None of this matters,' },
+          { chordId: 'D#m7', beats: 4, lyricCue: '2:18 None of this matters,' },
           { chordId: 'G#7', beats: 4, lyricCue: '2:20 dreaming of Saturn, oh' },
         ],
       },
@@ -7984,30 +7999,31 @@ export const SONGS: SongDefinition[] = [
         id: 'outro',
         label: { en: 'Outro', vi: 'Outro' },
         styleNote: {
-          en: '2:22–3:07 · Extended 46-second vocal ad-lib & synth Outro (C#maj7 → D#m7 → G#7 ×5) fading into space',
-          vi: '2:22–3:07 · Đoạn Outro rải ngân dài 46 giây (C#maj7 → D#m7 → G#7 ×5) tan vào không gian',
+          en: '2:22–3:08 · Extended 21-bar vocal ad-lib & harp Outro (C#maj7 → D#m7 → G#7 ×5) dissolving into 4 beats N.C.',
+          vi: '2:22–3:08 · Đoạn Outro rải ngân 21 ô 4/4 (C#maj7 → D#m7 → G#7 ×5) tan vào khoảng lặng N.C.',
         },
-        patternOverride: ARPEGGIO_4_4_TREBLE,
+        patternOverride: ARPEGGIO_SATURN_4_4,
         patternNameOverride: {
-          en: 'Floating Space Arpeggio (Bass-G-B-e-B-G-B)',
-          vi: 'Rải dây không gian Outro (Bass-G-B-e-B-G-B)',
+          en: 'Floating Space Arpeggio (Bass-D-G-B-G-D-G-B)',
+          vi: 'Rải Dây Không Gian Outro (Bass-D-G-B-G-D-G-B)',
         },
         measures: [
           { chordId: 'C#maj7', beats: 4, lyricCue: '2:22 Outro 1 · (Ooh)' },
           { chordId: 'D#m7', beats: 4, lyricCue: '2:24 (ooh)' },
-          { chordId: 'G#7', beats: 8, lyricCue: '2:26 (ooh...)' },
+          { chordId: 'G#7', beats: 8, lyricCue: '2:27 (ooh...)' },
           { chordId: 'C#maj7', beats: 4, lyricCue: '2:31 Outro 2 · (Ooh)' },
           { chordId: 'D#m7', beats: 4, lyricCue: '2:33 (ooh)' },
-          { chordId: 'G#7', beats: 8, lyricCue: '2:35 (ooh...)' },
+          { chordId: 'G#7', beats: 8, lyricCue: '2:36 (ooh...)' },
           { chordId: 'C#maj7', beats: 4, lyricCue: '2:40 Outro 3 · Synth swirl' },
           { chordId: 'D#m7', beats: 4, lyricCue: '2:42 D#m7' },
           { chordId: 'G#7', beats: 8, lyricCue: '2:44 G#7' },
-          { chordId: 'C#maj7', beats: 4, lyricCue: '2:48 Outro 4 · Harp echo' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: '2:49 Outro 4 · Harp echo' },
           { chordId: 'D#m7', beats: 4, lyricCue: '2:51 D#m7' },
           { chordId: 'G#7', beats: 8, lyricCue: '2:53 G#7' },
-          { chordId: 'C#maj7', beats: 6, lyricCue: '2:57 Final Outro · C#maj7' },
-          { chordId: 'D#m7', beats: 6, lyricCue: '3:01 D#m7' },
-          { chordId: 'G#7', beats: 6, lyricCue: '3:04 G#7 space fade out' },
+          { chordId: 'C#maj7', beats: 4, lyricCue: '2:58 Final Outro · C#maj7' },
+          { chordId: 'D#m7', beats: 4, lyricCue: '3:00 D#m7' },
+          { chordId: 'G#7', beats: 8, lyricCue: '3:02 G#7 shimmer hold' },
+          { chordId: 'N.C.', beats: 4, lyricCue: '3:07 Cosmic synth fade out to 3:08' },
         ],
       },
     ],
@@ -8039,18 +8055,18 @@ export const SONGS: SongDefinition[] = [
     bpm: 89,
     style: 'strumming',
     patternName: {
-      en: 'Swung R&B Shuffle (1 & 2 & · 3 & 4 &)',
-      vi: 'Rải nhịp R&B Lơi (1 & 2 & · 3 & 4 &)',
+      en: 'Laid-Back Rhodes R&B Pocket (1Bass 1&↑ · 2&B · 3↓> · 4&↑)',
+      vi: 'Rải & Chải R&B Lơi Mượt (1Bass 1&↑ · 2&B · 3↓> · 4&↑)',
     },
     pattern: STRUM_KILL_BILL_4_4,
     chordsUsed: ['Am', 'D', 'G', 'E'],
     description: {
-      en: 'Laid-back 89 BPM R&B shuffle loop over Am - D - G - E (Capo 1, sounding Bbm - Eb - Ab - F) with crisp N.C. vocal breaks before the final chorus and outro.',
-      vi: 'Vòng hòa âm R&B nhịp lơi 89 BPM trên Am - D - G - E (Capo 1, vang Bbm - Eb - Ab - F) với hai đoạn ngắt N.C. điểm nhấn trước điệp khúc cuối và outro.',
+      en: 'Laid-back 89 BPM R&B shuffle loop over Am - D - G - E (Capo 1, sounding Bbm - Eb - Ab - F) with silky Rhodes Bass-Roll pocket, crisp N.C. vocal breaks before the final chorus and outro, and an even 10-bar Finale fade.',
+      vi: 'Vòng hòa âm R&B nhịp lơi 89 BPM trên Am - D - G - E (Capo 1, vang Bbm - Eb - Ab - F) với điệu rải-chải Rhodes êm mượt, hai đoạn ngắt N.C. điểm nhấn trước điệp khúc cuối và đoạn kết 10 ô 4/4 chẵn.',
     },
     artistNote: {
-      en: 'Keep the 4-bar Am - D - G - E pocket steady at 89 BPM (one bar per chord). Drop completely to N.C. on bar 8 of the Bridge ("I\'ll kill your ex tonight") and the final line ("Rather be in hell than alone") before letting the last Am chord ring out.',
-      vi: 'Giữ chắc vòng 4 ô nhịp Am - D - G - E ở tốc độ 89 BPM (mỗi hợp âm đúng 1 ô nhịp 4 phách). Ngắt hẳn tiếng đàn ở ô thứ 8 phần Bridge và câu chốt trước khi để hợp âm Am cuối ngân nhẹ dần.',
+      en: 'Keep the 4-bar Am - D - G - E pocket unhurried at 89 BPM (one bar per chord): pluck Bass on 1, roll smoothly up on 1&, pick B on 2&, brush beat 3, and lift 4&! Drop completely to N.C. on bar 8 of the Bridge ("I\'ll kill your ex tonight") and the final line ("Rather be in hell than alone") before letting Am resolve cleanly.',
+      vi: 'Giữ vòng 4 ô nhịp Am - D - G - E thật thư thả ở 89 BPM: gảy Bass (1), chải lên (1&), móc B (2&), buông nhẹ phách 3↓ và hất nhẹ 4&↑! Ngắt hẳn tiếng đàn sang N.C. ở ô 8 phần Bridge và câu chốt trước khi kết ở hợp âm Am.',
     },
     sections: [
       {
@@ -8062,7 +8078,7 @@ export const SONGS: SongDefinition[] = [
         },
         measures: [
           { chordId: 'Am', beats: 4, lyricCue: '0:00 Intro · Am groove (Rhodes & bass)' },
-          { chordId: 'D', beats: 4, lyricCue: '0:02 D' },
+          { chordId: 'D', beats: 4, lyricCue: '0:03 D' },
           { chordId: 'G', beats: 4, lyricCue: '0:05 G' },
           { chordId: 'E', beats: 4, lyricCue: '0:08 E (Pickup: "I\'m still a fan even though...")' },
         ],
@@ -8071,14 +8087,14 @@ export const SONGS: SongDefinition[] = [
         id: 'verse-1',
         label: { en: 'Verse 1', vi: 'Verse 1 (Lời 1)' },
         styleNote: {
-          en: 'Keep pocket relaxed with soft eighth-note swing',
-          vi: 'Quạt nhẹ tay giữ nhịp lơi đều cho giọng hát',
+          en: 'Keep pocket relaxed with soft R&B bass-roll glow',
+          vi: 'Rải-chải nhẹ tay giữ nhịp lơi đều cho giọng hát',
         },
         measures: [
-          { chordId: 'Am', beats: 4, lyricCue: '0:10 Verse 1 · ...was salty, hate to see you with some other broad' },
+          { chordId: 'Am', beats: 4, lyricCue: '0:11 Verse 1 · ...was salty, hate to see you with some other broad' },
           { chordId: 'D', beats: 4, lyricCue: '0:13 Know you happy, hate to see you happy if I\'m not the one driving' },
           { chordId: 'G', beats: 4, lyricCue: '0:16 I\'m so mature, I\'m so mature, I\'m so mature' },
-          { chordId: 'E', beats: 4, lyricCue: '0:18 I got me a therapist to tell me there\'s other men' },
+          { chordId: 'E', beats: 4, lyricCue: '0:19 I got me a therapist to tell me there\'s other men' },
         ],
       },
       {
@@ -8089,27 +8105,27 @@ export const SONGS: SongDefinition[] = [
           vi: 'Chuyển hợp âm mượt dẫn vào điệp khúc',
         },
         measures: [
-          { chordId: 'Am', beats: 4, lyricCue: '0:21 Pre-Chorus · I don\'t want none, I just want you' },
+          { chordId: 'Am', beats: 4, lyricCue: '0:22 Pre-Chorus · I don\'t want none, I just want you' },
           { chordId: 'D', beats: 4, lyricCue: '0:24 If I can\'t have you, no one should' },
-          { chordId: 'G', beats: 4, lyricCue: '0:26 I might...' },
-          { chordId: 'E', beats: 4, lyricCue: '0:29 I might kill my ex' },
+          { chordId: 'G', beats: 4, lyricCue: '0:27 I might...' },
+          { chordId: 'E', beats: 4, lyricCue: '0:30 I might kill my ex' },
         ],
       },
       {
         id: 'chorus-1',
         label: { en: 'Chorus 1', vi: 'Chorus 1 (Điệp khúc 1)' },
         styleNote: {
-          en: 'Full groove: lean into beats 1 and 3 on every bar',
-          vi: 'Vào đầy nhịp: nhấn rõ phách 1 và 3 mỗi ô nhịp',
+          en: 'Full groove: lean warmly into beats 1 and 3 on every bar',
+          vi: 'Vào đầy nhịp: nhấn ấm phách 1 và 3 mỗi ô nhịp',
         },
         measures: [
           { chordId: 'Am', beats: 4, lyricCue: '0:32 Chorus 1 · I might kill my ex' },
           { chordId: 'D', beats: 4, lyricCue: '0:35 Not the best idea' },
-          { chordId: 'G', beats: 4, lyricCue: '0:37 His new girlfriend\'s next' },
+          { chordId: 'G', beats: 4, lyricCue: '0:38 His new girlfriend\'s next' },
           { chordId: 'E', beats: 4, lyricCue: '0:40 How\'d I get here?' },
           { chordId: 'Am', beats: 4, lyricCue: '0:43 I might kill my ex' },
-          { chordId: 'D', beats: 4, lyricCue: '0:45 I still love him, though' },
-          { chordId: 'G', beats: 4, lyricCue: '0:48 Rather be in jail' },
+          { chordId: 'D', beats: 4, lyricCue: '0:46 I still love him, though' },
+          { chordId: 'G', beats: 4, lyricCue: '0:49 Rather be in jail' },
           { chordId: 'E', beats: 4, lyricCue: '0:51 Than alone' },
         ],
       },
@@ -8121,28 +8137,28 @@ export const SONGS: SongDefinition[] = [
           vi: 'Verse 2 lặp hai vòng giữ tiết tấu ổn định',
         },
         measures: [
-          { chordId: 'Am', beats: 4, lyricCue: '0:53 Verse 2 · I get the sense that it\'s a lost cause' },
-          { chordId: 'D', beats: 4, lyricCue: '0:56 I get the sense that you might really love her' },
+          { chordId: 'Am', beats: 4, lyricCue: '0:54 Verse 2 · I get the sense that it\'s a lost cause' },
+          { chordId: 'D', beats: 4, lyricCue: '0:57 I get the sense that you might really love her' },
           { chordId: 'G', beats: 4, lyricCue: '0:59 This text ain\'t evidence, I tried to ration with you' },
           { chordId: 'E', beats: 4, lyricCue: '1:02 No murders or crimes of passion, but damn, you was out of reach' },
-          { chordId: 'Am', beats: 4, lyricCue: '1:04 You was at the farmer\'s market with your perfect peach' },
+          { chordId: 'Am', beats: 4, lyricCue: '1:05 You was at the farmer\'s market with your perfect peach' },
           { chordId: 'D', beats: 4, lyricCue: '1:07 Now I\'m in the basement, planning home invasion' },
           { chordId: 'G', beats: 4, lyricCue: '1:10 Now you laying face-down, got me singing over a beat' },
-          { chordId: 'E', beats: 4, lyricCue: '1:12 I\'m so mature, I\'m so mature, I\'m so mature' },
+          { chordId: 'E', beats: 4, lyricCue: '1:13 I\'m so mature, I\'m so mature, I\'m so mature' },
         ],
       },
       {
         id: 'pre-chorus-2',
         label: { en: 'Pre-Chorus 2', vi: 'Pre-Chorus 2 (Tiền điệp khúc 2)' },
         styleNote: {
-          en: 'Tighten strumming dynamics before Chorus 2',
-          vi: 'Siết gọn lực tay trước khi bùng vào Chorus 2',
+          en: 'Smooth pocket build leading into Chorus 2',
+          vi: 'Đẩy lực tay nhẹ dần trước khi vào Chorus 2',
         },
         measures: [
-          { chordId: 'Am', beats: 4, lyricCue: '1:15 Pre-Chorus 2 · I got me a therapist to tell me there\'s other men' },
+          { chordId: 'Am', beats: 4, lyricCue: '1:16 Pre-Chorus 2 · I got me a therapist to tell me there\'s other men' },
           { chordId: 'D', beats: 4, lyricCue: '1:18 I don\'t want none, I just want you' },
-          { chordId: 'G', beats: 4, lyricCue: '1:20 If I can\'t have you, no one will' },
-          { chordId: 'E', beats: 4, lyricCue: '1:23 I might...' },
+          { chordId: 'G', beats: 4, lyricCue: '1:21 If I can\'t have you, no one will' },
+          { chordId: 'E', beats: 4, lyricCue: '1:24 I might...' },
         ],
       },
       {
@@ -8154,11 +8170,11 @@ export const SONGS: SongDefinition[] = [
         },
         measures: [
           { chordId: 'Am', beats: 4, lyricCue: '1:26 Chorus 2 · I might kill my ex' },
-          { chordId: 'D', beats: 4, lyricCue: '1:28 Not the best idea' },
-          { chordId: 'G', beats: 4, lyricCue: '1:31 His new girlfriend\'s next' },
+          { chordId: 'D', beats: 4, lyricCue: '1:29 Not the best idea' },
+          { chordId: 'G', beats: 4, lyricCue: '1:32 His new girlfriend\'s next' },
           { chordId: 'E', beats: 4, lyricCue: '1:34 How\'d I get here?' },
           { chordId: 'Am', beats: 4, lyricCue: '1:37 I might kill my ex' },
-          { chordId: 'D', beats: 4, lyricCue: '1:39 I still love him, though' },
+          { chordId: 'D', beats: 4, lyricCue: '1:40 I still love him, though' },
           { chordId: 'G', beats: 4, lyricCue: '1:42 Rather be in jail' },
           { chordId: 'E', beats: 4, lyricCue: '1:45 Than alone' },
         ],
@@ -8171,33 +8187,34 @@ export const SONGS: SongDefinition[] = [
           vi: 'Ngắt hoàn toàn ở ô thứ 8 (N.C.) cho câu nói điểm nhấn',
         },
         measures: [
-          { chordId: 'Am', beats: 4, lyricCue: '1:47 Bridge · I did it all for love (love)' },
-          { chordId: 'D', beats: 4, lyricCue: '1:50 I did it all on no drugs (drugs)' },
+          { chordId: 'Am', beats: 4, lyricCue: '1:48 Bridge · I did it all for love (love)' },
+          { chordId: 'D', beats: 4, lyricCue: '1:51 I did it all on no drugs (drugs)' },
           { chordId: 'G', beats: 4, lyricCue: '1:53 I did all of this sober' },
-          { chordId: 'E', beats: 4, lyricCue: '1:55 Don\'t you know I did it all for us? (Oh)' },
-          { chordId: 'Am', beats: 4, lyricCue: '1:58 I did it all for love (love)' },
+          { chordId: 'E', beats: 4, lyricCue: '1:56 Don\'t you know I did it all for us? (Oh)' },
+          { chordId: 'Am', beats: 4, lyricCue: '1:59 I did it all for love (love)' },
           { chordId: 'D', beats: 4, lyricCue: '2:01 I did it all on no drugs (drugs)' },
           { chordId: 'G', beats: 4, lyricCue: '2:04 I did all of this sober' },
-          { chordId: 'N.C.', beats: 4, lyricCue: '2:06 Don\'t you know I did it all for us? (I\'ll kill your ex tonight)' },
+          { chordId: 'N.C.', beats: 4, lyricCue: '2:07 Don\'t you know I did it all for us? (I\'ll kill your ex tonight)' },
         ],
       },
       {
         id: 'chorus-3',
         label: { en: 'Final Chorus & Outro', vi: 'Điệp khúc cuối & Outro' },
         styleNote: {
-          en: 'Drop out on "Rather be in hell than alone" (N.C.), then let Am fade out',
-          vi: 'Ngắt tiếng ở câu "Rather be in hell than alone" (N.C.), rồi rải nhẹ Am fade out',
+          en: 'Drop out cleanly on "Rather be in hell than alone" (N.C.), resolve onto Am, and fade to 2:36',
+          vi: 'Ngắt tiếng ở câu "Rather be in hell than alone" (N.C.), buông nhẹ hợp âm Am rồi tắt dần tới 2:36',
         },
         measures: [
           { chordId: 'Am', beats: 4, lyricCue: '2:09 Final Chorus · Oh, I just killed my ex (my ex)' },
           { chordId: 'D', beats: 4, lyricCue: '2:12 Not the best idea (idea)' },
-          { chordId: 'G', beats: 4, lyricCue: '2:14 Killed his girlfriend next' },
-          { chordId: 'E', beats: 4, lyricCue: '2:17 How\'d I get here?' },
+          { chordId: 'G', beats: 4, lyricCue: '2:15 Killed his girlfriend next' },
+          { chordId: 'E', beats: 4, lyricCue: '2:18 How\'d I get here?' },
           { chordId: 'Am', beats: 4, lyricCue: '2:20 I just killed my ex' },
-          { chordId: 'D', beats: 4, lyricCue: '2:22 I still love him, though' },
-          { chordId: 'G', beats: 4, lyricCue: '2:25 Rather be in hell...' },
+          { chordId: 'D', beats: 4, lyricCue: '2:23 I still love him, though' },
+          { chordId: 'G', beats: 4, lyricCue: '2:26 Rather be in hell...' },
           { chordId: 'N.C.', beats: 4, lyricCue: '2:28 Rather be in hell than alone' },
-          { chordId: 'Am', beats: 6, lyricCue: '2:31 Soft Rhodes outro fade' },
+          { chordId: 'Am', beats: 4, lyricCue: '2:31 Soft final Rhodes resolve (Am)' },
+          { chordId: 'N.C.', beats: 4, lyricCue: '2:34 Reverb tail & fade out cleanly to 2:36' },
         ],
       },
     ],
@@ -12080,8 +12097,8 @@ export const SONGS: SongDefinition[] = [
     bpm: 97,
     style: 'strumming',
     patternName: {
-      en: 'Neo-Soul Trap Pocket (1↓> · 2×&↑ 3↓> · 4↓&↑)',
-      vi: 'Quạt Neo-Soul Trap (1↓> · 2×&↑ 3↓> · 4↓&↑)',
+      en: 'Neo-Soul Rhodes Pocket (1↓> ·· 2&↑ 3↓> &↑ 4↓)',
+      vi: 'Quạt Neo-Soul Êm Mượt (1↓> ·· 2&↑ 3↓> &↑ 4↓)',
     },
     pattern: STRUM_GRAVE_4_4,
     chordsUsed: [
@@ -12090,8 +12107,8 @@ export const SONGS: SongDefinition[] = [
       'Ab6', 'Abmaj7', 'Gm', 'Bbm', 'Ebmaj7', 'Gb6', 'Em7b5',
     ],
     description: {
-      en: 'Harmonic neo-soul tour-de-force at 97 BPM packed with 25 jazz extensions (maj7, m7, m6, maj6, m7b5): opens with 10s ambient swells before drums drop at 0:10, flips between F major and F minor across the Hook & Verse, builds through the "Thinkin it\'s a joke" Bridge, and unwinds into an expansive 74s instrumental Outro jam to 3:05.',
-      vi: 'Tuyệt phẩm hòa âm Neo-Soul ở 97 BPM hội tụ tới 25 hợp âm màu jazz (maj7, m7, m6, maj6, m7b5): mở đầu bằng hợp âm ngân êm rồi vào trống ở 0:10, chuyển đổi tinh tế giữa F trưởng/thứ ở Hook & Verse, bùng nổ ở Bridge "Thinkin it\'s a joke" và khép lại bằng đoạn Outro hòa âm jazz kéo dài tới 3:05.',
+      en: 'Harmonic neo-soul tour-de-force at 97 BPM packed with 25 jazz extensions (maj7, m7, m6, maj6, m7b5): opens with 10s ambient swells before drums drop at 0:10, flips smoothly between F major and F minor across the Hook & Verse without harsh chucks, builds through the "Thinkin it\'s a joke" Bridge, and unwinds into an expansive 74s instrumental Outro jam to 3:05.',
+      vi: 'Tuyệt phẩm hòa âm Neo-Soul ở 97 BPM hội tụ tới 25 hợp âm màu jazz (maj7, m7, m6, maj6, m7b5): mở đầu bằng hợp âm ngân êm rồi vào trống ở 0:10, chuyển đổi mượt mà giữa F trưởng/thứ ở Hook & Verse không bị chập gắt, bùng nổ ở Bridge "Thinkin it\'s a joke" và khép lại bằng đoạn Outro hòa âm jazz kéo dài tới 3:05.',
     },
     artistNote: {
       en: 'Play this without a capo using movable 4-string jazz shells! Notice the signature color swaps: Ab6 (4-x-3-5-4-x), Bb6 (6-x-5-7-6-x), Cm6 (8-x-7-8-8-x), Gb6 (2-x-1-3-2-x) share the exact same grip slid up/down the neck, while Cm7b5 and Em7b5 give the Outro its floating chromatic gravity.',
@@ -12127,8 +12144,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Hook ("Put It On My Grave")', vi: 'Hook ("Put It On My Grave")' },
         intensity: 1.02,
         styleNote: {
-          en: 'Crisp pocket strums accenting the F ↔ Fm modal twist through Bbm7, Fm7, Bb7, and Cm6',
-          vi: 'Quạt chắc nhịp tôn lên cú bẻ màu F ↔ Fm đầy cá tính qua Bbm7, Fm7, Bb7 và Cm6',
+          en: 'Smooth buoyant Rhodes sweeps accenting the F ↔ Fm modal twist through Bbm7, Fm7, Bb7, and Cm6',
+          vi: 'Chải nhịp Neo-Soul thoáng mượt tôn lên cú bẻ màu F ↔ Fm đầy cá tính qua Bbm7, Fm7, Bb7 và Cm6',
         },
         measures: [
           { chordId: 'F', beats: 6, lyricCue: '0:20 Hook · One more nigga come around these parts, talkin that' },
@@ -12429,10 +12446,10 @@ export const SONGS: SongDefinition[] = [
     capo: 0,
     timeSignature: '4/4',
     bpm: 84,
-    style: 'strumming',
+    style: 'arpeggio',
     patternName: {
-      en: 'Quiet-Storm Slow Jam (1↓> &↑ 2× &↑ · 3↓> ·· 4&↑)',
-      vi: 'Quạt Slow-Jam Cổ Điển (1↓> &↑ 2× &↑ · 3↓> ·· 4&↑)',
+      en: 'Quiet-Storm Pluck-Roll (1Bass 1&↑ · 2&B · 3↓> · 4&↑)',
+      vi: 'Rải & Chải Quiet-Storm (1Bass 1&↑ · 2&B · 3↓> · 4&↑)',
     },
     pattern: STRUM_NOBODY_ELSE_4_4,
     chordsUsed: [
@@ -12441,12 +12458,12 @@ export const SONGS: SongDefinition[] = [
       'C6', 'Bm7b5', 'C', 'Fmaj7', 'Bm', 'Gm', 'Cm7b5', 'F7', 'Gm7b5', 'Dmaj7', 'A6',
     ],
     description: {
-      en: 'Sumptuous 90s-inspired quiet-storm slow jam at 84 BPM spanning 31 jazz/soul voicings: opens on an electric-keys Dm6 → Bb → Bm7 → A → Am7 intro, weaves chromatic minor/major lifts across both Verses, erupts into the "Nobody else" Chorus & passionate "I\'m trusting you" Bridge, and unwinds through a lush "I love you boy" Outro chime solo to 3:54.',
-      vi: 'Bản slow-jam R&B đậm chất thập niên 90 ở 84 BPM quy tụ tới 31 hợp âm màu jazz/soul: mở đầu bằng electric keys Dm6 → Bb → Bm7 → A → Am7, lướt qua hàng loạt đảo bass tinh tế ở 2 Verse, cao trào ở Chorus & Bridge ("I\'m trusting you") và kết bằng đoạn hòa tấu guitar điện ngân vang A6 tới 3:54.',
+      en: 'Sumptuous 90s-inspired quiet-storm slow jam at 84 BPM spanning 31 jazz/soul voicings: opens on an electric-keys Dm6 → Bb → Bm7 → A → Am7 intro, weaves silky Bass-Roll plucks through chromatic minor/major lifts across both Verses, erupts into the "Nobody else" Chorus & passionate "I\'m trusting you" Bridge, and unwinds through an even 22-bar "I love you boy" Outro chime solo to 3:54.',
+      vi: 'Bản slow-jam R&B đậm chất thập niên 90 ở 84 BPM quy tụ tới 31 hợp âm màu jazz/soul: mở đầu bằng electric keys Dm6 → Bb → Bm7 → A → Am7, rải-chải Bass-Roll mượt mà qua hàng loạt đảo bass tinh tế ở 2 Verse, cao trào ở Chorus & Bridge ("I\'m trusting you") và khép lại bằng đoạn Outro 22 ô nhịp 4/4 ngân vang A6 tới 3:54.',
     },
     artistNote: {
-      en: 'Classic R&B voice-leading in D minor (No Capo) mixing D minor and D major modal colors! Focus on subtle shifts rather than big jumps: open Dm6 (x-x-0-2-0-1) transitions effortlessly into Bb/Bbmaj7, while simple 6th shells (F6, G6, Bb6, C6, A6) give the Bridge and Outro their golden electric-piano sheen.',
-      vi: 'Hòa âm cổ điển trên giọng Rê thứ (No Capo) kết hợp giữa màu thứ Dm và màu trưởng D! Chú ý các bước chuyển tinh tế: thế mở Dm6 (x-x-0-2-0-1) cực dễ sang Bb/Bbmaj7, còn bộ hợp âm 6th (F6, G6, Bb6, C6, A6) tạo âm sắc electric-piano đặc trưng cho Bridge và Outro.',
+      en: 'Classic R&B voice-leading in D minor (No Capo) mixing D minor and D major modal colors! Focus on subtle shifts rather than big jumps: pluck Bass (1), sweep smoothly upward (1&), pick B (2&), and let beat 3 ring warmly without harsh mutes so Dm6 (x-x-0-2-0-1) and 6th shells (F6, G6, Bb6, C6, A6) glow like electric keys.',
+      vi: 'Hòa âm cổ điển trên giọng Rê thứ (No Capo) kết hợp giữa màu thứ Dm và màu trưởng D! Gảy nốt Bass (1), chải ngón lên (1&), móc B (2&) và buông phách 3 ấm áp không cần chập dây: thế mở Dm6 (x-x-0-2-0-1) cùng bộ hợp âm 6th (F6, G6, Bb6, C6, A6) sẽ ngân mượt như đàn electric keys.',
     },
     sections: [
       {
@@ -12477,8 +12494,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Verse 1', vi: 'Verse 1 (Lời 1)' },
         intensity: 0.80,
         styleNote: {
-          en: 'Relaxed quiet-storm groove tracking chromatic inner motion (D → A → D7 → Am7 → Bb6 → Dm)',
-          vi: 'Giữ nhịp slow-jam chậm rãi bám theo các chuyển bậc tinh tế D → A → D7 → Am7 → Bb6 → Dm',
+          en: 'Silky Bass-Roll quiet-storm pocket tracking chromatic inner motion (D → A → D7 → Am7 → Bb6 → Dm)',
+          vi: 'Rải-chải slow-jam êm mượt bám theo các chuyển bậc tinh tế D → A → D7 → Am7 → Bb6 → Dm',
         },
         measures: [
           { chordId: 'D', beats: 2, lyricCue: '0:11 Verse 1 · Tell me what you see' },
@@ -12653,9 +12670,9 @@ export const SONGS: SongDefinition[] = [
           { chordId: 'F7', beats: 2, lyricCue: '3:27 Chromatic pull (F7)' },
           { chordId: 'Gm7b5', beats: 4, lyricCue: '3:29 Love you boy (Gm7b5)' },
           { chordId: 'Dmaj7', beats: 4, lyricCue: '3:31 Bright major warmth (Dmaj7)' },
-          { chordId: 'A', beats: 6, lyricCue: '3:34 Extended vocal hum (A)' },
-          { chordId: 'A6', beats: 16, lyricCue: '3:39 Solo electric guitar chime improvisation (A6)' },
-          { chordId: 'N.C.', beats: 5, lyricCue: '3:50 Quiet guitar reverb decay to 3:54' },
+          { chordId: 'A', beats: 8, lyricCue: '3:34 Extended vocal hum (A)' },
+          { chordId: 'A6', beats: 16, lyricCue: '3:40 Solo electric guitar chime improvisation (A6)' },
+          { chordId: 'N.C.', beats: 4, lyricCue: '3:51 Quiet guitar reverb decay to 3:54' },
         ],
       },
     ],
