@@ -286,6 +286,34 @@ const STRUM_IMPERFECT_CHORUS_6_8: StrumBeat[] = [
   { action: 'U', ticks: 1, label: '6' },
 ];
 
+// Ariana Grande "we can't be friends" muted synth pulse (4/4): 1(↓>) 2(×) 3(↓) 4(×)
+const STRUM_WCBF_PULSE_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 2, accent: true, label: '1' },
+  { action: 'X', ticks: 2, label: '2' },
+  { action: 'D', ticks: 2, label: '3' },
+  { action: 'X', ticks: 2, label: '4' },
+];
+
+// "we can't be friends" driving synth-pop Chorus / Bridge (4/4): 1(↓>) &(↓) 2(↓) &(↑) 3(↓>) &(↓) 4(↓) &(↑)
+const STRUM_WCBF_CHORUS_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 1, accent: true, label: '1' },
+  { action: 'D', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, label: '2' },
+  { action: 'U', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, accent: true, label: '3' },
+  { action: 'D', ticks: 1, label: '&' },
+  { action: 'D', ticks: 1, label: '4' },
+  { action: 'U', ticks: 1, label: '&' },
+];
+
+// "we can't be friends" soaring synth Outro sway (4/4): 1(↓>.) 2&(↑) 3(↓) 4(↑)
+const STRUM_WCBF_OUTRO_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 3, accent: true, label: '1' },
+  { action: 'U', ticks: 1, label: '2&' },
+  { action: 'D', ticks: 2, label: '3' },
+  { action: 'U', ticks: 2, label: '4' },
+];
+
 // UG ("begged" · 94 BPM Main Pattern): 1(↓) &(↑) 2(-) &(↑) · 3(↓) &(↑) 4(-) &(↑)
 const STRUM_BEGGED_MAIN_4_4: StrumBeat[] = [
   { action: 'D', ticks: 1, accent: true, label: '1' },
@@ -8952,6 +8980,243 @@ export const SONGS: SongDefinition[] = [
       'chorus-2',
       'pre-chorus-3',
       'chorus-3',
+      'outro',
+    ],
+  },
+  {
+    id: 'ariana-we-cant-be-friends',
+    title: "we can't be friends (wait for your love)",
+    artist: 'Ariana Grande',
+    album: 'eternal sunshine',
+    year: 2024,
+    vibeColor: '#38bdf8',
+    difficulty: 1,
+    originalKey: 'F Major',
+    shapeKey: 'D Major (Capo 3)',
+    capo: 3,
+    timeSignature: '4/4',
+    bpm: 116,
+    style: 'strumming',
+    patternName: {
+      en: 'Driving Synth-Pop Strums (1↓> &↓ 2↓ &↑ · 3↓> &↓ 4↓ &↑)',
+      vi: 'Quạt Synth-Pop Mạnh Đều (1↓> &↓ 2↓ &↑ · 3↓> &↓ 4↓ &↑)',
+    },
+    pattern: STRUM_WCBF_CHORUS_4_4,
+    chordsUsed: ['D', 'G', 'A', 'Bm'],
+    description: {
+      en: 'Bittersweet 116 BPM synth-pop anthem played with open Capo 3 D–G–A–Bm shapes: tight muted 1-2-3-4 pulses in Intro & Verses, full eighth-note drive in Choruses, a 16-beat a cappella N.C. drop at 2:12, and a three-cycle soaring string outro.',
+      vi: 'Bản synth-pop 116 BPM đầy cảm xúc chơi với thế tay D–G–A–Bm kẹp Capo 3: nhịp ngắt gọn ở Intro & Verse, bùng mở móc đơn ở Chorus, đoạn ngưng N.C. hát mộc 16 phách ở 2:12 và đoạn kết hòa tấu đàn dây 3 vòng.',
+    },
+    artistNote: {
+      en: 'Keep Intro & Verses percussive (palm-mute Beats 2 & 4 like the synth snare pulse), then open up full eighths on the Chorus. Cut the guitar completely for 16 beats of N.C. when "We can\'t be friends" enters a cappella at 2:12 before slamming back into D at 2:21.',
+      vi: 'Giữ Intro và Verse quạt ngắt gọn ở phách 2 & 4 giống tiếng trống điện, rồi mở tay quạt đều ở Điệp khúc. Ngừng đàn hoàn toàn 16 phách N.C. ở đoạn hát chay 2:12 trước khi dập mạnh vào hợp âm D tại 2:21.',
+    },
+    sections: [
+      {
+        id: 'intro',
+        label: { en: 'Intro', vi: 'Intro (Mở đầu)' },
+        intensity: 0.68,
+        styleNote: {
+          en: 'Count 8 beats of N.C. during the filtered heartbeat pulse, then glide softly on D for 2 bars',
+          vi: 'Đếm 8 phách N.C. theo nhịp tim điện tử đầu bài rồi vào nhẹ hợp âm D trong 2 ô nhịp',
+        },
+        patternOverride: STRUM_WCBF_PULSE_4_4,
+        patternNameOverride: {
+          en: 'Muted Synth Pulse (1↓> · 2× · 3↓ · 4×)',
+          vi: 'Quạt Ngắt Synth Pulse (1↓> · 2× · 3↓ · 4×)',
+        },
+        measures: [
+          { chordId: 'N.C.', beats: 8, lyricCue: '0:00 Intro · Filtered heartbeat thud (8 beats before D bass)' },
+          { chordId: 'D', beats: 8, lyricCue: '0:04 Intro · Warm D synth bass entry' },
+        ],
+      },
+      {
+        id: 'verse-1',
+        label: { en: 'Verse 1', vi: 'Verse 1 (Lời 1)' },
+        intensity: 0.78,
+        styleNote: {
+          en: 'Tight palm-muted D–G pulses with quick 2-beat D → A → G and Bm → A → G turnarounds',
+          vi: 'Quạt ngắt gọn theo nhịp trống D–G, đổi nhanh 2 phách ở D → A → G và Bm → A → G',
+        },
+        patternOverride: STRUM_WCBF_PULSE_4_4,
+        patternNameOverride: {
+          en: 'Muted Synth Pulse (1↓> · 2× · 3↓ · 4×)',
+          vi: 'Quạt Ngắt Synth Pulse (1↓> · 2× · 3↓ · 4×)',
+        },
+        measures: [
+          { chordId: 'D', beats: 4, lyricCue: '0:08 Verse 1 · I didn\'t think you\'d understand me' },
+          { chordId: 'G', beats: 4, lyricCue: '0:10 How could you ever even try?' },
+          { chordId: 'D', beats: 4, lyricCue: '0:12 I don\'t wanna tiptoe, but I' },
+          { chordId: 'G', beats: 4, lyricCue: '0:14 don\'t wanna hide' },
+          { chordId: 'D', beats: 2, lyricCue: '0:17 But I don\'t wanna' },
+          { chordId: 'A', beats: 2, lyricCue: '0:18 feed this' },
+          { chordId: 'G', beats: 4, lyricCue: '0:19 monstrous fire' },
+          { chordId: 'Bm', beats: 4, lyricCue: '0:21 Just wanna let this' },
+          { chordId: 'A', beats: 2, lyricCue: '0:23 story' },
+          { chordId: 'G', beats: 2, lyricCue: '0:24 die' },
+          { chordId: 'G', beats: 8, lyricCue: '0:25 And I\'ll be alright' },
+        ],
+      },
+      {
+        id: 'chorus-1',
+        label: { en: 'Chorus 1 + Post-Chorus', vi: 'Chorus 1 + Post-Chorus (Điệp khúc 1)' },
+        intensity: 1.08,
+        styleNote: {
+          en: 'Burst into wide open eighth-note synth-pop strums across D → G and the Bm → A → G Post-Chorus tag',
+          vi: 'Mở rộng tay quạt móc đơn rộn ràng qua D → G và đoạn kết điệp khúc Bm → A → G',
+        },
+        measures: [
+          { chordId: 'D', beats: 8, lyricCue: '0:29 Chorus 1 · We can\'t be friends, but I\'d like to just pretend' },
+          { chordId: 'G', beats: 8, lyricCue: '0:33 You cling to your papers and pens, wait until you like me again' },
+          { chordId: 'D', beats: 8, lyricCue: '0:37 Wait for your love, my love, I\'ll wait for your love' },
+          { chordId: 'G', beats: 8, lyricCue: '0:41 Wait for your love, I\'ll wait for your love' },
+          { chordId: 'Bm', beats: 4, lyricCue: '0:46 Post-Chorus 1 · Me and my truth' },
+          { chordId: 'A', beats: 4, lyricCue: '0:48 we sit in silence' },
+          { chordId: 'G', beats: 8, lyricCue: '0:50 Mm, baby girl, it\'s just me and you (I\'ll wait for your love)' },
+        ],
+      },
+      {
+        id: 'verse-2',
+        label: { en: 'Verse 2', vi: 'Verse 2 (Lời 2)' },
+        intensity: 0.80,
+        styleNote: {
+          en: 'Pull back cleanly onto the tight muted Verse pulse with a 4-beat A tension hold before Chorus 2',
+          vi: 'Rút về quạt ngắt gọn ở Verse 2 với nhịp giữ A 4 phách tạo đà vào Điệp khúc 2',
+        },
+        patternOverride: STRUM_WCBF_PULSE_4_4,
+        patternNameOverride: {
+          en: 'Muted Synth Pulse (1↓> · 2× · 3↓ · 4×)',
+          vi: 'Quạt Ngắt Synth Pulse (1↓> · 2× · 3↓ · 4×)',
+        },
+        measures: [
+          { chordId: 'D', beats: 4, lyricCue: '0:54 Verse 2 · \'Cause I don\'t wanna argue, but I' },
+          { chordId: 'G', beats: 4, lyricCue: '0:56 don\'t wanna bite' },
+          { chordId: 'D', beats: 4, lyricCue: '0:58 My tongue, yeah, I think I\'d' },
+          { chordId: 'G', beats: 4, lyricCue: '1:00 rather die' },
+          { chordId: 'D', beats: 2, lyricCue: '1:02 You got me' },
+          { chordId: 'A', beats: 2, lyricCue: '1:03 misunderstood' },
+          { chordId: 'G', beats: 4, lyricCue: '1:04 but at least I look this good' },
+          { chordId: 'Bm', beats: 4, lyricCue: '1:06 Bm build into Chorus 2' },
+          { chordId: 'A', beats: 4, lyricCue: '1:08 A tension lift' },
+          { chordId: 'G', beats: 8, lyricCue: '1:10 G sustain before Chorus 2' },
+        ],
+      },
+      {
+        id: 'chorus-2',
+        label: { en: 'Chorus 2 + Post-Chorus x2', vi: 'Chorus 2 + Post-Chorus x2 (Điệp khúc 2)' },
+        intensity: 1.08,
+        styleNote: {
+          en: 'Full driving synth-pop chorus including both Post-Chorus Bm → A → G repeats',
+          vi: 'Điệp khúc 2 đầy năng lượng gồm đủ 2 vòng lặp Post-Chorus Bm → A → G',
+        },
+        measures: [
+          { chordId: 'D', beats: 8, lyricCue: '1:14 Chorus 2 · We can\'t be friends, but I\'d like to just pretend' },
+          { chordId: 'G', beats: 8, lyricCue: '1:19 You cling to your papers and pens, wait until you like me again' },
+          { chordId: 'D', beats: 8, lyricCue: '1:23 Wait for your love, my love, I\'ll wait for your love' },
+          { chordId: 'G', beats: 8, lyricCue: '1:27 Wait for your love, I\'ll wait for your love' },
+          { chordId: 'Bm', beats: 4, lyricCue: '1:31 Post-Chorus 2a · Me and my truth' },
+          { chordId: 'A', beats: 4, lyricCue: '1:33 we sit in silence' },
+          { chordId: 'G', beats: 8, lyricCue: '1:35 Mm, baby girl, it\'s just me and you (I\'ll wait for your love)' },
+          { chordId: 'Bm', beats: 4, lyricCue: '1:39 Post-Chorus 2b · Me and my truth' },
+          { chordId: 'A', beats: 4, lyricCue: '1:41 we sit in silence' },
+          { chordId: 'G', beats: 8, lyricCue: '1:43 Mm, baby girl, it\'s just me and you (I\'ll wait for your love)' },
+        ],
+      },
+      {
+        id: 'bridge',
+        label: { en: 'Bridge', vi: 'Bridge (Đoạn chuyển)' },
+        intensity: 0.98,
+        styleNote: {
+          en: 'Steady, emotional D → G sweeps swelling cleanly across Bm → A → G before the a cappella pause',
+          vi: 'Quạt đều giàu cảm xúc qua D → G rồi giữ nhịp Bm → A → G trước khi ngắt hát chay',
+        },
+        measures: [
+          { chordId: 'D', beats: 8, lyricCue: '1:48 Bridge · Know that you made me' },
+          { chordId: 'G', beats: 8, lyricCue: '1:52 I don\'t like how you paint me, yet I\'m still here hanging' },
+          { chordId: 'D', beats: 8, lyricCue: '1:56 Not what you made me' },
+          { chordId: 'G', beats: 8, lyricCue: '2:00 It\'s something like a daydream' },
+          { chordId: 'Bm', beats: 4, lyricCue: '2:04 But I feel so seen' },
+          { chordId: 'A', beats: 4, lyricCue: '2:06 in the night' },
+          { chordId: 'G', beats: 8, lyricCue: '2:08 So for now, it\'s only me and maybe that\'s all I need' },
+        ],
+      },
+      {
+        id: 'chorus-3',
+        label: { en: 'Final Chorus (N.C. Drop) + Post-Chorus x2', vi: 'Điệp Khúc Cuối (Ngắt N.C.) + Post-Chorus x2' },
+        intensity: 1.14,
+        styleNote: {
+          en: 'Stop guitar cleanly for 16 beats of N.C. a cappella vocals, then slam back in on D at 2:21 for the climax',
+          vi: 'Ngưng đàn hoàn toàn 16 phách N.C. theo giọng hát mộc rồi bùng nổ vào hợp âm D tại 2:21',
+        },
+        measures: [
+          { chordId: 'N.C.', beats: 8, lyricCue: '2:12 Final Chorus · We can\'t be friends, but I\'d like to just pretend (a cappella)' },
+          { chordId: 'N.C.', beats: 8, lyricCue: '2:17 You cling to your papers and pens, wait until you like me again (a cappella)' },
+          { chordId: 'D', beats: 8, lyricCue: '2:21 Wait for your love, my love, I\'ll wait for your love (synth & drums drop)' },
+          { chordId: 'G', beats: 8, lyricCue: '2:25 Wait for your love, I\'ll wait for your love' },
+          { chordId: 'Bm', beats: 4, lyricCue: '2:29 Post-Chorus 3a · Me and my truth' },
+          { chordId: 'A', beats: 4, lyricCue: '2:31 we sit in silence' },
+          { chordId: 'G', beats: 8, lyricCue: '2:33 Mm, baby girl, it\'s just me and you (I\'ll wait for your love)' },
+          { chordId: 'Bm', beats: 4, lyricCue: '2:37 Post-Chorus 3b · Me and my truth' },
+          { chordId: 'A', beats: 4, lyricCue: '2:39 we sit in silence' },
+          { chordId: 'G', beats: 8, lyricCue: '2:41 Mm, baby girl, it\'s just me and you (I\'ll wait for your love)' },
+        ],
+      },
+      {
+        id: 'post-chorus',
+        label: { en: "Outro Tag (I'll Wait For Your Love x5)", vi: 'Đoạn Kết Ca Từ (I\'ll Wait For Your Love x5)' },
+        intensity: 0.92,
+        styleNote: {
+          en: 'Alternating D → G repeats, accelerating to quick 2-beat switches on the fifth vocal refrain',
+          vi: 'Lặp xen kẽ D → G rồi tăng tốc đổi nhanh mỗi 2 phách ở câu hát thứ năm',
+        },
+        measures: [
+          { chordId: 'D', beats: 4, lyricCue: '2:46 Outro Tag · I\'ll wait for your love (1)' },
+          { chordId: 'G', beats: 4, lyricCue: '2:48 I\'ll wait for your love (2)' },
+          { chordId: 'D', beats: 4, lyricCue: '2:50 I\'ll wait for your love (3)' },
+          { chordId: 'G', beats: 4, lyricCue: '2:52 I\'ll wait for your love (4)' },
+          { chordId: 'D', beats: 2, lyricCue: '2:54 I\'ll wait' },
+          { chordId: 'G', beats: 2, lyricCue: '2:55 for your' },
+          { chordId: 'D', beats: 2, lyricCue: '2:56 love (5)' },
+          { chordId: 'G', beats: 2, lyricCue: '2:57 (synth strings swell into Outro)' },
+        ],
+      },
+      {
+        id: 'outro',
+        label: { en: 'Outro (Instrumental Synth & Strings)', vi: 'Outro (Hòa Tấu Synth & Đàn Dây)' },
+        styleNote: {
+          en: 'Open swaying D–G–D–G across 3 full instrumental cycles while the strings gently fade out',
+          vi: 'Quạt thả thoáng D–G–D–G qua đủ 3 vòng hòa tấu đàn dây nhỏ dần cuối bài',
+        },
+        patternOverride: STRUM_WCBF_OUTRO_4_4,
+        patternNameOverride: {
+          en: 'Soaring Synth Sway (1↓>. · 2&↑ · 3↓ · 4↑)',
+          vi: 'Quạt Thả Thoáng 4/4 (1↓>. · 2&↑ · 3↓ · 4↑)',
+        },
+        measures: [
+          { chordId: 'D', beats: 8, lyricCue: '2:58 Outro · Cycle 1: soaring vocoder & strings on D' },
+          { chordId: 'G', beats: 8, lyricCue: '3:02 Cycle 1: warm G lift' },
+          { chordId: 'D', beats: 8, lyricCue: '3:06 Cycle 1: D motif' },
+          { chordId: 'G', beats: 8, lyricCue: '3:10 Cycle 1: G resolve' },
+          { chordId: 'D', beats: 8, lyricCue: '3:14 Cycle 2: layered strings D' },
+          { chordId: 'G', beats: 8, lyricCue: '3:19 Cycle 2: G float' },
+          { chordId: 'D', beats: 8, lyricCue: '3:23 Cycle 2: D peak' },
+          { chordId: 'G', beats: 8, lyricCue: '3:27 Cycle 2: G fade begins' },
+          { chordId: 'D', beats: 8, lyricCue: '3:31 Cycle 3: D gentle synth tail' },
+          { chordId: 'G', beats: 8, lyricCue: '3:35 Cycle 3: G sustain' },
+          { chordId: 'D', beats: 8, lyricCue: '3:39 Cycle 3: final D breath' },
+          { chordId: 'G', beats: 10, lyricCue: '3:43 Cycle 3: warm G fade out (to 3:48)' },
+        ],
+      },
+    ],
+    fullSongOrder: [
+      'intro',
+      'verse-1',
+      'chorus-1',
+      'verse-2',
+      'chorus-2',
+      'bridge',
+      'chorus-3',
+      'post-chorus',
       'outro',
     ],
   },
