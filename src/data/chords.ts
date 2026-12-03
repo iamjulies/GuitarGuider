@@ -874,6 +874,97 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Thế E7 dịch lên ngăn 4 (4-6-4-5-4-4): tận dụng ngay vị trí ngón trỏ ngăn 4 cùng cụm với C#maj7 và C#maj7sus2!',
     },
   },
+  'F#7add11': {
+    id: 'F#7add11',
+    name: 'F#7add11',
+    fullName: { en: 'F# Dominant 7 add 11 (Open E Drone)', vi: 'Fa# 7 add 11 (Buông dây B & e)' },
+    difficulty: 'intermediate',
+    frets: [2, 4, 4, 3, 0, 0],
+    fingers: [1, 3, 4, 2, 0, 0],
+    pitchClasses: [6, 1, 10, 11, 4], // F#, C#, A#, B, E
+    rootPc: 6,
+    vibeTag: { en: 'Shimmering Tension · "imperfect for you"', vi: 'Vang lơ lửng · "imperfect for you"' },
+    tip: {
+      en: 'Play an F# shape (2-4-4-3) without barring so strings 2 & 1 (B & high E) ring wide open — slide up to fret 5 for Aadd9 or down to fret 1 for Fmaj7#11.',
+      vi: 'Bấm dáng chặn F# (2-4-4-3) nhưng nhấc phần ngón chặn lên để dây B và high E buông ngân sáng — trượt lên ngăn 5 thành Aadd9, về ngăn 1 thành Fmaj7#11!',
+    },
+  },
+  Aadd9: {
+    id: 'Aadd9',
+    name: 'Aadd9',
+    fullName: { en: 'A Add 9 (5th-Fret Open E Drone)', vi: 'La Add 9 (Ngăn 5 buông dây dưới)' },
+    difficulty: 'intermediate',
+    frets: [5, 7, 7, 6, 0, 0],
+    fingers: [1, 3, 4, 2, 0, 0],
+    pitchClasses: [9, 4, 1, 11], // A, E, C#, B
+    rootPc: 9,
+    vibeTag: { en: 'Lush Wide Lift · "imperfect for you"', vi: 'Mở rộng vang sáng · "imperfect for you"' },
+    tip: {
+      en: 'Identical staircase shape to F#7add11 shifted up to fret 5 (5-7-7-6-0-0): keep index curved cleanly so open B & high E glow underneath.',
+      vi: 'Y hệt khuôn ngón của F#7add11 trượt lên ngăn 5 (5-7-7-6-0-0): khum tròn ngón trỏ (1) để dây 2 & 1 buông ngân không bị chạm câm.',
+    },
+  },
+  'Fmaj7#11': {
+    id: 'Fmaj7#11',
+    name: 'Fmaj7#11',
+    fullName: { en: 'F Major 7 Sharp 11 (1st-Fret Drone)', vi: 'Fa Trưởng 7#11 (Ngăn 1 buông dây dưới)' },
+    difficulty: 'intermediate',
+    frets: [1, 3, 3, 2, 0, 0],
+    fingers: [1, 3, 4, 2, 0, 0],
+    pitchClasses: [5, 0, 9, 11, 4], // F, C, A, B, E
+    rootPc: 5,
+    vibeTag: { en: 'Lydian Resolution · "imperfect for you"', vi: 'Lydian mơ màng · "imperfect for you"' },
+    tip: {
+      en: 'Classic open-string Fmaj7#11 (1-3-3-2-0-0): drop your F#7add11 shape down 1 fret toward the nut while letting B and high E ring openly into E major.',
+      vi: 'Thế Fmaj7#11 buông dây dưới (1-3-3-2-0-0): trượt khuôn F#7add11 lùi 1 ngăn sát lược đàn, tạo độ hút cực mượt về hợp âm E trưởng.',
+    },
+  },
+  'G#/D#': {
+    id: 'G#/D#',
+    name: 'G#/D#',
+    fullName: { en: 'G# Major over D# Bass', vi: 'Sol# Trưởng bass Rê#' },
+    difficulty: 'intermediate',
+    frets: [-1, 6, 6, 5, 4, 4],
+    fingers: [0, 3, 4, 2, 1, 1],
+    barre: { fret: 4, fromString: 4, toString: 5 },
+    pitchClasses: [3, 8, 0], // D#, G#, C
+    rootPc: 3,
+    vibeTag: { en: 'Warm Turnaround · "imperfect for you"', vi: 'Đảo bass chuyển đoạn · "imperfect for you"' },
+    tip: {
+      en: 'Mini C-shape slash chord (x-6-6-5-4-4): barre strings 2 & 1 at fret 4 with index (1), middle (2) on string 3 fret 5, and fingers 3 & 4 on strings 5 & 4 fret 6.',
+      vi: 'Thế đảo bass C-shape (x-6-6-5-4-4): ngón trỏ (1) chặn 2 dây cuối ngăn 4, ngón giữa ngăn 5 dây 3, ngón 3 & 4 đặt ngăn 6 dây 5 & 4.',
+    },
+  },
+  'C#m7': {
+    id: 'C#m7',
+    name: 'C#m7',
+    fullName: { en: 'C# Minor 7 (Open B & E)', vi: 'Đô# Thứ 7 (Buông dây 2 & 1)' },
+    difficulty: 'easy',
+    frets: [-1, 4, 6, 6, 0, 0],
+    fingers: [0, 1, 3, 4, 0, 0],
+    pitchClasses: [1, 8, 11, 4], // C#, G#, B, E
+    rootPc: 1,
+    vibeTag: { en: 'Airy Power-7th · "imperfect for you"', vi: 'Nhẹ thoáng 3 ngón · Tiền điệp khúc' },
+    tip: {
+      en: 'Open C#m7 without barre (x-4-6-6-0-0): hold a C#5 power chord with fingers 1, 3, 4 and arch your wrist so strings B & E sing open.',
+      vi: 'Thế C#m7 không cần chặn (x-4-6-6-0-0): bấm đúng 3 ngón hợp âm sức mạnh ở ngăn 4-6-6 và khum tay để 2 dây cuối vang tự nhiên.',
+    },
+  },
+  'A#m7b5': {
+    id: 'A#m7b5',
+    name: 'A#m7b5',
+    fullName: { en: 'A# Half-Diminished 7 (Jazz Pivot)', vi: 'La# Nửa Giảm 7 (Chuyển màu Pre-Chorus)' },
+    difficulty: 'intermediate',
+    frets: [6, -1, 6, 6, 5, -1],
+    fingers: [2, 0, 3, 4, 1, 0],
+    pitchClasses: [10, 8, 1, 4], // A#, G#, C#, E
+    rootPc: 10,
+    vibeTag: { en: 'Soulful Gravity · "imperfect for you"', vi: 'Hòa âm giàu cảm xúc · "imperfect for you"' },
+    tip: {
+      en: 'Compact jazz shell (6-x-6-6-5-x): middle finger (2) plays string 6 fret 6, fingers 3 & 4 sit on strings 4 & 3 fret 6, index (1) on string 2 fret 5, muting A & high E.',
+      vi: 'Thế jazz gọn tay (6-x-6-6-5-x): ngón giữa bấm dây 6 ngăn 6, ngón 3 & 4 đặt dây 4 & 3 ngăn 6, ngón trỏ bấm dây 2 ngăn 5 và chạm câm dây 5 & dây 1.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -934,6 +1025,12 @@ export const CHORD_ORDER = [
   'Dm7b5',
   'Fm',
   'Cm',
+  'F#7add11',
+  'Aadd9',
+  'Fmaj7#11',
+  'G#/D#',
+  'C#m7',
+  'A#m7b5',
 ];
 
 const FLAT_ENHARMONICS: Record<string, string> = {

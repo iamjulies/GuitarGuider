@@ -48,7 +48,7 @@ Follow this 6-step workflow to guarantee 99.99% timing, harmony, dynamics, and U
   ```
   Confirm zero errors and `maxCueDrift < 1.50s`.
 - Run `npm.cmd run build` and verify zero TypeScript/Vite errors.
-- Verify UI, section playback, camera/3D chords, and zero console errors via `/browser` (serving `dist/` with `npx.cmd vite preview --port 4175 --strictPort --base=/GuitarGuider/`), unless the user explicitly tells you to skip `/browser`.
+- **Browser Check Rule**: When editing **only song/chord data** (`src/data/songs.ts`, `src/data/chords.ts`, `src/components/layout/Navbar.tsx`) with **no UI/3D/Audio code changes**, **skip `/browser`** and proceed directly to git commit/push once `validate-songs.cjs` + `npm.cmd run build` pass. Run `/browser` verification (serving `dist/` via `npx.cmd vite preview --port 4175 --strictPort --base=/GuitarGuider/`) **only** when UI, 3D, or Audio code changed or when the user explicitly requests `/browser`.
 
 ## 6. Explicit Git Stage, Commit & Push
 - **NEVER** stage `.music source/`, `.chords source/`, or `.draft/`.
