@@ -1522,6 +1522,129 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Đúng thế bấm UG (x-x-4-3-2-0): xếp 3 ngón 3-2-1 bậc thang ở D-4, G-3, B-2 và để dây e buông (hoặc chặn 2-4-2-3-2-2 nếu muốn tiếng trầm dày).',
     },
   },
+  Dm6: {
+    id: 'Dm6',
+    name: 'Dm6',
+    fullName: { en: 'D Minor 6 (Open Dorian Color)', vi: 'Rê Thứ 6 (Thế Mở Dorian)' },
+    difficulty: 'beginner',
+    frets: [-1, -1, 0, 2, 0, 1],
+    fingers: [0, 0, 0, 2, 0, 1],
+    pitchClasses: [2, 5, 9, 11], // D, F, A, B
+    rootPc: 2,
+    vibeTag: { en: 'Vintage Soul Minor 6 · "Nobody Else"', vi: 'Màu Minor 6 Cổ Điển · "Nobody Else"' },
+    tip: {
+      en: 'Lift pinky from open Dm so B rings open (x-x-0-2-0-1): only two fingers needed (middle on G-2, index on high e-1)!',
+      vi: 'Chỉ cần nhấc ngón từ thế Dm mở để dây B vang tự nhiên (x-x-0-2-0-1) — chỉ bấm đúng 2 ngón ở G-2 và e-1!',
+    },
+  },
+  Bbmaj7: {
+    id: 'Bbmaj7',
+    name: 'Bbmaj7',
+    fullName: { en: 'Bb Major 7 (A-Shape Fret 1 Barre)', vi: 'Si Giáng Trưởng 7 (Chặn Ngăn 1)' },
+    difficulty: 'intermediate',
+    frets: [-1, 1, 3, 2, 3, 1],
+    fingers: [0, 1, 3, 2, 4, 1],
+    barre: { fret: 1, fromString: 1, toString: 5 },
+    pitchClasses: [10, 2, 5, 9], // Bb, D, F, A
+    rootPc: 10,
+    vibeTag: { en: 'Warm Quiet Storm Ballad · "Nobody Else"', vi: 'Hòa Âm Ballad Mơ Màng · "Nobody Else"' },
+    tip: {
+      en: 'Amaj7-shape barre at fret 1 (x-1-3-2-3-1): keeps your index barring fret 1 so switching between Bb, Bbm7, and Bbmaj7 takes minimal finger movement.',
+      vi: 'Dáng chặn Amaj7 ở ngăn 1 (x-1-3-2-3-1): giữ nguyên ngón trỏ chặn ngăn 1 để đổi cực êm giữa Bb, Bbm7 và Bbmaj7.',
+    },
+  },
+  A7: {
+    id: 'A7',
+    name: 'A7',
+    fullName: { en: 'A Dominant 7 (Open Classic)', vi: 'La 7 (Thế Mở Kinh Điển)' },
+    difficulty: 'beginner',
+    frets: [-1, 0, 2, 0, 2, 0],
+    fingers: [0, 0, 1, 0, 2, 0],
+    pitchClasses: [9, 1, 4, 7], // A, C#, E, G
+    rootPc: 9,
+    vibeTag: { en: 'Smooth Dominant Resolve · A7 → Dm', vi: 'Bậc V7 Hút Về Dm Kinh Điển' },
+    tip: {
+      en: 'Simple 2-finger open A7 (x-0-2-0-2-0): let the open G string shine right between D-2 and B-2 before resolving cleanly into Dm.',
+      vi: 'Thế A7 chỉ 2 ngón cực dễ (x-0-2-0-2-0): để buông dây G giữa D-2 và B-2 tạo màu 7 ấm áp dẫn về Dm.',
+    },
+  },
+  F6: {
+    id: 'F6',
+    name: 'F6',
+    fullName: { en: 'F Major 6 (Open-D Jazz Shell)', vi: 'Fa Trưởng 6 (Dáng Jazz Ngăn 1)' },
+    difficulty: 'easy',
+    frets: [1, -1, 0, 2, 1, -1],
+    fingers: [1, 0, 0, 3, 2, 0],
+    pitchClasses: [5, 9, 0, 2], // F, A, C, D
+    rootPc: 5,
+    vibeTag: { en: 'Lush Slow-Jam Color · "Nobody Else"', vi: 'Màu Slow-Jam Ngọt Ngào · "Nobody Else"' },
+    tip: {
+      en: 'Easy 3-finger shell (1-x-0-2-1-x): low E-1 with index, open D, middle/ring on B-1 & G-2 — belongs to the exact same movable shape as Gb6 & Ab6!',
+      vi: 'Thế jazz 6th gọn 3 ngón ở ngăn 1 (1-x-0-2-1-x), cùng họ khuôn tay với Gb6 (ngăn 2) và Ab6 (ngăn 4).',
+    },
+  },
+  Bm7b5: {
+    id: 'Bm7b5',
+    name: 'Bm7b5',
+    fullName: { en: 'B Half-Diminished 7 (Jazz Shell)', vi: 'Si Thứ 7 Giáng 5 (Thế Nửa Giảm)' },
+    difficulty: 'intermediate',
+    frets: [-1, 2, 3, 2, 3, -1],
+    fingers: [0, 1, 3, 2, 4, 0],
+    pitchClasses: [11, 2, 5, 9], // B, D, F, A
+    rootPc: 11,
+    vibeTag: { en: 'Soulful Passing Turn · Am7 → Bm7b5 → Bb6', vi: 'Nối Bass Bán Cung · Am7 → Bm7b5 → Bb6' },
+    tip: {
+      en: 'Exact Cm7b5 grip slid 1 fret down to fret 2 (x-2-3-2-3-x) for the silky ascending Verse 2 harmony.',
+      vi: 'Cùng thế bấm Cm7b5 kéo lùi 1 ngăn về ngăn 2 (x-2-3-2-3-x), mở đầu mượt mà cho đoạn Verse 2.',
+    },
+  },
+  F7: {
+    id: 'F7',
+    name: 'F7',
+    fullName: { en: 'F Dominant 7 (E7-Shape Fret 1 Barre)', vi: 'Fa 7 (Chặn Ngăn 1)' },
+    difficulty: 'intermediate',
+    frets: [1, 3, 1, 2, 1, 1],
+    fingers: [1, 3, 1, 2, 1, 1],
+    barre: { fret: 1, fromString: 0, toString: 5 },
+    pitchClasses: [5, 9, 0, 3], // F, A, C, Eb
+    rootPc: 5,
+    vibeTag: { en: 'Gospel Turnaround · Em7 → F7 → Gm7b5', vi: 'Vòng Đảo Gospel · Em7 → F7 → Gm7b5' },
+    tip: {
+      en: 'Full F barre minus the pinky (1-3-1-2-1-1): uncovers the Eb note on string 4 fret 1 for a classic soul turnaround.',
+      vi: 'Từ thế F trưởng chặn ngăn 1 chỉ cần nhấc ngón út ra (1-3-1-2-1-1) để vang nốt bảy giáng ở dây D.',
+    },
+  },
+  Gm7b5: {
+    id: 'Gm7b5',
+    name: 'Gm7b5',
+    fullName: { en: 'G Half-Diminished 7 (Jazz Shell Fret 3)', vi: 'Sol Thứ 7 Giáng 5 (Dáng Jazz Ngăn 3)' },
+    difficulty: 'intermediate',
+    frets: [3, -1, 3, 3, 2, -1],
+    fingers: [2, 0, 3, 4, 1, 0],
+    pitchClasses: [7, 10, 1, 5], // G, Bb, Db, F
+    rootPc: 7,
+    vibeTag: { en: 'Lush Slow-Jam Outro Pivot · "Nobody Else"', vi: 'Màu Nửa Giảm Êm Ái · Outro "Nobody Else"' },
+    tip: {
+      en: 'Compact 4-string half-dim shell (3-x-3-3-2-x): fret B-2 with index (1), E-3 with middle (2), D-3 & G-3 with ring & pinky.',
+      vi: 'Thế 4 dây không cần chặn ở ngăn 3 (3-x-3-3-2-x), xếp ngón gọn nhẹ cho hợp âm nửa giảm đoạn Outro.',
+    },
+  },
+  A6: {
+    id: 'A6',
+    name: 'A6',
+    fullName: { en: 'A Major 6 (Open Mini-Barre)', vi: 'La Trưởng 6 (Chặn Nhẹ Ngăn 2)' },
+    difficulty: 'easy',
+    frets: [-1, 0, 2, 2, 2, 2],
+    fingers: [0, 0, 1, 1, 1, 1],
+    barre: { fret: 2, fromString: 2, toString: 5 },
+    pitchClasses: [9, 1, 4, 6], // A, C#, E, F#
+    rootPc: 9,
+    vibeTag: { en: 'Warm Ambient Final Chord · "Nobody Else"', vi: 'Hợp Âm Kết Lắng Đọng · "Nobody Else"' },
+    tip: {
+      en: 'Lay index flat across D-G-B-e at fret 2 (x-0-2-2-2-2) and strum strings 5–1 cleanly for the luminous closing chime.',
+      vi: 'Chỉ cần dùng ngón trỏ đè nhẹ 4 dây cuối ở ngăn 2 và để buông dây A (x-0-2-2-2-2) để tiếng đàn ngân vang kết bài.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -1624,6 +1747,14 @@ export const CHORD_ORDER = [
   'Gb6',
   'Em7b5',
   'F#7',
+  'Dm6',
+  'Bbmaj7',
+  'A7',
+  'F6',
+  'Bm7b5',
+  'F7',
+  'Gm7b5',
+  'A6',
 ];
 
 const FLAT_ENHARMONICS: Record<string, string> = {
