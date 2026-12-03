@@ -980,6 +980,53 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Thế bấm mở cực dễ (x-2-2-0-0-0): dùng ngón 1 & 2 bấm ngăn 2 dây 5 & 4 và tránh dây 6. Nếu muốn tiếng cao giống bản gốc có thể chặn ngăn 7 (7-7-9-9-8-7) hoặc thay bằng Bm.',
     },
   },
+  'G#': {
+    id: 'G#',
+    name: 'G#',
+    fullName: { en: 'G# / Ab Major (E-Shape Fret 4)', vi: 'Sol Thăng Trưởng (Chặn Ngăn 4)' },
+    difficulty: 'intermediate',
+    frets: [4, 6, 6, 5, 4, 4],
+    fingers: [1, 3, 4, 2, 1, 1],
+    barre: { fret: 4, fromString: 0, toString: 5 },
+    pitchClasses: [8, 0, 3], // G#, C, D#
+    rootPc: 8,
+    vibeTag: { en: 'Key-Change Lift · "Tattooed Heart"', vi: 'Lên Tông Cao Trào · "Tattooed Heart"' },
+    tip: {
+      en: 'Full E-shape barre at fret 4 (Ab major): plant finger 1 across fret 4 and keep your wrist relaxed for the sudden +1 key shift out of D.',
+      vi: 'Dáng chặn chữ E ở ngăn 4 (tức hợp âm Ab trưởng): trải ngón trỏ đều ngăn 4 để bật tông sáng bừng sau hợp âm D.',
+    },
+  },
+  'C#': {
+    id: 'C#',
+    name: 'C#',
+    fullName: { en: 'C# / Db Major (C-Shape Barre)', vi: 'Đô Thăng Trưởng (Dáng C Chặn Ngăn 1)' },
+    difficulty: 'intermediate',
+    frets: [-1, 4, 3, 1, 2, 1],
+    fingers: [0, 4, 3, 1, 2, 1],
+    barre: { fret: 1, fromString: 3, toString: 5 },
+    pitchClasses: [1, 5, 8], // C#, F, G#
+    rootPc: 1,
+    vibeTag: { en: 'Warm Subdominant · Key of G#/Ab', vi: 'Bậc IV Ấm Áp · "Tattooed Heart"' },
+    tip: {
+      en: 'UG C-shape partial barre (x-4-3-1-2-1): mini-barre strings 3–1 at fret 1 with index (1), middle (2) on string 2 fret 2, ring (3) & pinky (4) on D-3 & A-4.',
+      vi: 'Đúng thế bấm C-shape trong tab (x-4-3-1-2-1): dùng ngón trỏ (1) chặn nhẹ 3 dây cuối ngăn 1, ngón 2 bấm dây B ngăn 2, ngón 3 & 4 đặt dây D ngăn 3 và dây A ngăn 4.',
+    },
+  },
+  'D#': {
+    id: 'D#',
+    name: 'D#',
+    fullName: { en: 'D# / Eb Major (D-Shape +1 Fret)', vi: 'Rê Thăng Trưởng (Dáng D Tịnh Tiến)' },
+    difficulty: 'intermediate',
+    frets: [-1, -1, 1, 3, 4, 3],
+    fingers: [0, 0, 1, 2, 4, 3],
+    pitchClasses: [3, 7, 10], // D#, G, A#
+    rootPc: 3,
+    vibeTag: { en: 'Bright Dominant · "Tattooed Heart"', vi: 'Bậc V Vang Sáng · Chuyển Về G#' },
+    tip: {
+      en: 'Compact D-shape triad (x-x-1-3-4-3): index (1) anchors D fret 1 while fingers 2, 4, 3 form a D triangle up at frets 3–4 — strum the bottom 4 strings cleanly!',
+      vi: 'Thế tam âm gọn gàng (x-x-1-3-4-3): ngón trỏ (1) giữ ngăn 1 dây D làm trụ, 3 ngón còn lại (2-4-3) tạo hình tam giác D ở ngăn 3–4 và chỉ quạt 4 dây dưới.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -1047,6 +1094,9 @@ export const CHORD_ORDER = [
   'C#m7',
   'A#m7b5',
   'Em/B',
+  'G#',
+  'C#',
+  'D#',
 ];
 
 const FLAT_ENHARMONICS: Record<string, string> = {
