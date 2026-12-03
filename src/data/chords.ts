@@ -1167,6 +1167,101 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Trượt cùng khuôn tay Cm7 lên ngăn 6 (x-6-8-6-7-6), hoàn thiện chuỗi chạy hợp âm Cm7 → Dbm7 → Ebm7 → Fm7.',
     },
   },
+  Ab: {
+    id: 'Ab',
+    name: 'Ab',
+    fullName: { en: 'Ab Major (E-Shape Fret 4 Barre)', vi: 'La Giáng Trưởng (Chặn Ngăn 4)' },
+    difficulty: 'intermediate',
+    frets: [4, 6, 6, 5, 4, 4],
+    fingers: [1, 3, 4, 2, 1, 1],
+    barre: { fret: 4, fromString: 0, toString: 5 },
+    pitchClasses: [8, 0, 3], // Ab, C, Eb
+    rootPc: 8,
+    vibeTag: { en: 'Tonic Center · "get well soon"', vi: 'Hợp Âm Chủ Ấm Áp · "get well soon"' },
+    tip: {
+      en: 'Full E-shape barre at fret 4 (4-6-6-5-4-4): keep your index flat right behind the 4th fret wire for clean bell-like Ab voicings.',
+      vi: 'Dáng chặn chữ E tại ngăn 4 (4-6-6-5-4-4): đặt ngón trỏ sát thanh phím 4 để vang sáng cả 6 dây.',
+    },
+  },
+  Db: {
+    id: 'Db',
+    name: 'Db',
+    fullName: { en: 'Db Major (UG C-Shape Partial Barre)', vi: 'Rê Giáng Trưởng (Dáng C Chặn Ngăn 1)' },
+    difficulty: 'intermediate',
+    frets: [-1, 4, 3, 1, 2, 1],
+    fingers: [0, 4, 3, 1, 2, 1],
+    barre: { fret: 1, fromString: 3, toString: 5 },
+    pitchClasses: [1, 5, 8], // Db, F, Ab
+    rootPc: 1,
+    vibeTag: { en: 'Soulful IV Chord · "get well soon"', vi: 'Bậc IV Mơ Màng · "get well soon"' },
+    tip: {
+      en: 'Exact UG C-shape voicing (x-4-3-1-2-1): mini-barre strings 3-1 at fret 1 with index (1), middle (2) on B-2, ring (3) on D-3, pinky (4) on A-4.',
+      vi: 'Đúng thế bấm UG trong tab (x-4-3-1-2-1): ngón trỏ (1) chặn nhẹ 3 dây cuối ở ngăn 1, ngón 2 bấm dây B ngăn 2, ngón 3 & 4 đặt D-3 và A-4.',
+    },
+  },
+  Bb: {
+    id: 'Bb',
+    name: 'Bb',
+    fullName: { en: 'Bb Major (A-Shape Fret 1 Barre)', vi: 'Si Giáng Trưởng (Chặn Ngăn 1)' },
+    difficulty: 'intermediate',
+    frets: [-1, 1, 3, 3, 3, 1],
+    fingers: [0, 1, 2, 3, 4, 1],
+    barre: { fret: 1, fromString: 1, toString: 5 },
+    pitchClasses: [10, 2, 5], // Bb, D, F
+    rootPc: 10,
+    vibeTag: { en: 'Bright Chorus Lift · "get well soon"', vi: 'Mở Sáng Điệp Khúc · "get well soon"' },
+    tip: {
+      en: 'Classic A-shape barre at fret 1 (x-1-3-3-3-1): mute low E with your index tip and fret D-G-B cleanly at fret 3 with fingers 2-3-4.',
+      vi: 'Dáng chặn chữ A ở ngăn 1 (x-1-3-3-3-1): đầu ngón trỏ chạm câm nhẹ dây 6, ba ngón 2-3-4 xếp gọn ở ngăn 3 dây D-G-B.',
+    },
+  },
+  Eb: {
+    id: 'Eb',
+    name: 'Eb',
+    fullName: { en: 'Eb Major (UG D-Shape +1 Fret)', vi: 'Mi Giáng Trưởng (Dáng D Ngăn 1–4)' },
+    difficulty: 'intermediate',
+    frets: [-1, -1, 1, 3, 4, 3],
+    fingers: [0, 0, 1, 2, 4, 3],
+    pitchClasses: [3, 7, 10], // Eb, G, Bb
+    rootPc: 3,
+    vibeTag: { en: 'Crisp Dominant V · "get well soon"', vi: 'Bậc V Rộn Ràng · "get well soon"' },
+    tip: {
+      en: 'Exact UG D-shape triad (x-x-1-3-4-3): anchor D-1 with index (1) and shape fingers 2-4-3 cleanly across frets 3-4-3 on strings 3-2-1.',
+      vi: 'Đúng thế bấm UG (x-x-1-3-4-3): giữ ngón trỏ ở ngăn 1 dây D, 3 ngón 2-4-3 tạo dáng chữ D tịnh tiến lên ngăn 3-4-3.',
+    },
+  },
+  Bbm: {
+    id: 'Bbm',
+    name: 'Bbm',
+    fullName: { en: 'Bb Minor (Am-Shape Fret 1 Barre)', vi: 'Si Giáng Thứ (Chặn Ngăn 1)' },
+    difficulty: 'intermediate',
+    frets: [-1, 1, 3, 3, 2, 1],
+    fingers: [0, 1, 3, 4, 2, 1],
+    barre: { fret: 1, fromString: 1, toString: 5 },
+    pitchClasses: [10, 1, 5], // Bb, Db, F
+    rootPc: 10,
+    vibeTag: { en: 'Emotional Refrain Anchor · ii Chord', vi: 'Hòa Âm Sâu Lắng · "get well soon"' },
+    tip: {
+      en: 'Am-shape barre at fret 1 (x-1-3-3-2-1): keep index barring strings 5-1 at fret 1 and smoothly slide up 2 frets whenever Cm arrives in the Bridge.',
+      vi: 'Dáng chặn Am ở ngăn 1 (x-1-3-3-2-1): giữ nguyên khuôn tay để trượt lên đúng 2 ngăn sang Cm cực nhanh ở đoạn Bridge.',
+    },
+  },
+  Gb: {
+    id: 'Gb',
+    name: 'Gb',
+    fullName: { en: 'Gb Major (E-Shape Fret 2 Barre)', vi: 'Sol Giáng Trưởng (Chặn Ngăn 2)' },
+    difficulty: 'intermediate',
+    frets: [2, 4, 4, 3, 2, 2],
+    fingers: [1, 3, 4, 2, 1, 1],
+    barre: { fret: 2, fromString: 0, toString: 5 },
+    pitchClasses: [6, 10, 1], // Gb, Bb, Db
+    rootPc: 6,
+    vibeTag: { en: 'Gospel bVII Warmth · "get well soon"', vi: 'Màu Gospel bVII Đầy Cảm Xúc' },
+    tip: {
+      en: 'Full E-shape barre at fret 2 (2-4-4-3-2-2): identical grip to Ab slid down two frets — drops warmly into the Refrain before lifting straight back to Ab.',
+      vi: 'Cùng dáng chặn E của Ab kéo xuống 2 ngăn tại ngăn 2 (2-4-4-3-2-2), tạo màu bVII ấm áp mở đầu đoạn Refrain.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -1246,6 +1341,12 @@ export const CHORD_ORDER = [
   'Fm7',
   'Dbm7',
   'Ebm7',
+  'Ab',
+  'Db',
+  'Bb',
+  'Eb',
+  'Bbm',
+  'Gb',
 ];
 
 const FLAT_ENHARMONICS: Record<string, string> = {
