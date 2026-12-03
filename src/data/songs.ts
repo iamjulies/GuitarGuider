@@ -712,6 +712,26 @@ const ARPEGGIO_SESSION32_4_4: StrumBeat[] = [
   { action: 'P', ticks: 1, stringIdx: 4, label: 'B' },
 ];
 
+// Summer Walker "Playing Games" Modern R&B Groove (4/4 @ 113 BPM): 1(↓>) ·· 2&(↑) 3(×) · 4(↓)
+const STRUM_PLAYING_GAMES_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 3, accent: true, label: '1' },
+  { action: 'U', ticks: 1, label: '2&' },
+  { action: 'X', ticks: 2, accent: true, label: '3' },
+  { action: 'D', ticks: 2, label: '4' },
+];
+
+// "Playing Games" Clean Shimmer Riff Intro & Instrumental Outro Arpeggio: Bass-D-G-B-G-D-G-B
+const ARPEGGIO_PLAYING_GAMES_4_4: StrumBeat[] = [
+  { action: 'P', ticks: 1, stringIdx: 0, accent: true, label: 'Bass' },
+  { action: 'P', ticks: 1, stringIdx: 2, label: 'D' },
+  { action: 'P', ticks: 1, stringIdx: 3, accent: true, label: 'G' },
+  { action: 'P', ticks: 1, stringIdx: 4, label: 'B' },
+  { action: 'P', ticks: 1, stringIdx: 3, label: 'G' },
+  { action: 'P', ticks: 1, stringIdx: 2, label: 'D' },
+  { action: 'P', ticks: 1, stringIdx: 3, label: 'G' },
+  { action: 'P', ticks: 1, stringIdx: 4, label: 'B' },
+];
+
 export const SONGS: SongDefinition[] = [
   // =========================================================================
   // 1. Olivia Rodrigo — drivers license (4/4 · 72 BPM · Bb Major · Capo 3)
@@ -11696,5 +11716,180 @@ export const SONGS: SongDefinition[] = [
       },
     ],
     fullSongOrder: ['intro', 'verse-1', 'pre-chorus', 'chorus', 'outro'],
+  },
+  {
+    id: 'summer-playing-games',
+    title: 'Playing Games',
+    artist: 'Summer Walker',
+    album: 'Over It',
+    year: 2019,
+    vibeColor: '#ec4899',
+    difficulty: 2,
+    originalKey: 'B Minor',
+    shapeKey: 'Bm7 (Standard, No Capo)',
+    capo: 0,
+    timeSignature: '4/4',
+    bpm: 113,
+    style: 'strumming',
+    patternName: {
+      en: 'London R&B Trap Pocket (1↓> ·· 2&↑ 3× · 4↓)',
+      vi: 'Quạt R&B Hiện Đại (1↓> ·· 2&↑ 3× · 4↓)',
+    },
+    pattern: STRUM_PLAYING_GAMES_4_4,
+    chordsUsed: ['Bm7', 'F#m7', 'Gmaj7', 'Em7'],
+    description: {
+      en: 'Effortless 4-chord R&B loop at 113 BPM (Bm7 → F#m7 → Gmaj7 → Em7): shimmering guitar arpeggio Intro, snappy beat-3 chuck groove across both Verses and "Say My Name" interpolated Choruses, plus the extended London On Da Track instrumental guitar Outro to 2:24.',
+      vi: 'Bản R&B xoay quanh đúng 1 vòng 4 hợp âm 7 mượt mà ở 113 BPM (Bm7 → F#m7 → Gmaj7 → Em7): mở đầu rải dây lấp lánh, giữ nhịp chập phách 3 gọn gàng qua Verse và Chorus ("Say my name"), khép lại bằng đoạn Outro guitar không lời kéo dài tới 2:24.',
+    },
+    artistNote: {
+      en: 'One uninterrupted 4-chord progression (Bm7 → F#m7 → Gmaj7 → Em7, 4 beats per chord) carries the whole track with zero capo! Notice F#m7 uses the compact R&B shell (2-x-2-2-2-x), making every transition around fret 2 smooth and unhurried.',
+      vi: 'Chỉ cần lặp đúng 1 vòng 4 hợp âm Bm7 → F#m7 → Gmaj7 → Em7 (mỗi hợp âm 4 phách) từ đầu tới cuối không cần Capo! Thế bấm R&B gọn của F#m7 (2-x-2-2-2-x) giúp bạn chuyển tay cực êm quanh ngăn 2.',
+    },
+    sections: [
+      {
+        id: 'intro',
+        label: { en: 'Intro (Guitar Riff & Vocal Oohs)', vi: 'Intro (Rải Guitar Mở Đầu)' },
+        intensity: 0.72,
+        styleNote: {
+          en: 'Arpeggiate strings Bass-D-G-B cleanly beneath the dreamy vocal hums before the drums drop',
+          vi: 'Rải nhẹ các dây Bass-D-G-B theo tiếng guitar mở đầu trước khi trống vào ở 0:08',
+        },
+        patternOverride: ARPEGGIO_PLAYING_GAMES_4_4,
+        patternNameOverride: {
+          en: 'Shimmer Clean Arpeggio (Bass-D-G-B-G-D-G-B)',
+          vi: 'Rải Mượt Mở Đầu (Bass-D-G-B-G-D-G-B)',
+        },
+        measures: [
+          { chordId: 'Bm7', beats: 4, lyricCue: '0:00 Intro · Dreamy guitar arpeggio & hums "Ooh..." (Bm7)' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '0:02 Warm shell slide (F#m7)' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '0:04 Lush shimmer (Gmaj7)' },
+          { chordId: 'Em7', beats: 4, lyricCue: '0:06 Open glow into beat drop (Em7)' },
+        ],
+      },
+      {
+        id: 'verse-1',
+        label: { en: 'Verse 1', vi: 'Verse 1 (Lời 1)' },
+        intensity: 0.80,
+        styleNote: {
+          en: 'Tight pocket strumming accenting beat 1 and slapping the snare chuck on beat 3',
+          vi: 'Vào nhịp trống R&B, nhấn phách 1 và chập nhẹ phách 3 qua trọn 4 vòng Verse 1',
+        },
+        measures: [
+          { chordId: 'Bm7', beats: 4, lyricCue: '0:08 Verse 1 · Whip, bought it' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '0:11 Crib, got it' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '0:13 Job, on it' },
+          { chordId: 'Em7', beats: 4, lyricCue: '0:15 Did I ever' },
+          { chordId: 'Bm7', beats: 4, lyricCue: '0:17 Ask you to take me to go' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '0:19 Shopping in Paris or go' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '0:21 Sailing overseas and just' },
+          { chordId: 'Em7', beats: 4, lyricCue: '0:23 Drape me in Gucci No' },
+          { chordId: 'Bm7', beats: 4, lyricCue: '0:25 All I ever asked was you to' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '0:28 Pick up the phone when you alone' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '0:30 All I ever asked was you to' },
+          { chordId: 'Em7', beats: 4, lyricCue: '0:32 Show me some love, kisses and hugs' },
+          { chordId: 'Bm7', beats: 4, lyricCue: '0:34 No, I never had an issue' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '0:36 Go to the club with your boys, baby, I' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '0:38 Never wanted you to stay too long' },
+          { chordId: 'Em7', beats: 4, lyricCue: '0:40 Just wanted you to show me off' },
+        ],
+      },
+      {
+        id: 'chorus-1',
+        label: { en: 'Chorus 1', vi: 'Chorus 1 (Điệp Khúc 1)' },
+        intensity: 1.06,
+        styleNote: {
+          en: 'Open out slightly louder on the stacked "Say My Name" Chorus harmonies',
+          vi: 'Mở rộng lực quạt tự tin theo câu hát móc "So won\'t you say my name"',
+        },
+        measures: [
+          { chordId: 'Bm7', beats: 4, lyricCue: '0:42 Chorus 1 · So won\'t you say my name,' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '0:45 say my name?' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '0:47 If you claim you want me,' },
+          { chordId: 'Em7', beats: 4, lyricCue: '0:49 it ain\'t no thang' },
+          { chordId: 'Bm7', beats: 4, lyricCue: '0:51 You acting kind of shady' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '0:53 You ain\'t been calling me baby, oh' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '0:55 Boy, you can go\'n stop playing games' },
+          { chordId: 'Em7', beats: 4, lyricCue: '0:57 Playing games' },
+        ],
+      },
+      {
+        id: 'verse-2',
+        label: { en: 'Verse 2', vi: 'Verse 2 (Lời 2)' },
+        intensity: 0.82,
+        styleNote: {
+          en: 'Pull smoothly back into the dry R&B pocket across the snappy Verse 2 flow',
+          vi: 'Thu gọn lực tay giữ nhịp chắc gọn cho toàn bộ Verse 2',
+        },
+        measures: [
+          { chordId: 'Bm7', beats: 4, lyricCue: '0:59 Verse 2 · I know you sayin\', "Hit my line"' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '1:02 I\'m on your mind, and that' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '1:04 You want this bad' },
+          { chordId: 'Em7', beats: 4, lyricCue: '1:06 So I\'m cool with that' },
+          { chordId: 'Bm7', beats: 4, lyricCue: '1:08 I\'m just tryna match your words' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '1:10 with your actions / I need more than satisfaction' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '1:12 Is you really \'bout that action?' },
+          { chordId: 'Em7', beats: 4, lyricCue: '1:14 (Action groove turn)' },
+          { chordId: 'Bm7', beats: 4, lyricCue: '1:16 Really want to give your all' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '1:19 But flex in front of your friends / How that work?' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '1:21 Swear that you doing the most' },
+          { chordId: 'Em7', beats: 4, lyricCue: '1:23 But we take a picture, can\'t post it / How that work?' },
+          { chordId: 'Bm7', beats: 4, lyricCue: '1:25 Quit your talking,' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '1:27 back that shit up' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '1:29 Won\'t you say my,' },
+          { chordId: 'Em7', beats: 4, lyricCue: '1:31 say my' },
+        ],
+      },
+      {
+        id: 'chorus-2',
+        label: { en: 'Chorus 2', vi: 'Chorus 2 (Điệp Khúc 2)' },
+        intensity: 1.08,
+        styleNote: {
+          en: 'Full Chorus warmth carrying cleanly through to the layered "Games, games" outro',
+          vi: 'Quạt đầy đặn suốt Điệp khúc 2 dẫn sang phần Outro dài đặc trưng',
+        },
+        measures: [
+          { chordId: 'Bm7', beats: 4, lyricCue: '1:33 Chorus 2 · So won\'t you say my name,' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '1:36 say my name?' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '1:38 If you claim you want me,' },
+          { chordId: 'Em7', beats: 4, lyricCue: '1:40 it ain\'t no thang' },
+          { chordId: 'Bm7', beats: 4, lyricCue: '1:42 You acting kind of shady' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '1:44 You ain\'t been calling me baby, oh' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '1:46 Boy, you can go\'n stop playing games' },
+          { chordId: 'Em7', beats: 4, lyricCue: '1:48 Playing games' },
+        ],
+      },
+      {
+        id: 'outro',
+        label: { en: 'Outro (Vocal Harmonies & Instrumental)', vi: 'Outro (Hòa Âm & Guitar Kết)' },
+        styleNote: {
+          en: 'Return to the clean arpeggio loop through "Games, games", the "We got London on the track" tag, and 2 instrumental cycles fading softly to 2:24',
+          vi: 'Quay về rải dây mộc qua đoạn ngân "Games, games", câu tag "We got London on the track" và 2 vòng guitar hòa tấu nhỏ dần tới 2:24',
+        },
+        patternOverride: ARPEGGIO_PLAYING_GAMES_4_4,
+        patternNameOverride: {
+          en: 'Clean Outro Arpeggio (Bass-D-G-B-G-D-G-B)',
+          vi: 'Rải Guitar Outro (Bass-D-G-B-G-D-G-B)',
+        },
+        measures: [
+          { chordId: 'Bm7', beats: 4, lyricCue: '1:50 Outro · Games' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '1:53 games' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '1:55 Games, oh' },
+          { chordId: 'Em7', beats: 4, lyricCue: '1:57 games' },
+          { chordId: 'Bm7', beats: 4, lyricCue: '1:59 Ooh... (layered ad-libs)' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '2:01 Ah...' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '2:03 Dreamy electric guitar riff' },
+          { chordId: 'Em7', beats: 4, lyricCue: '2:05 "We got London on the track"' },
+          { chordId: 'Bm7', beats: 4, lyricCue: '2:07 Instrumental guitar loop (Bm7)' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '2:10 Instrumental groove (F#m7)' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '2:12 Instrumental groove (Gmaj7)' },
+          { chordId: 'Em7', beats: 4, lyricCue: '2:14 Instrumental groove (Em7)' },
+          { chordId: 'Bm7', beats: 4, lyricCue: '2:16 Solo guitar fade (Bm7)' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '2:18 Solo guitar fade (F#m7)' },
+          { chordId: 'Gmaj7', beats: 4, lyricCue: '2:20 Solo guitar fade (Gmaj7)' },
+          { chordId: 'Em7', beats: 4, lyricCue: '2:22 Clean guitar chime fade out to 2:24' },
+        ],
+      },
+    ],
+    fullSongOrder: ['intro', 'verse-1', 'chorus-1', 'verse-2', 'chorus-2', 'outro'],
   },
 ];
