@@ -700,6 +700,18 @@ const ARPEGGIO_BOSSA_4_4: StrumBeat[] = [
   { action: 'P', ticks: 1, stringIdx: 4, label: 'B' },
 ];
 
+// Summer Walker "Session 32" Neo-Soul Acoustic Fingerpicking (4/4 @ 68 BPM): Bass-D-G-B · Bass-B-G-B
+const ARPEGGIO_SESSION32_4_4: StrumBeat[] = [
+  { action: 'P', ticks: 1, stringIdx: 0, accent: true, label: 'Bass' },
+  { action: 'P', ticks: 1, stringIdx: 2, label: 'D' },
+  { action: 'P', ticks: 1, stringIdx: 3, accent: true, label: 'G' },
+  { action: 'P', ticks: 1, stringIdx: 4, label: 'B' },
+  { action: 'P', ticks: 1, stringIdx: 0, accent: true, label: 'Bass' },
+  { action: 'P', ticks: 1, stringIdx: 4, label: 'B' },
+  { action: 'P', ticks: 1, stringIdx: 3, accent: true, label: 'G' },
+  { action: 'P', ticks: 1, stringIdx: 4, label: 'B' },
+];
+
 export const SONGS: SongDefinition[] = [
   // =========================================================================
   // 1. Olivia Rodrigo — drivers license (4/4 · 72 BPM · Bb Major · Capo 3)
@@ -11563,5 +11575,126 @@ export const SONGS: SongDefinition[] = [
       'chorus-3',
       'outro',
     ],
+  },
+  {
+    id: 'summer-session-32',
+    title: 'Session 32',
+    artist: 'Summer Walker',
+    album: 'Last Day of Summer',
+    year: 2018,
+    vibeColor: '#e879f9',
+    difficulty: 2,
+    originalKey: 'C# Minor',
+    shapeKey: 'C#m (Standard, No Capo)',
+    capo: 0,
+    timeSignature: '4/4',
+    bpm: 68,
+    style: 'arpeggio',
+    patternName: {
+      en: 'Lo-Fi R&B Fingerpicking (Bass-D-G-B · Bass-B-G-B)',
+      vi: 'Rải Mộc Lo-Fi R&B (Bass-D-G-B · Bass-B-G-B)',
+    },
+    pattern: ARPEGGIO_SESSION32_4_4,
+    chordsUsed: ['C#m', 'G#m', 'Cdim', 'G#m7', 'Cm'],
+    description: {
+      en: 'Raw lo-fi acoustic showcase at 68 BPM driven solely by Summer Walker\'s fingerpicked guitar and intimate vocals: bittersweet C#m → G#m → Cdim turns, a warm G#m7 Pre-Chorus bloom, and aching chromatic G#m → Cm → C#m vocal runs fading on an unresolved Cm.',
+      vi: 'Bản acoustic mộc biểu tượng ở nhịp 68 BPM chỉ có tiếng guitar rải tay và giọng hát tự sự của Summer Walker: vòng hòa âm C#m → G#m → Cdim khắc khoải, nhấn G#m7 ở Tiền Điệp Khúc và khép lại đầy day dứt bằng đoạn lặp G#m → Cm ở Outro.',
+    },
+    artistNote: {
+      en: 'All 5 chords live right between frets 3 and 6 without a capo! Keep your thumb anchored on the A/Low-E bass strings while fingers pluck D-G-B softly, omitting high E on the passing Cdim (x-3-4-5-4-x) and sliding smoothly one fret down from C#m → Cm on "never seen it in your life".',
+      vi: 'Cả 5 hợp âm đều nằm gọn quanh ngăn 3–6 không cần Capo! Dùng ngón cái gảy dây Bass (dây 5 hoặc 6) và các ngón còn lại móc nhẹ 3 dây D-G-B (tránh dây 1 khi qua thế giảm Cdim x-3-4-5-4-x), trượt lùi mượt 1 ngăn từ C#m sang Cm ở câu kết.',
+    },
+    sections: [
+      {
+        id: 'intro',
+        label: { en: 'Intro (Guitar Solo)', vi: 'Intro (Rải Guitar Mở Đầu)' },
+        intensity: 0.74,
+        styleNote: {
+          en: 'One clean, unhurried bar of fingerpicked C#m setting the late-night lo-fi pocket',
+          vi: 'Rải nhẹ trọn 1 ô nhịp C#m mở ra không gian mộc tĩnh lặng trước khi vào lời',
+        },
+        measures: [
+          { chordId: 'C#m', beats: 4, lyricCue: '0:00 Intro · Intimate acoustic fingerpicking (C#m)' },
+        ],
+      },
+      {
+        id: 'verse-1',
+        label: { en: 'Verse', vi: 'Verse (Lời)' },
+        intensity: 0.80,
+        styleNote: {
+          en: 'Relaxed conversational storytelling sliding C#m ↔ G#m through diminished Cdim color turns',
+          vi: 'Rải tự nhiên như đang thủ thỉ qua cặp C#m ↔ G#m và nối màu Cdim đầy suy tư',
+        },
+        measures: [
+          { chordId: 'C#m', beats: 4, lyricCue: '0:04 Verse · Threw away your love letters' },
+          { chordId: 'G#m', beats: 4, lyricCue: '0:07 I thought it\'d made me feel better' },
+          { chordId: 'C#m', beats: 4, lyricCue: '0:11 I finally got you out my bed' },
+          { chordId: 'G#m', beats: 2, lyricCue: '0:14 But I still can\'t get you' },
+          { chordId: 'Cdim', beats: 4, lyricCue: '0:16 out my head, ooh' },
+          { chordId: 'C#m', beats: 4, lyricCue: '0:19 I\'m sending you one text at a time' },
+          { chordId: 'G#m', beats: 4, lyricCue: '0:23 I know you\'re by your phone' },
+          { chordId: 'Cdim', beats: 2, lyricCue: '0:26 So boy, pick up your' },
+          { chordId: 'C#m', beats: 2, lyricCue: '0:28 line' },
+          { chordId: 'C#m', beats: 4, lyricCue: '0:30 And I ain\'t too proud to beg' },
+          { chordId: 'G#m', beats: 2, lyricCue: '0:34 So what\'s been said' },
+          { chordId: 'Cdim', beats: 4, lyricCue: '0:35 has been said' },
+        ],
+      },
+      {
+        id: 'pre-chorus',
+        label: { en: 'Pre-Chorus', vi: 'Pre-Chorus (Tiền Điệp Khúc)' },
+        intensity: 0.90,
+        styleNote: {
+          en: 'Slight emotional swell opening onto the warm G#m7 chord ("you don\'t know")',
+          vi: 'Dâng nhẹ cảm xúc trước điệp khúc và ngân mượt ở thế G#m7 ("you don\'t know")',
+        },
+        measures: [
+          { chordId: 'C#m', beats: 2, lyricCue: '0:39 Pre-Chorus · And I need' },
+          { chordId: 'G#m', beats: 2, lyricCue: '0:41 you to know' },
+          { chordId: 'Cdim', beats: 4, lyricCue: '0:42 You don\'t know what love is' },
+          { chordId: 'C#m', beats: 2, lyricCue: '0:46 And I need' },
+          { chordId: 'G#m7', beats: 6, lyricCue: '0:48 you to know, you don\'t know' },
+        ],
+      },
+      {
+        id: 'chorus',
+        label: { en: 'Chorus', vi: 'Chorus (Điệp Khúc)' },
+        intensity: 1.04,
+        styleNote: {
+          en: 'Clear, expressive fingerpicks leaning into the chromatic G#m → Cm and G#m → Cdim switches',
+          vi: 'Nhấn rõ hơn ở từng phách đầu và chuyển gọn hai thế lùi bán cung G#m → Cm / Cdim',
+        },
+        measures: [
+          { chordId: 'C#m', beats: 4, lyricCue: '0:53 Chorus · And you don\'t know what love is' },
+          { chordId: 'G#m', beats: 4, lyricCue: '0:56 If you don\'t put up a fight' },
+          { chordId: 'C#m', beats: 4, lyricCue: '1:00 You don\'t know what love is' },
+          { chordId: 'G#m', beats: 2, lyricCue: '1:04 If you don\'t stay' },
+          { chordId: 'Cm', beats: 2, lyricCue: '1:05 up all night' },
+          { chordId: 'C#m', beats: 4, lyricCue: '1:07 Boy and you don\'t know what love is' },
+          { chordId: 'G#m', beats: 2, lyricCue: '1:11 If you\'re too good to call' },
+          { chordId: 'Cdim', beats: 2, lyricCue: '1:12 a million times' },
+          { chordId: 'C#m', beats: 4, lyricCue: '1:14 And you say you know what love is' },
+        ],
+      },
+      {
+        id: 'outro',
+        label: { en: 'Outro (Tag & Unresolved Cm)', vi: 'Outro (Đoạn Kết Lửng Cm)' },
+        styleNote: {
+          en: 'Pass cleanly through G#m → Cm → C#m three times, letting the final Cm fade unresolved into silence',
+          vi: 'Lặp 3 vòng G#m → Cm → C#m với độ dịu tăng dần và thả lửng hợp âm Cm cuối bài',
+        },
+        measures: [
+          { chordId: 'G#m', beats: 2, lyricCue: '1:18 Outro · But I swear you never seen it' },
+          { chordId: 'Cm', beats: 2, lyricCue: '1:19 in your life,' },
+          { chordId: 'C#m', beats: 4, lyricCue: '1:21 ooh... (mm)' },
+          { chordId: 'G#m', beats: 2, lyricCue: '1:25 I swear you never seen it' },
+          { chordId: 'Cm', beats: 2, lyricCue: '1:26 in your life,' },
+          { chordId: 'C#m', beats: 4, lyricCue: '1:28 ooh... (uh)' },
+          { chordId: 'G#m', beats: 2, lyricCue: '1:32 I swear you never seen it' },
+          { chordId: 'Cm', beats: 6, lyricCue: '1:34 in your life (unresolved Cm fade to 1:39)' },
+        ],
+      },
+    ],
+    fullSongOrder: ['intro', 'verse-1', 'pre-chorus', 'chorus', 'outro'],
   },
 ];

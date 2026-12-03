@@ -1262,6 +1262,37 @@ export const CHORDS: Record<string, ChordDefinition> = {
       vi: 'Cùng dáng chặn E của Ab kéo xuống 2 ngăn tại ngăn 2 (2-4-4-3-2-2), tạo màu bVII ấm áp mở đầu đoạn Refrain.',
     },
   },
+  Cdim: {
+    id: 'Cdim',
+    name: 'Cdim',
+    fullName: { en: 'C Diminished Triad (UG Fret 3 Voicing)', vi: 'Đô Giảm (Thế Bấm Ngăn 3)' },
+    difficulty: 'intermediate',
+    frets: [-1, 3, 4, 5, 4, -1],
+    fingers: [0, 1, 2, 4, 3, 0],
+    pitchClasses: [0, 3, 6], // C, Eb, Gb
+    rootPc: 0,
+    vibeTag: { en: 'Bittersweet Passing Dim · "Session 32"', vi: 'Màu Giảm Khắc Khoải · "Session 32"' },
+    tip: {
+      en: 'Exact UG 4-string shell (x-3-4-5-4-x): plant index (1) on A-3, middle (2) on D-4, pinky (4) on G-5, and ring (3) on B-4, muting both E strings — flows effortlessly right next to C#m!',
+      vi: 'Đúng thế bấm UG trên 4 dây giữa (x-3-4-5-4-x): trỏ (1) ở A-3, giữa (2) ở D-4, út (4) ở G-5 và áp út (3) ở B-4, chạm câm 2 dây E ngoài cùng.',
+    },
+  },
+  'G#m7': {
+    id: 'G#m7',
+    name: 'G#m7',
+    fullName: { en: 'G# Minor 7 (Em7-Shape Fret 4 Barre)', vi: 'Sol# Thứ 7 (Chặn Ngăn 4)' },
+    difficulty: 'intermediate',
+    frets: [4, 6, 4, 4, 4, 4],
+    fingers: [1, 3, 1, 1, 1, 1],
+    barre: { fret: 4, fromString: 0, toString: 5 },
+    pitchClasses: [8, 11, 3, 6], // G#, B, D#, F#
+    rootPc: 8,
+    vibeTag: { en: 'Pre-Chorus R&B Bloom · "Session 32"', vi: 'Nở Rộng Hòa Âm · "Session 32"' },
+    tip: {
+      en: 'Lift pinky from G#m (4-6-6-4-4-4) to uncover the open-sounding 7th on D-4 (4-6-4-4-4-4) for a silky neo-soul turnaround.',
+      vi: 'Chỉ cần nhấc ngón út từ thế G#m (4-6-6-4-4-4) để lộ nốt bậc 7 ở dây D ngăn 4 (4-6-4-4-4-4), cực mượt cho đoạn Pre-Chorus.',
+    },
+  },
 };
 
 export const CHORD_ORDER = [
@@ -1347,6 +1378,8 @@ export const CHORD_ORDER = [
   'Eb',
   'Bbm',
   'Gb',
+  'Cdim',
+  'G#m7',
 ];
 
 const FLAT_ENHARMONICS: Record<string, string> = {
