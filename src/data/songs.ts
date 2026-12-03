@@ -732,6 +732,13 @@ const ARPEGGIO_PLAYING_GAMES_4_4: StrumBeat[] = [
   { action: 'P', ticks: 1, stringIdx: 4, label: 'B' },
 ];
 
+// Summer Walker "Fun Girl" Slow Lo-Fi Slow-Brush Ballad (4/4 @ 63 BPM): 1(↓>) ··· 3(↓) ·· 4&(↑)
+const STRUM_FUN_GIRL_4_4: StrumBeat[] = [
+  { action: 'D', ticks: 4, accent: true, label: '1' },
+  { action: 'D', ticks: 3, label: '3' },
+  { action: 'U', ticks: 1, label: '4&' },
+];
+
 export const SONGS: SongDefinition[] = [
   // =========================================================================
   // 1. Olivia Rodrigo — drivers license (4/4 · 72 BPM · Bb Major · Capo 3)
@@ -11891,5 +11898,106 @@ export const SONGS: SongDefinition[] = [
       },
     ],
     fullSongOrder: ['intro', 'verse-1', 'chorus-1', 'verse-2', 'chorus-2', 'outro'],
+  },
+  {
+    id: 'summer-fun-girl',
+    title: 'Fun Girl',
+    artist: 'Summer Walker',
+    album: 'Over It',
+    year: 2019,
+    vibeColor: '#fb7185',
+    difficulty: 2,
+    originalKey: 'F# Minor',
+    shapeKey: 'F#m7 (Standard, No Capo)',
+    capo: 0,
+    timeSignature: '4/4',
+    bpm: 63,
+    style: 'strumming',
+    patternName: {
+      en: 'Lo-Fi Bedroom Slow Sweep (1↓> ··· 3↓ ·· 4&↑)',
+      vi: 'Quạt Mộc Chậm R&B (1↓> ··· 3↓ ·· 4&↑)',
+    },
+    pattern: STRUM_FUN_GIRL_4_4,
+    chordsUsed: ['Dmaj7', 'C#m7', 'F#m7'],
+    description: {
+      en: 'Bare-bones lo-fi electric/acoustic confession at 63 BPM using only Dmaj7 → C#m7 → F#m7: opens with 2 beats of N.C. acapella singing, stops dead silent mid-Verse on "Is it \'cause I" (N.C.), swells across aching Chorus falsetto notes, and closes with a raw "Life\'s unfair" Outro.',
+      vi: 'Bản tự sự mộc mạc ở 63 BPM chỉ xoay quanh 3 hợp âm màu jazz Dmaj7 → C#m7 → F#m7: mở đầu 2 phách acapella không nhạc nền, ngắt lặng N.C. đắt giá giữa Verse ("Is it \'cause I"), ngân cao đầy nội lực ở Điệp khúc và kết bằng đoạn "Life\'s unfair" đầy day dứt.',
+    },
+    artistNote: {
+      en: 'Only three lush 7th chords — Dmaj7 (x-x-0-2-2-2), C#m7 (x-4-6-6-0-0 or UG\'s open x-4-2-1-0-0), and F#m7 (2-x-2-2-2-x) — support the whole song with No Capo! Let every beat-1 chord ring lazily, nail both N.C. dramatic pauses (0:00 & 0:40), and lean subtly into the falsetto Chorus lifts.',
+      vi: 'Chỉ dùng đúng 3 hợp âm 7 mượt mà: Dmaj7 (x-x-0-2-2-2), C#m7 (x-4-6-6-0-0 hoặc thế mở x-4-2-1-0-0) và F#m7 (2-x-2-2-2-x) không cần Capo! Quạt thả lỏng phách 1 để hợp âm vang dài, canh chuẩn hai đoạn ngưng N.C. (0:00 và 0:40).',
+    },
+    sections: [
+      {
+        id: 'intro',
+        label: { en: 'Intro (Acapella Pickup)', vi: 'Intro (Hát Mộc Vào Nhịp)' },
+        intensity: 0.70,
+        styleNote: {
+          en: 'Wait 2 beats completely silent (N.C.) for Summer\'s opening "I remember what you..." before strumming Dmaj7 on "told"',
+          vi: 'Giữ im lặng hoàn toàn 2 phách (N.C.) cho câu hát mở đầu "I remember what you..." rồi vào Dmaj7 ngay chữ "told"',
+        },
+        measures: [
+          { chordId: 'N.C.', beats: 2, lyricCue: '0:00 Intro · "I remember what you..." (acapella)' },
+        ],
+      },
+      {
+        id: 'verse',
+        label: { en: 'Verse', vi: 'Verse (Lời)' },
+        intensity: 0.80,
+        styleNote: {
+          en: 'Unhurried bedroom-lo-fi strums across Dmaj7 → C#m7 → F#m7 with a sharp 2-beat N.C. stop at 0:40',
+          vi: 'Quạt chậm thoáng theo nhịp hát tự sự và ngắt im hoàn toàn 2 phách tại 0:40 ("Is it \'cause I")',
+        },
+        measures: [
+          { chordId: 'Dmaj7', beats: 2, lyricCue: '0:02 Verse · told' },
+          { chordId: 'C#m7', beats: 2, lyricCue: '0:04 me (gentle slide)' },
+          { chordId: 'C#m7', beats: 4, lyricCue: '0:06 Said I wasn\'t made right' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '0:10 Said I wasn\'t cut right' },
+          { chordId: 'Dmaj7', beats: 6, lyricCue: '0:13 That\'s why I\'m so lonely, mm' },
+          { chordId: 'C#m7', beats: 4, lyricCue: '0:19 Can\'t turn a ho into a housewife' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '0:23 Yeah I was just a homie, a fun girl' },
+          { chordId: 'Dmaj7', beats: 6, lyricCue: '0:27 I can still be your day one girl, mmm' },
+          { chordId: 'C#m7', beats: 4, lyricCue: '0:32 I don\'t understand it' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '0:36 Takes me out the categories of marriage' },
+          { chordId: 'N.C.', beats: 2, lyricCue: '0:40 Is it \'cause I (acapella stop)' },
+          { chordId: 'Dmaj7', beats: 4, lyricCue: '0:42 know what I want just like you?' },
+          { chordId: 'C#m7', beats: 4, lyricCue: '0:46 \'Cause I make my own money and my own rules?' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '0:50 Love who I want and fuck who I choose to' },
+          { chordId: 'Dmaj7', beats: 4, lyricCue: '0:53 Don\'t take no shit and won\'t be used / But I guess that makes me un-de-' },
+        ],
+      },
+      {
+        id: 'chorus',
+        label: { en: 'Chorus', vi: 'Chorus (Điệp Khúc)' },
+        intensity: 1.04,
+        styleNote: {
+          en: 'Wider 6-beat holds supporting the soaring falsetto sweeps on "undesirable" & "so attractive"',
+          vi: 'Ngân mở rộng 6 phách mỗi hợp âm nâng đỡ đoạn giả thanh cao ở Điệp khúc',
+        },
+        measures: [
+          { chordId: 'C#m7', beats: 6, lyricCue: '0:57 Chorus · -sirable' },
+          { chordId: 'F#m7', beats: 6, lyricCue: '1:03 Guess that makes you so attractive, oh' },
+          { chordId: 'Dmaj7', beats: 6, lyricCue: '1:09 Guess that makes me undesirable, oh' },
+          { chordId: 'C#m7', beats: 6, lyricCue: '1:14 Guess that makes you so attractive, oh yeah' },
+        ],
+      },
+      {
+        id: 'outro',
+        label: { en: 'Outro ("Life\'s Unfair")', vi: 'Outro ("Life\'s Unfair")' },
+        styleNote: {
+          en: 'Drift into soft single-strum holds over F#m7 → Dmaj7 → C#m7, letting the final C#m7 ring into silence',
+          vi: 'Chuyển sang rải/quạt nhẹ thưa dần qua chuỗi F#m7 → Dmaj7 → C#m7 rồi tắt êm ở 1:50',
+        },
+        measures: [
+          { chordId: 'F#m7', beats: 6, lyricCue: '1:20 Outro · Life\'s unfair' },
+          { chordId: 'Dmaj7', beats: 4, lyricCue: '1:26 Life\'s unfair,' },
+          { chordId: 'C#m7', beats: 6, lyricCue: '1:30 life\'s unfair, yeah' },
+          { chordId: 'F#m7', beats: 4, lyricCue: '1:35 Life\'s unfair,' },
+          { chordId: 'Dmaj7', beats: 4, lyricCue: '1:39 yeah yeah' },
+          { chordId: 'C#m7', beats: 8, lyricCue: '1:43 Life\'s so unfair (soft C#m7 ring fade to 1:50)' },
+        ],
+      },
+    ],
+    fullSongOrder: ['intro', 'verse', 'chorus', 'outro'],
   },
 ];
