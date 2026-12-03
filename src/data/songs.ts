@@ -331,12 +331,13 @@ const STRUM_MOONLIGHT_VERSE_6_8: StrumBeat[] = [
   { action: 'U', ticks: 1, label: '6' },
 ];
 
-// UG ("Santa Tell Me" · 96 BPM MAIN PATTERN): 1(↓>) &(×) ··· 3&(↓>) 4(×)
+// Ariana Grande "Santa Tell Me" Breezy Holiday Motown Pop (4/4 @ 96 BPM): 1(↓>) ·· 2&(↑) 3(↓>) · 4(↓) &(↑)
 const STRUM_SANTA_MAIN_4_4: StrumBeat[] = [
-  { action: 'D', ticks: 1, accent: true, label: '1' },
-  { action: 'X', ticks: 4, label: '&' },
-  { action: 'D', ticks: 1, accent: true, label: '3&' },
-  { action: 'X', ticks: 2, label: '4' },
+  { action: 'D', ticks: 3, accent: true, label: '1' },
+  { action: 'U', ticks: 1, label: '2&' },
+  { action: 'D', ticks: 2, accent: true, label: '3' },
+  { action: 'D', ticks: 1, label: '4' },
+  { action: 'U', ticks: 1, label: '&' },
 ];
 
 // Ariana Grande "God is a woman" Chorus Half-Time R&B Pocket (2-beat / 4-tick cell @ 73 BPM): 1(↓>) ··· 2&(↑)
@@ -416,14 +417,13 @@ const STRUM_GWS_VERSE_4_4: StrumBeat[] = [
   { action: 'D', ticks: 3, label: '&' },
 ];
 
-// "get well soon" Pharrell Soul-Funk Groove (4/4 @ 95 BPM): 1(↓>) · 2(×) &(↑) 3(↓>) · 4(↓) &(↑)
+// "get well soon" Smooth Pharrell Soul-Funk Pocket (4/4 @ 95 BPM): 1(↓>) ·· 2&(↑) 3(↓>) &(↑) 4(↓)
 const STRUM_GWS_GROOVE_4_4: StrumBeat[] = [
-  { action: 'D', ticks: 2, accent: true, label: '1' },
-  { action: 'X', ticks: 1, accent: true, label: '2' },
+  { action: 'D', ticks: 3, accent: true, label: '1' },
+  { action: 'U', ticks: 1, label: '2&' },
+  { action: 'D', ticks: 1, accent: true, label: '3' },
   { action: 'U', ticks: 1, label: '&' },
-  { action: 'D', ticks: 2, accent: true, label: '3' },
-  { action: 'D', ticks: 1, label: '4' },
-  { action: 'U', ticks: 1, label: '&' },
+  { action: 'D', ticks: 2, label: '4' },
 ];
 
 // UG ("begged" · 94 BPM Main Pattern): 1(↓) &(↑) 2(-) &(↑) · 3(↓) &(↑) 4(-) &(↑)
@@ -10100,18 +10100,18 @@ export const SONGS: SongDefinition[] = [
     bpm: 96,
     style: 'strumming',
     patternName: {
-      en: 'Festive Motown Shuffle (1↓> &× ··· 3&↓> 4×)',
-      vi: 'Quạt Giáng Sinh Sôi Động (1↓> &× ··· 3&↓> 4×)',
+      en: 'Breezy Holiday Motown Pop (1↓> ·· 2&↑ 3↓> · 4↓&↑)',
+      vi: 'Quạt Giáng Sinh Motown Mượt (1↓> ·· 2&↑ 3↓> · 4↓&↑)',
     },
     pattern: STRUM_SANTA_MAIN_4_4,
     chordsUsed: ['G', 'C', 'Em', 'D', 'Bm', 'B/D#', 'A/C#'],
     description: {
-      en: 'Sparkling 96 BPM Christmas R&B/Motown classic in G major: orchestral string intro (0:00), punchy muted-chuck Verse & Chorus groove, chromatic Bridge bassline walk Em → B/D# → D → A/C# → C, an a cappella clap breakdown at 2:40 (N.C.), and an explosive Grand Finale Chorus.',
-      vi: 'Bản Pop/Motown Giáng Sinh 96 BPM rộn ràng ở tông G: dạo dây dàn nhạc lấp lánh (0:00), nhịp quạt ngắt chuck đặc trưng của UG, đoạn Bridge đi bass lùi Em → B/D# → D → A/C# → C, đoạn ngưng vỗ tay N.C. tại 2:40 và Điệp khúc kết tưng bừng.',
+      en: 'Sparkling 96 BPM Christmas R&B/Motown classic in G major: orchestral string intro (0:00), breezy open Motown Pop strums through Verses & Choruses, chromatic Bridge bassline walk Em → B/D# → D → A/C# → C, an a cappella clap breakdown at 2:40 (N.C.), and an explosive 10-bar Grand Finale Chorus.',
+      vi: 'Bản Pop/Motown Giáng Sinh 96 BPM rộn ràng ở tông G: dạo dây dàn nhạc lấp lánh (0:00), điệu quạt Pop/Motown vang mở qua Verse & Chorus, đoạn Bridge đi bass lùi Em → B/D# → D → A/C# → C, đoạn ngưng vỗ tay N.C. tại 2:40 và Điệp khúc kết 10 ô nhịp chẵn tưng bừng.',
     },
     artistNote: {
-      en: 'Follow UG\'s signature 96 BPM bounce (down-slap on 1&, syncopated push on 3&, and backbeat slap on 4). Watch the descending chromatic Bridge walkdown at 2:20 (Em → B/D# → D → A/C#), and stop completely for 16 beats of N.C. claps at 2:40 before roaring back into the Finale!',
-      vi: 'Giữ đúng nhịp bật nảy 96 BPM của UG (đánh xuống-bịt dây ở 1&, hất nhịp ở 3& và chập nhịp ở 4). Tập kỹ câu chạy bass đi xuống ở Bridge 2:20 (Em → B/D# → D → A/C#), và ngắt hoàn toàn 16 phách N.C. theo tiếng vỗ tay tại 2:40 trước khi bùng nổ đoạn kết!',
+      en: 'Ride the cheerful 96 BPM Motown pulse (1↓> ·· 2&↑ 3↓> · 4↓&↑) so the chords jingle brightly like sleigh bells without dead chucks! Watch the descending chromatic Bridge walkdown at 2:20 (Em → B/D# → D → A/C#), and stop cleanly for 16 beats of N.C. claps at 2:40 before roaring back into the Finale!',
+      vi: 'Giữ đúng nhịp bật nảy vui tươi 96 BPM (1↓> ·· 2&↑ 3↓> · 4↓&↑) để hợp âm ngân sáng đều như tiếng chuông tuyết! Tập kỹ câu chạy bass đi xuống ở Bridge 2:20 (Em → B/D# → D → A/C#), và ngắt hoàn toàn 16 phách N.C. theo tiếng vỗ tay tại 2:40 trước khi bùng nổ đoạn kết!',
     },
     sections: [
       {
@@ -10139,8 +10139,8 @@ export const SONGS: SongDefinition[] = [
         label: { en: 'Chorus 1', vi: 'Chorus 1 (Điệp Khúc 1)' },
         intensity: 1.06,
         styleNote: {
-          en: 'Lock into UG\'s bouncy 96 BPM slap-strum groove across the opening Santa Tell Me hook',
-          vi: 'Vào ngay điệu quạt ngắt chuck 96 BPM vui tươi xuyên suốt Điệp khúc mở màn',
+          en: 'Lock into the cheerful 96 BPM Motown pop bounce across the opening Santa Tell Me hook',
+          vi: 'Vào ngay điệu quạt Pop/Motown 96 BPM tươi sáng xuyên suốt Điệp khúc mở màn',
         },
         measures: [
           { chordId: 'G', beats: 4, lyricCue: '0:10 Chorus 1 · Santa tell me if you\'re really' },
@@ -10306,7 +10306,8 @@ export const SONGS: SongDefinition[] = [
           { chordId: 'C', beats: 4, lyricCue: '3:13 if he really cares' },
           { chordId: 'Em', beats: 2, lyricCue: '3:15 \'Cause I can\'t give it all away' },
           { chordId: 'D', beats: 2, lyricCue: '3:16 if he won\'t be here' },
-          { chordId: 'G', beats: 10, lyricCue: '3:18 next year (joyful G ring & sleigh-bell fade to 3:24)' },
+          { chordId: 'G', beats: 8, lyricCue: '3:18 next year (joyful G ring & sleigh bells)' },
+          { chordId: 'N.C.', beats: 4, lyricCue: '3:23 Closing sleigh bells fade out cleanly to 3:24' },
         ],
       },
     ],
@@ -11370,18 +11371,18 @@ export const SONGS: SongDefinition[] = [
     bpm: 95,
     style: 'strumming',
     patternName: {
-      en: 'Pharrell Soul-Funk Pocket (1↓> · 2×&↑ 3↓> · 4↓&↑)',
-      vi: 'Quạt Soul-Funk Nhịp Pharrell (1↓> · 2×&↑ 3↓> · 4↓&↑)',
+      en: 'Pharrell Soul-Funk Pocket (1↓> ·· 2&↑ 3↓> &↑ 4↓)',
+      vi: 'Quạt Soul-Funk Mượt Nhịp Pharrell (1↓> ·· 2&↑ 3↓> &↑ 4↓)',
     },
     pattern: STRUM_GWS_GROOVE_4_4,
     chordsUsed: ['Em', 'G', 'Ab', 'Db', 'Cm7', 'Fm7', 'Bb', 'Eb', 'Bbm', 'Cm', 'Gb', 'Fm'],
     description: {
-      en: 'Signature Sweetener healing anthem at 95 BPM: starts with an acapella N.C. entrance ("You can feel it, feel it") and lush Em → G swells, glides through spacious Ab/Db Verses with UG syncopated strums, erupts into bright Bb/Eb Choruses and Gospel Refrains, layers overlapping call-and-response in Bridge 2, and closes with a 40-second silent tribute honoring the 22 Manchester victims (5:23).',
-      vi: 'Khúc nhạc chữa lành biểu tượng của album Sweetener ở 95 BPM: mở đầu acapella N.C. và hợp âm ngân Em → G, giữ nhịp thưa phóng khoáng ở Verse theo tab UG, bùng nổ tiết tấu Soul-Funk ở Chorus, Bridge đối đáp ("I\'m with you") và Refrain cuối cùng với 40 giây lặng tưởng niệm 22 nạn nhân Manchester tới phút 5:23.',
+      en: 'Signature Sweetener healing anthem at 95 BPM: starts with an acapella N.C. entrance ("You can feel it, feel it") and lush Em → G swells, glides through spacious Ab/Db Verses with UG syncopated strums, blooms through warm Bb/Eb Choruses and Gb Gospel Refrains without harsh chucks, layers overlapping call-and-response in Bridge 2, and closes with a 40-second silent tribute honoring the 22 Manchester victims (5:23).',
+      vi: 'Khúc nhạc chữa lành biểu tượng của album Sweetener ở 95 BPM: mở đầu acapella N.C. và hợp âm ngân Em → G, giữ nhịp thưa phóng khoáng ở Verse theo tab UG, chuyển mượt qua các đoạn đổi tông Bb/Eb, Gb/Ab/Fm/Bbm không bị gắt, Bridge đối đáp ("I\'m with you") và Refrain cuối cùng với 40 giây lặng tưởng niệm 22 nạn nhân Manchester tới phút 5:23.',
     },
     artistNote: {
-      en: 'No capo is needed here — the rich R&B/gospel modulation works through E- and A-shape barres centered around Ab, Db, Bbm, Cm, and the warm Gb bVII lift in the Refrain. Keep the Verses sparse on beats 1 and 3&, snap cleanly on beat 2 in the Chorus/Bridge, and sit peacefully through the final 40s silent tribute at 4:43–5:23.',
-      vi: 'Bài giữ nguyên tông gốc Ab Trưởng (No Capo) với loạt hợp âm màu R&B/Gospel như Ab, Db, Bbm, Cm và cú hạ bVII Gb cực ấm ở đoạn Refrain. Quạt thưa ở hai Verse theo mẫu UG (1↓> 3↓&↓), khóa tiếng chập dây ở Điệp khúc/Bridge và giữ lặng bình yên trong 40 giây cuối tưởng niệm (4:43–5:23).',
+      en: 'No capo is needed here — the rich R&B/gospel modulation works through E- and A-shape barres centered around Em/G → Ab/Db → Cm7/Fm7 → Bb/Eb, Bbm/Cm, and the warm Gb bVII lift in the Refrain. Keep the Verses sparse on beats 1 and 3&, let the 1↓> ·· 2&↑ 3↓> &↑ 4↓ groove ring smoothly through every 2-beat modulation, and sit peacefully through the final 40s silent tribute at 4:43–5:23.',
+      vi: 'Bài giữ nguyên tông gốc Ab Trưởng (No Capo) đi qua các lần chuyển tông đặc trưng Em/G → Ab/Db → Cm7/Fm7 → Bb/Eb → Bbm/Cm và cú nâng bVII Gb ấm áp ở Refrain. Quạt thưa ở hai Verse theo mẫu UG (1↓> ··· 3↓ 3&↓), giữ điệu 1↓> ·· 2&↑ 3↓> &↑ 4↓ ngân mượt qua từng lần đổi hợp âm 2 phách và giữ lặng bình yên 40 giây cuối (4:43–5:23).',
     },
     sections: [
       {
@@ -11615,8 +11616,13 @@ export const SONGS: SongDefinition[] = [
         id: 'outro',
         label: { en: 'Outro & 5:22 Silent Tribute', vi: 'Outro & Khoảng Lặng 5:22' },
         styleNote: {
-          en: 'Resolve softly on Bb → Eb, let the vocal echo fade into stillness at 4:43, and hold the 40-second silent tribute until 5:23',
-          vi: 'Buông nhẹ hợp âm Bb → Eb, ngân tiếng vọng câu cuối tắt dần ở 4:43 và giữ khoảng lặng tưởng niệm 40 giây tới 5:23',
+          en: 'Resolve softly on Bb → Eb quarter swells, let the vocal echo fade into stillness at 4:43, and hold the 40-second silent tribute until 5:23',
+          vi: 'Buông nhẹ hợp âm Bb → Eb theo nhịp đen êm ái, ngân tiếng vọng câu cuối tắt dần ở 4:43 và giữ khoảng lặng tưởng niệm 40 giây tới 5:23',
+        },
+        patternOverride: STRUM_BALLAD_SPARSE_4_4,
+        patternNameOverride: {
+          en: 'Gentle Outro Resolution (1↓> 2↓ 3↓> 4↓)',
+          vi: 'Quạt Kết Êm Dịu (1↓> 2↓ 3↓> 4↓)',
         },
         measures: [
           { chordId: 'Bb', beats: 4, lyricCue: '4:28 Outro · You can work your way to the' },
