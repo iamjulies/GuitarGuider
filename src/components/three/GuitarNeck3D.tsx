@@ -34,21 +34,14 @@ function getFretMidX(fret: number): number {
   return (getFretX(fret - 1) + getFretX(fret)) * 0.5;
 }
 
-// String 0 (Low E6) at top (+Z in front view -> -Z in world so low E is visually top when looking from +Z? Wait: let's check!)
-// With camera at +Z looking at origin (0,0,0), +Y is UP, +X is RIGHT.
-// On a horizontal guitar neck (headstock on left -X, body on right +X):
-// When looking at the guitar from the front, Low E (thickest string 6) is at the TOP (+Y), High E (thinnest string 1) is at the BOTTOM (-Y)!
-// Let's orient the fretboard face pointing toward +Z (slightly tilted back for studio look) so +Y is Low E (string 6) and -Y is High E (string 1)!
-// Wait — lying the fretboard flat on the XZ plane (facing +Y) makes OrbitControls super natural (drag left/right, look down in Player POV!).
-// Let's verify XZ plane orientation:
-// Fretboard surface lies at y = 0, facing UP (+Y).
-// Headstock on LEFT (-X), Acoustic Body & Soundhole on RIGHT (+X).
-// When camera is at +Z, +Y looking at origin:
-// -Z is TOP (farther from viewer = Low E string 6 in standard chord chart view? Actually in Player POV looking from behind/above, Low E is closest to player (-Z), High E is farthest (+Z)!
-// In front/audience view (camera at +Z looking toward -Z), -Z is UP on screen (Low E at top!) and +Z is DOWN on screen (High E at bottom!).
-// That means -Z = Low E (string 6, index 0) and +Z = High E (string 1, index 5) works PERFECTLY for BOTH front view (Low E at top) AND player POV (camera at -Z/+Y looking down: Low E is closest to player's chest!).
-function getStringZ(stringIdx: number): number {
-  return -STRING_SPAN / 2 + (stringIdx / 5) * STRING_SPAN;
+// XZ plane layout (fretboard top faces +Y, headstock at -X left, body at +X right).
+// Cameras stay on the +Z side looking toward -Z (so -Z is screen TOP/far, +Z is screen BOTTOM/near).
+// - Default views ('angled', 'front', 'close-nut'): chord-diagram order — Low E6 (idx 0) at -Z (top), High E1 (idx 5) at +Z (bottom).
+// - Player POV ('first-person'): right-handed player order — Low E6 (idx 0, thickest bronze) at +Z (bottom/near player),
+//   High E1 (idx 5, thinnest silver) at -Z (top/away from player), keeping headstock on LEFT and body on RIGHT.
+function getStringZ(stringIdx: number, isPlayerPov = false): number {
+  const baseZ = -STRING_SPAN / 2 + (stringIdx / 5) * STRING_SPAN;
+  return isPlayerPov ? -baseZ : baseZ;
 }
 
 const FINGER_COLORS: Record<number, string> = {
@@ -128,6 +121,7 @@ function createBadgeTexture(label: string, bg: string, fg = '#ffffff'): THREE.Ca
 
 interface VibratingStringProps {
   stringIdx: number;
+  isPlayerPov: boolean;
   pluckedAt: number;
   isMuted: boolean;
   isHighlighted: boolean;
@@ -137,6 +131,7 @@ interface VibratingStringProps {
 
 const VibratingString: React.FC<VibratingStringProps> = ({
   stringIdx,
+  isPlayerPov,
   pluckedAt,
   isMuted,
   isHighlighted,
@@ -144,7 +139,7 @@ const VibratingString: React.FC<VibratingStringProps> = ({
   onPluck,
 }) => {
   const meshRef = useRef<THREE.Mesh>(null);
-  const z = getStringZ(stringIdx);
+  const z = getStringZ(stringIdx, isPlayerPov);
   // Realistic string gauges: Low E thickest -> High E thinnest
   const radius = 0.023 - stringIdx * 0.0026;
   const isWound = stringIdx < 3; // Bronze wound bass strings
@@ -300,6 +295,7 @@ export const GuitarNeck3D: React.FC<GuitarNeck3DProps> = ({
   highlightMatched = false,
 }) => {
   const capoGroupRef = useRef<THREE.Group>(null);
+  const isPlayerPov = cameraPreset === 'first-person';
 
   const rosewoodTex = useMemo(() => createWoodTexture('#3b2419', '#1e100a', true), []);
   const spruceTex = useMemo(
@@ -406,9 +402,16 @@ export const GuitarNeck3D: React.FC<GuitarNeck3DProps> = ({
           </mesh>
         ))}
 
-        {/* === SIDE MARKER DOTS (Visible in Player POV) === */}
+        {/* === SIDE MARKER DOTS (facing Low E edge / visible in Player POV) === */}
         {[3, 5, 7, 9, 12].map((fret) => (
-          <mesh key={`side-${fret}`} position={[getFretMidX(fret), 0.03, -FRETBOARD_WIDTH / 2 - 0.045]}>
+          <mesh
+            key={`side-${fret}`}
+            position={[
+              getFretMidX(fret),
+              0.03,
+              (isPlayerPov ? 1 : -1) * (FRETBOARD_WIDTH / 2 + 0.045),
+            ]}
+          >
             <sphereGeometry args={[0.028, 12, 12]} />
             <meshStandardMaterial color="#1f1712" roughness={0.3} />
           </mesh>
@@ -425,10 +428,10 @@ export const GuitarNeck3D: React.FC<GuitarNeck3DProps> = ({
             <boxGeometry args={[0.9, 0.01, 0.16]} />
             <meshStandardMaterial color="#e5a95c" metalness={0.85} roughness={0.25} />
           </mesh>
-          {/* 6 Tuning Pegs (3 top: E A D, 3 bottom: G B e) */}
+          {/* 6 Tuning Pegs (default: top E A D / bottom G B e; Player POV: top G B e / bottom E A D) */}
           {[0, 1, 2, 3, 4, 5].map((sIdx) => {
-            const isTop = sIdx < 3;
-            const slot = isTop ? sIdx : 5 - sIdx;
+            const isTop = isPlayerPov ? sIdx >= 3 : sIdx < 3;
+            const slot = sIdx < 3 ? sIdx : 5 - sIdx;
             const pegX = 0.55 - slot * 0.62;
             const pegZ = isTop ? -1.12 : 1.12;
             const active = activeStringIndex === sIdx;
@@ -481,9 +484,14 @@ export const GuitarNeck3D: React.FC<GuitarNeck3DProps> = ({
             <circleGeometry args={[1.07, 48]} />
             <meshStandardMaterial color="#120b07" roughness={0.95} />
           </mesh>
-          {/* Tortoiseshell Pickguard */}
-          <mesh position={[-0.5, 0.332, 1.48]} rotation={[-Math.PI / 2, 0, -0.25]}>
-            <circleGeometry args={[0.92, 28, 0, Math.PI * 1.15]} />
+          {/* Tortoiseshell Pickguard (sits on the High E1 side) */}
+          <mesh
+            position={[-0.5, 0.332, isPlayerPov ? -1.48 : 1.48]}
+            rotation={[-Math.PI / 2, 0, isPlayerPov ? 0.25 : -0.25]}
+          >
+            <circleGeometry
+              args={[0.92, 28, isPlayerPov ? -Math.PI * 1.15 : 0, Math.PI * 1.15]}
+            />
             <meshStandardMaterial color="#592212" roughness={0.2} metalness={0.1} />
           </mesh>
           {/* Rosewood Bridge */}
@@ -511,7 +519,10 @@ export const GuitarNeck3D: React.FC<GuitarNeck3DProps> = ({
             <meshStandardMaterial color="#e5994b" metalness={0.85} roughness={0.22} />
           </mesh>
           {/* Side hinge & lever */}
-          <mesh position={[0, -0.14, FRETBOARD_WIDTH / 2 + 0.16]} castShadow>
+          <mesh
+            position={[0, -0.14, (isPlayerPov ? -1 : 1) * (FRETBOARD_WIDTH / 2 + 0.16)]}
+            castShadow
+          >
             <boxGeometry args={[0.22, 0.38, 0.14]} />
             <meshStandardMaterial color="#111827" roughness={0.4} metalness={0.5} />
           </mesh>
@@ -525,6 +536,7 @@ export const GuitarNeck3D: React.FC<GuitarNeck3DProps> = ({
             <VibratingString
               key={`string-${sIdx}`}
               stringIdx={sIdx}
+              isPlayerPov={isPlayerPov}
               pluckedAt={pluckedTimestamps[sIdx] ?? 0}
               isMuted={isMuted}
               isHighlighted={isHighlighted}
@@ -538,8 +550,8 @@ export const GuitarNeck3D: React.FC<GuitarNeck3DProps> = ({
         {chord?.barre && (() => {
           const bFret = Math.min(TOTAL_FRETS, chord.barre.fret + capo);
           const bx = getFretMidX(bFret);
-          const zStart = getStringZ(chord.barre.fromString);
-          const zEnd = getStringZ(chord.barre.toString);
+          const zStart = getStringZ(chord.barre.fromString, isPlayerPov);
+          const zEnd = getStringZ(chord.barre.toString, isPlayerPov);
           const zCenter = (zStart + zEnd) * 0.5;
           const spanLen = Math.abs(zEnd - zStart) + 0.16;
           const barColor = highlightMatched ? '#10b981' : FINGER_COLORS[1];
@@ -564,7 +576,7 @@ export const GuitarNeck3D: React.FC<GuitarNeck3DProps> = ({
         {/* === 3D CHORD FINGER MARKERS + OPEN/MUTE INDICATORS === */}
         {chord &&
           chord.frets.map((relFret, sIdx) => {
-            const z = getStringZ(sIdx);
+            const z = getStringZ(sIdx, isPlayerPov);
 
             // Muted string marker (X) near nut/capo
             if (relFret === -1) {
