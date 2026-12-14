@@ -140,7 +140,7 @@ export const TunerView: React.FC<TunerViewProps> = ({ lang, theme }) => {
           {/* Note Big Display */}
           <div className="my-6 text-center">
             <div
-              className={`font-display text-8xl leading-none transition-colors ${
+              className={`font-display text-8xl leading-none transition-colors duration-100 ease-out ${
                 isInTune
                   ? 'text-emerald-500'
                   : pitch
@@ -155,7 +155,7 @@ export const TunerView: React.FC<TunerViewProps> = ({ lang, theme }) => {
                 : '--'}
             </div>
 
-            <div className="mt-2 font-mono text-sm text-[var(--text-secondary)]">
+            <div className="mt-2 font-mono text-sm tabular-nums text-[var(--text-secondary)] transition-all duration-100 ease-out">
               {pitch
                 ? `${pitch.frequency.toFixed(1)} Hz · ${displayCents > 0 ? '+' : ''}${displayCents} cents`
                 : activeStringIndex !== null
@@ -166,7 +166,7 @@ export const TunerView: React.FC<TunerViewProps> = ({ lang, theme }) => {
             </div>
 
             <div
-              className={`mt-3 inline-flex rounded-full px-4 py-1 text-xs font-bold tracking-wide ${
+              className={`mt-3 inline-flex rounded-full px-4 py-1 text-xs font-bold tracking-wide transition-colors duration-100 ease-out ${
                 isInTune
                   ? 'bg-emerald-500/15 text-emerald-500'
                   : pitch
@@ -198,7 +198,7 @@ export const TunerView: React.FC<TunerViewProps> = ({ lang, theme }) => {
               {/* Moving Needle */}
               {pitch && (
                 <div
-                  className="absolute bottom-1 top-1 w-2 -translate-x-1/2 rounded-full shadow-md transition-all duration-75"
+                  className="absolute bottom-1 top-1 w-2 -translate-x-1/2 rounded-full shadow-md transition-all duration-100 ease-out"
                   style={{
                     left: `${needlePercent}%`,
                     backgroundColor: isInTune ? '#10b981' : '#f59e0b',

@@ -1,17 +1,33 @@
 import { NOTE_NAMES, STANDARD_TUNING_FREQS } from '../data/chords';
 import { PitchResult } from '../types/guitar';
 
+const ATTACK_RMS = 0.007;
+const ATTACK_CLARITY = 0.72;
+const SUSTAIN_RMS = 0.003;
+const SUSTAIN_CLARITY = 0.58;
+const HOLD_MS = 650;
+const SMOOTH_MAX_DELTA_RATIO = 0.08;
+const JUMP_CONFIRM_RATIO = 0.05;
+const JUMP_CONFIRM_FRAMES = 2;
+
 /**
  * YIN Pitch Detection Algorithm — accurate down to Low E2 (82.4 Hz) on acoustic guitar.
+ * Uses hysteresis thresholds so newly plucked notes stay clean while decaying tails hold smoothly.
  */
-function detectPitchYIN(buffer: Float32Array, sampleRate: number): { freq: number; clarity: number; rms: number } | null {
+function detectPitchYIN(
+  buffer: Float32Array,
+  sampleRate: number,
+  isTracking = false
+): { freq: number; clarity: number; rms: number } | null {
   const n = buffer.length;
   let rmsSum = 0;
   for (let i = 0; i < n; i++) {
     rmsSum += buffer[i] * buffer[i];
   }
   const rms = Math.sqrt(rmsSum / n);
-  if (rms < 0.008) return null; // Too quiet
+  const minRms = isTracking ? SUSTAIN_RMS : ATTACK_RMS;
+  const minClarity = isTracking ? SUSTAIN_CLARITY : ATTACK_CLARITY;
+  if (rms < minRms) return null; // Too quiet
 
   const half = Math.floor(n / 2);
   const yinBuffer = new Float32Array(half);
@@ -35,13 +51,23 @@ function detectPitchYIN(buffer: Float32Array, sampleRate: number): { freq: numbe
   }
 
   // Step 3: Absolute threshold in valid guitar frequency range (65 Hz - 1100 Hz)
+  // Prefer a deep first dip to avoid octave errors on attack; during sustain allow falling back
+  // to the deepest valley so decaying strings stay tracked down to minClarity (0.58).
   const minTau = Math.max(2, Math.floor(sampleRate / 1100));
   const maxTau = Math.min(half - 2, Math.floor(sampleRate / 65));
-  const threshold = 0.14;
+  const threshold = isTracking ? 0.22 : 0.16;
 
   let tauEstimate = -1;
+  let bestTau = -1;
+  let bestVal = Infinity;
+
   for (let tau = minTau; tau < maxTau; tau++) {
-    if (yinBuffer[tau] < threshold) {
+    const val = yinBuffer[tau];
+    if (val < bestVal) {
+      bestVal = val;
+      bestTau = tau;
+    }
+    if (val < threshold) {
       while (tau + 1 < maxTau && yinBuffer[tau + 1] < yinBuffer[tau]) {
         tau++;
       }
@@ -50,7 +76,13 @@ function detectPitchYIN(buffer: Float32Array, sampleRate: number): { freq: numbe
     }
   }
 
-  if (tauEstimate === -1) return null;
+  if (tauEstimate === -1) {
+    if (bestTau !== -1 && bestVal <= 1 - minClarity) {
+      tauEstimate = bestTau;
+    } else {
+      return null;
+    }
+  }
 
   // Step 4: Parabolic interpolation for sub-sample precision
   const x0 = tauEstimate > 0 ? tauEstimate - 1 : tauEstimate;
@@ -69,7 +101,7 @@ function detectPitchYIN(buffer: Float32Array, sampleRate: number): { freq: numbe
 
   const freq = sampleRate / betterTau;
   const clarity = Math.max(0, Math.min(1, 1 - yinBuffer[tauEstimate]));
-  if (freq < 65 || freq > 1100 || clarity < 0.72) return null;
+  if (freq < 65 || freq > 1100 || clarity < minClarity) return null;
 
   return { freq, clarity, rms };
 }
@@ -115,6 +147,18 @@ export class MicPitchSession {
   private rafId: number | null = null;
   private buffer: Float32Array<ArrayBuffer> | null = null;
   private smoothFreq: number | null = null;
+  private lastValidTime = 0;
+  private lastResult: PitchResult | null = null;
+  private pendingJumpFreq: number | null = null;
+  private pendingJumpCount = 0;
+
+  private resetTrackingState(): void {
+    this.smoothFreq = null;
+    this.lastValidTime = 0;
+    this.lastResult = null;
+    this.pendingJumpFreq = null;
+    this.pendingJumpCount = 0;
+  }
 
   public async start(
     onResult: (result: PitchResult | null) => void,
@@ -136,23 +180,65 @@ export class MicPitchSession {
       source.connect(this.analyser);
 
       this.buffer = new Float32Array(this.analyser.fftSize);
-      this.smoothFreq = null;
+      this.resetTrackingState();
 
       const tick = () => {
         if (!this.analyser || !this.buffer || !this.ctx) return;
         this.analyser.getFloatTimeDomainData(this.buffer);
-        const raw = detectPitchYIN(this.buffer, this.ctx.sampleRate);
+        const now = performance.now();
+        const isTracking = this.lastResult !== null && now - this.lastValidTime <= HOLD_MS;
+        const raw = detectPitchYIN(this.buffer, this.ctx.sampleRate, isTracking);
 
         if (raw) {
-          // Gentle exponential smoothing to stabilize tuner needle
-          if (this.smoothFreq && Math.abs(raw.freq - this.smoothFreq) / this.smoothFreq < 0.08) {
-            this.smoothFreq = this.smoothFreq * 0.7 + raw.freq * 0.3;
-          } else {
+          let accepted = false;
+          if (this.smoothFreq === null) {
             this.smoothFreq = raw.freq;
+            this.pendingJumpFreq = null;
+            this.pendingJumpCount = 0;
+            accepted = true;
+          } else if (Math.abs(raw.freq - this.smoothFreq) / this.smoothFreq < SMOOTH_MAX_DELTA_RATIO) {
+            // Smooth exponential filter to keep the needle steady while ringing
+            this.smoothFreq = 0.8 * this.smoothFreq + 0.2 * raw.freq;
+            this.pendingJumpFreq = null;
+            this.pendingJumpCount = 0;
+            accepted = true;
+          } else {
+            // Ignore isolated 1-frame jumps (e.g. harmonic/octave glitches) until confirmed
+            if (
+              this.pendingJumpFreq !== null &&
+              Math.abs(raw.freq - this.pendingJumpFreq) / this.pendingJumpFreq < JUMP_CONFIRM_RATIO
+            ) {
+              this.pendingJumpCount += 1;
+              this.pendingJumpFreq = 0.5 * this.pendingJumpFreq + 0.5 * raw.freq;
+            } else {
+              this.pendingJumpFreq = raw.freq;
+              this.pendingJumpCount = 1;
+            }
+
+            if (this.pendingJumpCount >= JUMP_CONFIRM_FRAMES) {
+              this.smoothFreq = this.pendingJumpFreq;
+              this.pendingJumpFreq = null;
+              this.pendingJumpCount = 0;
+              accepted = true;
+            }
           }
-          onResult(analyzeGuitarPitch(this.smoothFreq, raw.clarity, raw.rms));
+
+          if (accepted && this.smoothFreq !== null) {
+            this.lastValidTime = now;
+            const result = analyzeGuitarPitch(this.smoothFreq, raw.clarity, raw.rms);
+            this.lastResult = result;
+            onResult(result);
+          } else if (this.lastResult !== null && now - this.lastValidTime > HOLD_MS) {
+            this.resetTrackingState();
+            onResult(null);
+          }
         } else {
-          onResult(null);
+          this.pendingJumpFreq = null;
+          this.pendingJumpCount = 0;
+          if (this.lastResult !== null && now - this.lastValidTime > HOLD_MS) {
+            this.resetTrackingState();
+            onResult(null);
+          }
         }
 
         this.rafId = requestAnimationFrame(tick);
@@ -182,6 +268,6 @@ export class MicPitchSession {
     }
     this.analyser = null;
     this.buffer = null;
-    this.smoothFreq = null;
+    this.resetTrackingState();
   }
 }
