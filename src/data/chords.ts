@@ -573,13 +573,13 @@ export const CHORDS: Record<string, ChordDefinition> = {
     fullName: { en: 'C Major 6 (Open Color)', vi: 'Đô Trưởng 6 (C6 Mở)' },
     difficulty: 'easy',
     frets: [-1, 3, 2, 2, 1, 0],
-    fingers: [0, 3, 2, 4, 1, 0],
+    fingers: [0, 4, 2, 3, 1, 0],
     pitchClasses: [0, 4, 9], // C, E, A
     rootPc: 0,
     vibeTag: { en: 'Bittersweet Lift · "drivers license"', vi: 'Màu da diết · "drivers license"' },
     tip: {
-      en: 'Hold an open C chord and tuck pinky (4) onto string 3 fret 2! Used right on "\'Cause you said forever" in "drivers license".',
-      vi: 'Giữ nguyên hợp âm C mở rồi bấm thêm ngón út (4) vào dây 3 ngăn 2! Đây chính là cú chuyển đắt giá ở câu "\'Cause you said forever".',
+      en: 'Freely stack index (1) on B fret 1, middle (2) & ring (3) on D & G fret 2, and pinky (4) on A fret 3! Used right on "\'Cause you said forever" in "drivers license".',
+      vi: 'Xếp ngón tự nhiên: trỏ (1) dây 2 ngăn 1, giữa (2) & áp út (3) dây 4–3 ngăn 2, ngón út (4) dây 5 ngăn 3! Cú chuyển đắt giá ở câu "\'Cause you said forever".',
     },
   },
   Bdim: {
@@ -756,7 +756,7 @@ export const CHORDS: Record<string, ChordDefinition> = {
     fullName: { en: 'D over C# Bass (Walk-down)', vi: 'Rê bass Đô# (Chuyển bass mượt)' },
     difficulty: 'intermediate',
     frets: [-1, 4, 0, 2, 3, 2],
-    fingers: [0, 3, 0, 1, 2, 1],
+    fingers: [0, 4, 0, 1, 3, 2],
     pitchClasses: [1, 2, 6, 9], // C#, D, F#, A
     rootPc: 1,
     vibeTag: { en: 'Smooth Descent · "honeybee"', vi: 'Đi bass lùi · "honeybee"' },
@@ -787,7 +787,7 @@ export const CHORDS: Record<string, ChordDefinition> = {
     difficulty: 'intermediate',
     frets: [2, 4, 4, 3, 2, 2],
     fingers: [1, 3, 4, 2, 1, 1],
-    barre: { fret: 2, fromString: 6, toString: 1 },
+    barre: { fret: 2, fromString: 0, toString: 5 },
     pitchClasses: [6, 10, 1], // F#, A#, C#
     rootPc: 6,
     vibeTag: { en: 'Chromatic Turn · "less"', vi: 'Đảo màu · Olivia "less"' },
@@ -818,7 +818,7 @@ export const CHORDS: Record<string, ChordDefinition> = {
     difficulty: 'intermediate',
     frets: [-1, 4, 6, 5, 4, 4],
     fingers: [0, 1, 3, 2, 1, 1],
-    barre: { fret: 4, fromString: 5, toString: 1 },
+    barre: { fret: 4, fromString: 1, toString: 5 },
     pitchClasses: [1, 8, 0, 3], // C#, G#, C, D#
     rootPc: 1,
     vibeTag: { en: 'Cosmic Shimmer · SZA "Saturn"', vi: 'Lấp lánh Neo-Soul · SZA "Saturn"' },
@@ -849,7 +849,7 @@ export const CHORDS: Record<string, ChordDefinition> = {
     difficulty: 'intermediate',
     frets: [-1, 1, 3, 1, 2, 1],
     fingers: [0, 1, 3, 1, 2, 1],
-    barre: { fret: 1, fromString: 5, toString: 1 },
+    barre: { fret: 1, fromString: 1, toString: 5 },
     pitchClasses: [10, 1, 5, 8], // A#, C#, F, G#
     rootPc: 10,
     vibeTag: { en: 'Warm R&B Bridge · "Saturn"', vi: 'Chuyển hợp âm R&B · "Saturn"' },
@@ -865,7 +865,7 @@ export const CHORDS: Record<string, ChordDefinition> = {
     difficulty: 'intermediate',
     frets: [4, 6, 4, 5, 4, 4],
     fingers: [1, 3, 1, 2, 1, 1],
-    barre: { fret: 4, fromString: 6, toString: 1 },
+    barre: { fret: 4, fromString: 0, toString: 5 },
     pitchClasses: [8, 0, 3, 6], // G#, C, D#, F#
     rootPc: 8,
     vibeTag: { en: 'Soul Turnaround · SZA "Saturn"', vi: 'Tạo đà Neo-Soul · SZA "Saturn"' },
