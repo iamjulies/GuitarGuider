@@ -374,7 +374,7 @@ export const CHORDS: Record<string, ChordDefinition> = {
     fullName: { en: 'G Major 7 (Dreamy Indie)', vi: 'Sol Trưởng 7 (Mơ màng Indie)' },
     difficulty: 'beginner',
     frets: [3, 2, 0, 0, 0, 2],
-    fingers: [2, 1, 0, 0, 0, 3],
+    fingers: [3, 2, 0, 0, 0, 1],
     pitchClasses: [7, 11, 2, 6], // G, B, D, F#
     rootPc: 7,
     vibeTag: { en: 'Lush · Billie & Olivia & SZA', vi: 'Bay bổng · Chuẩn Billie/SZA' },
